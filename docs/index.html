@@ -86,6 +86,23 @@ flex-direction:column;gap:3px;overflow:hidden}
 background:var(--bleu2);border-radius:5px;padding:2px 4px;cursor:pointer;overflow:hidden;
 text-overflow:ellipsis;white-space:nowrap}
 .cal-ev.comp{color:var(--vert);background:var(--vertbg)}
+.cal-ev.reunion{color:var(--violet);background:#ede9fe}
+.cal-legende{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.cal-legende span{font-size:.7rem;color:var(--gris);display:flex;align-items:center;gap:5px}
+.cal-legende i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.adr-grp{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+color:var(--gris);margin:14px 0 6px}
+.adr-c{display:flex;align-items:center;gap:9px;padding:8px 6px;border-bottom:1px solid var(--bord);flex-wrap:wrap}
+.adr-c:last-child{border-bottom:none}
+.adr-c input[type=checkbox]{flex:none;transform:scale(1.15);cursor:pointer}
+.adr-nom{flex:1;min-width:140px}
+.adr-nom b{display:block;font-size:.85rem}
+.adr-nom small{color:var(--gris);font-size:.72rem}
+.adr-mail{font-size:.78rem;color:var(--bleu);word-break:break-all}
+.adr-btns{display:flex;gap:5px;flex-wrap:wrap}
+.adr-btns .btn{font-size:.7rem;padding:5px 10px}
+.btn.gris{background:var(--gris)}
+.adr-barre{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
 .cal-liste .evl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bord)}
 .cal-liste .evl:last-child{border-bottom:none}
 .cal-liste .date{flex:none;width:64px;text-align:center;background:var(--bleu2);color:var(--bleu);
@@ -114,6 +131,7 @@ border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.
 <button data-onglet="tb-gouv">Gouvernance</button>
 <button data-onglet="tb-social">Social Touch</button>
 <button data-onglet="tb-cal">Calendrier</button>
+<button data-onglet="tb-adr">Carnet d&#8217;adresses</button>
 </nav>
 
 <main>
@@ -191,13 +209,17 @@ border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.
 
 <div class="carte">
 <div class="cal-tete">
+<button class="btn" onclick="calAnnee(-1)" aria-label="Ann&#233;e pr&#233;c&#233;dente" title="Ann&#233;e pr&#233;c&#233;dente">&#171;</button>
 <button class="btn" onclick="calMois(-1)" aria-label="Mois pr&#233;c&#233;dent">&#8249;</button>
 <h3 id="calTitre">Calendrier</h3>
+<button class="btn" onclick="calAujourdhui()">Aujourd&#8217;hui</button>
 <button class="btn" onclick="calMois(1)" aria-label="Mois suivant">&#8250;</button>
+<button class="btn" onclick="calAnnee(1)" aria-label="Ann&#233;e suivante" title="Ann&#233;e suivante">&#187;</button>
 </div>
 <div class="cal-jours"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
 <div class="cal-grille" id="calGrille"></div>
-<p class="muted" style="margin-top:8px">Les rendez-vous officiels du Super Touch 2027 apparaissent en vert dans le calendrier. Cliquez sur une &#233;ch&#233;ance pour l&#8217;ajouter &#224; votre agenda.</p>
+<div class="cal-legende"><span><i style="background:var(--vertbg);border:1px solid var(--vert)"></i>Week-ends officiels du Super Touch</span><span><i style="background:#ede9fe;border:1px solid var(--violet)"></i>R&#233;unions LNT</span><span><i style="background:var(--bleu2);border:1px solid var(--bleu)"></i>Aujourd&#8217;hui</span></div>
+<p class="muted" style="margin-top:8px">Naviguez par mois ou par ann&#233;e, revenez au jour courant avec &#171; Aujourd&#8217;hui &#187;. Cliquez sur une &#233;ch&#233;ance pour l&#8217;ajouter &#224; votre agenda, cliquez sur une r&#233;union pour rejoindre la visio Teams.</p>
 </div>
 
 <div class="carte cal-liste">
@@ -215,6 +237,39 @@ Renseignez le titre, par exemple &#171; R&#233;union LNT &#8211; [sujet] &#187;,
 <p style="margin-top:14px"><strong>2. Passer par la commission LNT.</strong><br>
 Vous pr&#233;f&#233;rez que la commission organise et envoie les invitations ? Envoyez la demande avec le sujet, la date souhait&#233;e et les participants, la commission cr&#233;e la r&#233;union et transmet le lien &#224; tous.</p>
 <p style="margin-top:10px"><a class="btn" href="mailto:supertouch@touchfrance.fr?subject=Demande%20de%20r%C3%A9union%20Teams%20LNT&amp;body=Objet%20de%20la%20r%C3%A9union%20%3A%0ADate%20et%20heure%20souhait%C3%A9es%20%3A%0AParticipants%20%3A">Demander une r&#233;union &#224; la commission</a></p>
+<p style="margin-top:14px"><strong>3. Utiliser le carnet d&#8217;adresses.</strong><br>
+L&#8217;onglet &#171; Carnet d&#8217;adresses &#187; contient tous les contacts de la ligue, des organisateurs et des clubs. Cochez les participants puis utilisez &#171; Pr&#233;parer un mail aux s&#233;lectionn&#233;s &#187; : le mail s&#8217;ouvre depuis votre propre bo&#238;te, avec les adresses pr&#233;-remplies.</p>
+</div>
+</section>
+
+<!-- ======================= CARNET D'ADRESSES ======================= -->
+<section class="onglet" id="tb-adr">
+<div class="bloc-titre"><span class="pt violet"></span>Carnet d&#8217;adresses LNT</div>
+<div class="carte fem" id="adrVerrou">
+<h2>Carnet d&#8217;adresses</h2>
+<p>Contacts de la ligue, des organisateurs des week-ends et des clubs : adresses mails et t&#233;l&#233;phones utiles pour les r&#233;unions Teams, l&#8217;envoi de mails et les invitations.</p>
+<p class="muted" style="margin:8px 0">Le carnet contient des donn&#233;es personnelles : acc&#232;s r&#233;serv&#233; aux membres de la LNT.</p>
+<p><a class="btn violet" href="#" onclick="ouvrirADR(event)">Afficher le carnet</a></p>
+</div>
+<div id="adrContenu" style="display:none">
+<div class="carte">
+<h2>Contacts</h2>
+<p class="muted" style="margin-bottom:4px">Cochez des contacts pour pr&#233;parer un mail group&#233;. Chaque bouton &#171; &#201;crire &#187; ouvre votre propre bo&#238;te mail avec l&#8217;adresse pr&#234;te.</p>
+<div class="adr-barre">
+<button class="btn violet" onclick="adrMailSelection()">Pr&#233;parer un mail aux s&#233;lectionn&#233;s</button>
+<button class="btn gris" onclick="adrCopierSelection()">Copier les adresses s&#233;lectionn&#233;es</button>
+<button class="btn" onclick="adrExportCSV()">Exporter en CSV (Outlook, Teams)</button>
+<button class="btn gris" onclick="adrToutCocher(true)">Tout cocher</button>
+<button class="btn gris" onclick="adrToutCocher(false)">Tout d&#233;cocher</button>
+</div>
+<div id="adrListe"></div>
+</div>
+<div class="carte">
+<h2>Inviter les contacts &#224; une r&#233;union Teams</h2>
+<p>Cochez les participants dans la liste, copiez leurs adresses, puis cliquez sur &#171; Cr&#233;er une r&#233;union Teams &#187; : collez les adresses dans le champ &#171; Participants requis &#187; de Teams. Le fichier CSV permet aussi d&#8217;importer les contacts dans Outlook (fichier Contacts, puis Importer) pour les retrouver directement dans Teams.</p>
+<p style="margin-top:10px"><a class="btn violet" href="https://teams.microsoft.com/l/meeting/new" target="_blank" rel="noopener">Cr&#233;er une r&#233;union Teams</a></p>
+<p class="muted" style="margin-top:10px">Mise &#224; jour du carnet : la commission alimente la liste &#224; partir du suivi du championnat. Demande d&#8217;ajout ou de correction : <a href="mailto:supertouch@touchfrance.fr?subject=Carnet%20d%27adresses%20LNT">supertouch@touchfrance.fr</a>.</p>
+</div>
 </div>
 </section>
 
@@ -230,6 +285,16 @@ Pour exercer vos droits (acc&#232;s, rectification, suppression) : supertouch@to
 <div id="erreurCRM" style="color:var(--rouge);font-size:.8rem;margin-top:8px"></div>
 <button class="btn" onclick="verifierCode()">Valider</button>
 <p style="margin-top:12px"><a href="#" onclick="fermerCRM();return false"
+style="color:var(--gris);font-size:.75rem">Annuler</a></p>
+</div></div>
+
+<div class="voile" id="voileADR" onclick="if(event.target===this)fermerADR()">
+<div class="fenetre"><h3>Carnet r&#233;serv&#233; LNT</h3>
+<p>Le carnet d&#8217;adresses contient des donn&#233;es personnelles. Saisissez le code d&#8217;acc&#232;s qui vous a &#233;t&#233; communiqu&#233;.</p>
+<input type="password" id="codeADR" maxlength="30" autocomplete="off" placeholder="Code d&#8217;acc&#232;s">
+<div id="erreurADR" style="color:var(--rouge);font-size:.8rem;margin-top:8px"></div>
+<button class="btn violet" onclick="verifierCodeADR()">Valider</button>
+<p style="margin-top:12px"><a href="#" onclick="fermerADR();return false"
 style="color:var(--gris);font-size:.75rem">Annuler</a></p>
 </div></div>
 
@@ -307,6 +372,15 @@ function calMois(delta){
   calRef.setMonth(calRef.getMonth() + delta);
   calRendre();
 }
+function calAnnee(delta){
+  calRef.setFullYear(calRef.getFullYear() + delta);
+  calRendre();
+}
+function calAujourdhui(){
+  calRef = new Date();
+  calRef.setDate(1);
+  calRendre();
+}
 function calRendre(){
   var a = calRef.getFullYear(), m = calRef.getMonth();
   document.getElementById("calTitre").textContent =
@@ -325,8 +399,10 @@ function calRendre(){
     var evs = evDuJour(a, m, j);
     var bloc = "<div class='" + cls + "'><span>" + j + "</span>";
     evs.forEach(function(e){
-      bloc += "<span class='cal-ev " + e.type + "' title=\"" + e.titre + " - " + e.lieu +
-        "\" onclick='telechargerICS(\"" + e.id + "\")'>" + e.titre.split(" ")[0] + "</span>";
+      var lib = e.type === "reunion" ? ("R\u00e9union " + (e.heure || "")) : e.titre.split(" ")[0];
+      var act = e.lien ? "window.open('" + e.lien + "','_blank')" : "telechargerICS(\"" + e.id + "\")";
+      bloc += "<span class='cal-ev " + e.type + "' title=\"" + e.titre + (e.heure ? " &#224; " + e.heure : "")
+        + (e.lieu ? " - " + e.lieu : "") + "\" onclick='" + act + "'>" + lib + "</span>";
     });
     bloc += "</div>";
     g.insertAdjacentHTML("beforeend", bloc);
@@ -342,10 +418,12 @@ function calListeRendre(){
       + "<div class='date'>" + ("0"+d.getDate()).slice(-2) + "<small>" + mois.slice(0,4) + "</small></div>"
       + "<div class='infos'><h3>" + e.titre + "</h3>"
       + "<p>" + (e.debut === e.fin
-          ? "le " + d.getDate() + " " + mois + " " + d.getFullYear()
+          ? "le " + d.getDate() + " " + mois + " " + d.getFullYear() + (e.heure ? " &#224; " + e.heure : "")
           : "les " + d.getDate() + " et " + (d.getDate()+1) + " " + mois + " " + d.getFullYear())
-      + " &#183; H&#244;te : " + e.lieu + "</p></div>"
-      + "<div class='actions'><button class='btn vert' onclick='telechargerICS(\"" + e.id + "\")'>"
+      + (e.lieu ? " &#183; H&#244;te : " + e.lieu : "") + "</p></div>"
+      + "<div class='actions'>"
+      + (e.lien ? "<button class='btn violet' onclick='window.open(\"" + e.lien + "\",\"_blank\")'>Rejoindre</button>" : "")
+      + "<button class='btn vert' onclick='telechargerICS(\"" + e.id + "\")'>"
       + "Ajouter &#224; mon agenda</button></div></div>";
   });
   l.innerHTML = html;
@@ -375,6 +453,121 @@ function telechargerICS(id){
 }
 calRendre();
 calListeRendre();
+
+/* ================= CARNET D'ADRESSES ================= */
+var CARNET_OK = false;
+var CONTACTS = [
+{grp:"LNT et Touch France", nom:"Cyril Faignot", role:"Ligue Nationale de Touch", mail:"lnt@touchfrance.fr", tel:""},
+{grp:"LNT et Touch France", nom:"Commission Super Touch", role:"Bo\u00eete de suivi du championnat", mail:"supertouch@touchfrance.fr", tel:""},
+{grp:"LNT et Touch France", nom:"Thibault Zettel", role:"D\u00e9veloppement Touch France", mail:"developpement@touchfrance.fr", tel:""},
+{grp:"LNT et Touch France", nom:"Titouan Marsan", role:"Touch France", mail:"titouan.marsan@touchfrance.fr", tel:""},
+{grp:"LNT et Touch France", nom:"Liste des pr\u00e9sidents", role:"Diffusion aux pr\u00e9sidents de clubs", mail:"liste-des-presidents@touchfrance.fr", tel:""},
+{grp:"Organisateurs des week-ends", nom:"Maxime Boulade", role:"Bordeaux Touch \u00b7 J1 Mixtes", mail:"touchbordeaux@gmail.com", tel:"06 80 34 03 42"},
+{grp:"Organisateurs des week-ends", nom:"Yann", role:"ASPTT Clermont Ouisti'Touch \u00b7 J1 Women / Men", mail:"ouistitouch@gmail.com", tel:"07 70 80 17 32"},
+{grp:"Organisateurs des week-ends", nom:"Nathalie Vandendriessche", role:"Les Manchots de Roubaix \u00b7 Finales Mixtes", mail:"supertouchlesmanchots@gmail.com", tel:"06 61 76 71 90"},
+{grp:"Organisateurs des week-ends", nom:"Bastien Va\u00efsse", role:"Toulouse Touch \u00b7 Finales Women / Men", mail:"toulouse.touch@gmail.com", tel:"06 30 80 10 01"},
+{grp:"Clubs et candidatures", nom:"Damien (pr\u00e9sident)", role:"Marseille Touch Rugby \u00b7 candidature", mail:"marseilletouchrugby@gmail.com", tel:"06 83 53 56 60"},
+{grp:"Clubs et candidatures", nom:"Julien Vedreine", role:"Cartouch Aurillac \u00b7 candidature", mail:"cartouchaurillac@gmail.com", tel:""},
+{grp:"Clubs et candidatures", nom:"Claire Sergent", role:"Les Braillards (BRUT TOUCH) \u00b7 candidature", mail:"claire.sergent01@gmail.com", tel:""},
+{grp:"Clubs et candidatures", nom:"Jacou Touch Montpellier", role:"Club \u00b7 candidature", mail:"jacoutouchmontpellier@gmail.com", tel:""},
+{grp:"Clubs et candidatures", nom:"Sol\u00e8ne Chaffaix (pr\u00e9sidente)", role:"ASUL Touch Rugby \u00b7 candidature", mail:"touchrugbylyon@gmail.com", tel:"07 84 75 98 95"},
+{grp:"Clubs et candidatures", nom:"Ludovic Beziel", role:"USAR Touch (Ratafia, Acign\u00e9) \u00b7 candidature", mail:"ludovic.beziel@acignerugby.fr", tel:""}
+];
+function ouvrirADR(ev){
+  ev.preventDefault();
+  if(CARNET_OK){ adrAfficher(); return; }
+  document.getElementById("voileADR").classList.add("ouvert");
+  document.getElementById("codeADR").value="";
+  document.getElementById("erreurADR").textContent="";
+  setTimeout(function(){document.getElementById("codeADR").focus();},50);
+}
+function fermerADR(){document.getElementById("voileADR").classList.remove("ouvert");}
+function verifierCodeADR(){
+  var c = document.getElementById("codeADR").value;
+  if(c === CODE_CRM){
+    fermerADR(); CARNET_OK = true; adrAfficher();
+  }else{
+    document.getElementById("erreurADR").textContent="Code incorrect. V\u00e9rifiez aupr\u00e8s de la commission LNT.";
+    document.getElementById("codeADR").value="";
+    document.getElementById("codeADR").focus();
+  }
+}
+document.getElementById("codeADR").addEventListener("keydown",
+function(ev){if(ev.key==="Enter"){ev.preventDefault();verifierCodeADR();}});
+function adrAfficher(){
+  document.getElementById("adrVerrou").style.display="none";
+  document.getElementById("adrContenu").style.display="";
+  adrRendre();
+}
+function adrEch(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function adrRendre(){
+  var html = "", grp = "";
+  CONTACTS.forEach(function(c, i){
+    if(c.grp !== grp){ grp = c.grp; html += "<div class='adr-grp'>" + grp + "</div>"; }
+    html += "<div class='adr-c'>"
+      + "<input type='checkbox' class='adr-chk' data-i='" + i + "'>"
+      + "<div class='adr-nom'><b>" + adrEch(c.nom) + "</b><small>" + adrEch(c.role)
+      + (c.tel ? " &#183; " + adrEch(c.tel) : "") + "</small></div>"
+      + "<span class='adr-mail'>" + adrEch(c.mail) + "</span>"
+      + "<div class='adr-btns'>"
+      + "<button class='btn violet' onclick='adrEcrire(" + i + ")'>&#201;crire</button>"
+      + "<button class='btn gris' onclick='adrCopier(" + i + ")'>Copier l&#8217;adresse</button>"
+      + "</div></div>";
+  });
+  document.getElementById("adrListe").innerHTML = html;
+}
+function adrSelection(){
+  var res = [];
+  document.querySelectorAll(".adr-chk:checked").forEach(function(x){
+    res.push(CONTACTS[parseInt(x.getAttribute("data-i"), 10)]);
+  });
+  return res;
+}
+function adrEcrire(i){
+  var c = CONTACTS[i];
+  window.location.href = "mailto:" + encodeURIComponent(c.mail)
+    + "?subject=" + encodeURIComponent("[Super Touch 2027] ");
+}
+function adrCopier(i){
+  adrCopierTexte(CONTACTS[i].mail, "Adresse copi\u00e9e : " + CONTACTS[i].mail);
+}
+function adrCopierTexte(txt, msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){alert(msg);}, function(){alert(txt);});
+  }else{ alert(txt); }
+}
+function adrMailSelection(){
+  var sel = adrSelection();
+  if(!sel.length){ alert("Cochez d\u2019abord un ou plusieurs contacts dans la liste."); return; }
+  var mails = sel.map(function(c){return c.mail;});
+  window.location.href = "mailto:?bcc=" + encodeURIComponent(mails.join(","))
+    + "&subject=" + encodeURIComponent("[Super Touch 2027] ");
+}
+function adrCopierSelection(){
+  var sel = adrSelection();
+  if(!sel.length){ alert("Cochez d\u2019abord un ou plusieurs contacts dans la liste."); return; }
+  adrCopierTexte(sel.map(function(c){return c.mail;}).join("; "),
+    sel.length + " adresse(s) copi\u00e9e(s), pr\u00eates \u00e0 coller dans Teams ou un mail.");
+}
+function adrToutCocher(v){
+  document.querySelectorAll(".adr-chk").forEach(function(x){x.checked = v;});
+}
+function adrExportCSV(){
+  var lignes = ["Nom;Adresse de messagerie;T\u00e9l\u00e9phone;Soci\u00e9t\u00e9"];
+  CONTACTS.forEach(function(c){
+    lignes.push([c.nom, c.mail, c.tel, c.role].map(function(x){
+      return "\"" + String(x).replace(/"/g, "\"\"") + "\"";
+    }).join(";"));
+  });
+  var csv = "\ufeff" + lignes.join("\r\n");
+  var blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "carnet-adresses-LNT.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
 </script>
 </body>
 </html>
