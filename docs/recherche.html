@@ -3,79 +3,277 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recherche de documents - Espace collaboratif LNT</title>
+<title>Recherche de documents &#183; Espace collaboratif LNT</title>
 <style>
-:root{--bleu:#0b5394;--bleu2:#3d85c6;--fond:#f5f7fa;--carte:#ffffff;--txt:#1e293b;--gris:#64748b;--bord:#e2e8f0}
+:root{
+--bleu:#0b5394;--bleu-f:#063c6e;--bleu-c:#3d85c6;--bleu-bg:#eaf3fb;
+--vert:#1e8e5a;--vertbg:#e8f6ef;--ambre:#b07d2b;--ambrebg:#fbf3e3;
+--rouge:#b03a3a;--rougebg:#fbeaea;--violet:#7c3aed;--violetbg:#f1e9fd;
+--gris:#64748b;--grisbg:#f1f5f9;--texte:#1e293b;--bord:#e2e8f0;--fond:#f5f7fa;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--fond);color:var(--txt);min-height:100vh}
-header{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;padding:22px 18px 18px}
-.hwrap{max-width:980px;margin:0 auto}
-h1{font-size:1.35rem;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.retour{display:inline-block;margin-top:8px;font-size:.85rem;color:#fff;text-decoration:none;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:5px 12px;border-radius:20px}
-.retour:hover{background:rgba(255,255,255,.28)}
-main{max-width:980px;margin:0 auto;padding:18px}
-.barre{display:flex;gap:10px;margin-bottom:14px}
-#q{flex:1;padding:12px 16px;font-size:1.05rem;border:1px solid var(--bord);border-radius:10px;outline:none;background:#fff}
-#q:focus{border-color:var(--bleu2);box-shadow:0 0 0 3px rgba(61,133,198,.15)}
-.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.f{padding:6px 14px;border-radius:20px;border:1px solid var(--bord);background:#fff;font-size:.85rem;cursor:pointer;color:var(--gris)}
-.f.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
-.compte{font-size:.85rem;color:var(--gris);margin-bottom:10px}
-.res{display:flex;flex-direction:column;gap:10px}
-.card{display:flex;align-items:center;gap:14px;background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:12px 16px;text-decoration:none;color:var(--txt);transition:box-shadow .15s,border-color .15s}
-.card:hover{box-shadow:0 4px 14px rgba(15,42,80,.10);border-color:var(--bleu2)}
-.badge{min-width:64px;text-align:center;font-size:.72rem;font-weight:700;padding:6px 4px;border-radius:8px;background:#eef4fb;color:var(--bleu);letter-spacing:.5px}
-.b-folder{background:#fff4e0;color:#b45309}.b-pdf{background:#fdeaea;color:#b91c1c}.b-xlsx{background:#e8f5e9;color:#15803d}
-.b-pptx{background:#fff3e0;color:#c2410c}.b-docx{background:#e3f2fd;color:#1565c0}.b-html{background:#f3e8ff;color:#7c3aed}
-.b-spreadsheet{background:#e8f5e9;color:#15803d}.b-form{background:#e0f2fe;color:#0369a1}.b-json,.b-js,.b-zip{background:#f1f5f9;color:#475569}
-.ti{flex:1;min-width:0}
-.ti b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chemin{font-size:.78rem;color:var(--gris);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.taille{font-size:.75rem;color:var(--gris);white-space:nowrap}
-.vide{text-align:center;color:var(--gris);padding:40px 0;font-size:.95rem}
-footer{max-width:980px;margin:26px auto 30px;padding:0 18px;font-size:.75rem;color:var(--gris);line-height:1.6}
-@media(max-width:600px){.barre{flex-direction:column}}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Roboto,system-ui,sans-serif;background:var(--fond);color:var(--texte);font-size:15px;-webkit-text-size-adjust:100%}
+::selection{background:#bcd9f0}
+header{background:linear-gradient(135deg,var(--bleu) 0%,var(--bleu-f) 100%);color:#fff;padding:12px 18px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(6,60,110,.35);display:flex;align-items:center;gap:12px}
+header .logo{background:#fff;border-radius:9px;padding:5px 7px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+header .logo img{display:block;height:34px;width:auto}
+header .titres{flex:1;min-width:0}
+header .titres h1{font-size:1.02rem;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .titres p{font-size:.72rem;opacity:.85;margin-top:1px}
+.retour{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:.78rem;font-weight:600;padding:8px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.35);transition:background .2s,transform .15s;white-space:nowrap}
+.retour:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+main{max-width:960px;margin:0 auto;padding:22px 14px 30px}
+.hero{background:linear-gradient(135deg,var(--bleu) 0%,var(--bleu-f) 70%);border-radius:16px;padding:30px 22px 26px;color:#fff;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(6,60,110,.25);animation:apparition .5s ease both}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero::before{width:230px;height:230px;top:-110px;right:-60px;animation:flotte 9s ease-in-out infinite}
+.hero::after{width:150px;height:150px;bottom:-70px;left:-40px;animation:flotte 7s ease-in-out infinite reverse}
+.hero h2{font-size:1.45rem;letter-spacing:.3px;margin-bottom:4px;position:relative}
+.hero .sous{font-size:.85rem;opacity:.85;margin-bottom:18px;position:relative}
+.champ{position:relative;max-width:640px;margin:0 auto}
+.champ .loupe{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:1.05rem;opacity:.55}
+#q{width:100%;padding:14px 46px 14px 46px;border:none;border-radius:12px;font-size:1.02rem;font-family:inherit;color:var(--texte);background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.18);transition:box-shadow .2s,transform .15s}
+#q:focus{outline:none;box-shadow:0 0 0 4px rgba(255,255,255,.35),0 6px 20px rgba(0,0,0,.25);transform:translateY(-1px)}
+.raccourci{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:.68rem;color:var(--gris);background:var(--grisbg);border:1px solid var(--bord);border-radius:6px;padding:3px 7px;pointer-events:none}
+.compteur-ligne{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px;flex-wrap:wrap}
+#compteur{font-size:.82rem;font-weight:700;color:var(--bleu);background:var(--bleu-bg);border-radius:20px;padding:6px 14px;animation:pulse .35s ease}
+.info-index{font-size:.72rem;color:var(--gris)}
+.filtres{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--bord);background:#fff;color:var(--texte);font-size:.76rem;font-weight:600;padding:7px 12px;border-radius:20px;cursor:pointer;transition:all .18s;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+.chip .n{font-size:.68rem;background:var(--grisbg);border-radius:10px;padding:1px 7px;color:var(--gris)}
+.chip:hover{transform:translateY(-1px);border-color:var(--bleu-c);color:var(--bleu)}
+.chip.actif{background:var(--bleu);border-color:var(--bleu);color:#fff;box-shadow:0 2px 8px rgba(11,83,148,.35)}
+.chip.actif .n{background:rgba(255,255,255,.25);color:#fff}
+#resultats{display:grid;grid-template-columns:1fr;gap:10px}
+.carte-res{background:#fff;border:1px solid var(--bord);border-left-width:5px;border-radius:13px;padding:14px 16px;display:flex;gap:13px;align-items:flex-start;transition:transform .18s,box-shadow .18s;animation:apparition .4s ease both;cursor:pointer}
+.carte-res:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,23,42,.13)}
+.icone{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex:none}
+.corps{flex:1;min-width:0}
+.titre-res{font-size:.94rem;font-weight:700;line-height:1.35;word-wrap:break-word}
+.titre-res mark{background:#fde68a;border-radius:3px;padding:0 1px}
+.badge{display:inline-block;font-size:.63rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:2px 7px;margin-bottom:5px}
+.chemin{font-size:.74rem;color:var(--gris);margin-top:3px;word-wrap:break-word}
+.chemin .sep{opacity:.5;margin:0 3px}
+.actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.b1,.b2{font-size:.74rem;font-weight:700;text-decoration:none;border-radius:7px;padding:6px 12px;transition:all .15s;border:none;cursor:pointer;font-family:inherit}
+.b1{background:var(--bleu);color:#fff}
+.b1:hover{background:var(--bleu-f);transform:translateY(-1px)}
+.b2{background:transparent;color:var(--gris);border:1px solid var(--bord)}
+.b2:hover{border-color:var(--bleu-c);color:var(--bleu)}
+.vide{text-align:center;padding:50px 20px;color:var(--gris);animation:apparition .4s ease both}
+.vide .em{font-size:2.6rem;display:block;margin-bottom:12px;animation:flotte 4s ease-in-out infinite}
+.vide b{color:var(--texte)}
+.voile{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);z-index:20;align-items:center;justify-content:center;padding:16px}
+.voile.ouvert{display:flex;animation:fondapp .25s ease both}
+.fenetre{background:#fff;border-radius:14px;padding:26px 22px;max-width:430px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35);border-top:5px solid var(--bleu);animation:popin .3s cubic-bezier(.2,1.4,.4,1) both;position:relative}
+.fenetre .croix{position:absolute;top:10px;right:12px;background:none;border:none;font-size:1.15rem;color:var(--gris);cursor:pointer;padding:4px}
+.fenetre h3{margin:0 0 10px;color:var(--bleu);font-size:1.05rem;line-height:1.4;padding-right:22px;word-wrap:break-word}
+.fenetre .f-info{font-size:.78rem;color:var(--texte);line-height:1.7;margin-bottom:16px;word-break:break-word}
+.fenetre .f-info b{color:var(--gris);font-weight:600}
+.fenetre .f-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fenetre .f-actions .btn{flex:1;text-align:center;min-width:120px}
+.btn{display:inline-block;background:var(--bleu);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn:hover{background:var(--bleu-f)}
+.btn.secondaire{background:#fff;color:var(--gris);border:1px solid var(--bord)}
+.btn.secondaire:hover{border-color:var(--bleu-c);color:var(--bleu)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--texte);color:#fff;font-size:.8rem;font-weight:600;padding:10px 20px;border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:all .3s;z-index:30;pointer-events:none}
+#toast.visible{transform:translateX(-50%) translateY(0);opacity:1}
+footer{max-width:960px;margin:0 auto;padding:6px 14px 26px}
+.pied{font-size:.7rem;color:var(--gris);line-height:1.6;border-top:1px solid var(--bord);padding-top:12px}
+.pied a{color:var(--bleu)}
+@keyframes apparition{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes fondapp{from{opacity:0}to{opacity:1}}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (max-width:620px){header .titres h1{font-size:.9rem}.retour{padding:6px 9px}.hero{padding:22px 14px 20px}.hero h2{font-size:1.15rem}}
 </style>
 </head>
 <body>
-<header><div class="hwrap">
-<h1>&#128269; Recherche de documents</h1>
-<p style="font-size:.85rem;opacity:.9;margin-top:6px">Moteur de recherche de l'Espace collaboratif LNT (dossiers et fichiers du Drive)</p>
-<a class="retour" href="https://charlytrap83-glitch.github.io/lnt/">&#8592; Retour &agrave; l'Espace collaboratif LNT</a>
-</div></header>
+<header>
+<span class="logo"><img src="data:image/png;base64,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" alt="Touch France"></span>
+<div class="titres">
+<h1>RECHERCHER UN DOCUMENT</h1>
+<p>Ligue Nationale de Touch &#183; Espace collaboratif</p>
+</div>
+<a class="retour" href="https://charlytrap83-glitch.github.io/lnt/">&#8592; Espace LNT</a>
+</header>
 <main>
-<div class="barre"><input id="q" type="search" placeholder="Rechercher un document ou un dossier (ex. : candidature Toulon, r&egrave;glement, bilan...)" autocomplete="off" autofocus></div>
-<div class="filtres" id="fil"></div>
-<div class="compte" id="compte"></div>
-<div class="res" id="res"></div>
+<section class="hero">
+<h2>Moteur de recherche de documents</h2>
+<p class="sous">Tous les dossiers et fichiers de l&#8217;Espace collaboratif LNT, retrouv&#233;s en un instant.</p>
+<div class="champ">
+<span class="loupe">&#128269;</span>
+<input id="q" type="text" placeholder="Tapez un mot-cl&#233; : r&#232;glement, candidature, Toulon, bilan&#8230;" autocomplete="off" spellcheck="false">
+<span class="raccourci">/</span>
+</div>
+</section>
+<div class="compteur-ligne">
+<span id="compteur"></span>
+<span class="info-index">Index du 1 d&#233;c. 2026 &#183; 104 &#233;l&#233;ments</span>
+</div>
+<div class="filtres" id="filtres"></div>
+<div id="resultats"></div>
 </main>
-<footer>
-Index de 104 &eacute;l&eacute;ments (dossiers et fichiers) g&eacute;n&eacute;r&eacute; le 1 d&eacute;c. 2026 &agrave; partir du Drive de l'Espace collaboratif LNT (racine Espace LNT).<br>
-Chaque r&eacute;sultat ouvre l'aper&ccedil;u Google Drive dans un nouvel onglet. Pour ajouter de nouveaux fichiers &agrave; l'index, d&eacute;poser les documents dans le Drive de l'Espace LNT puis demander la mise &agrave; jour de l'index &agrave; l'assistant.
-</footer>
+<footer><p class="pied">Index de 104 &#233;l&#233;ments (dossiers et fichiers) g&#233;n&#233;r&#233; le 1 d&#233;c. 2026 &#224; partir du Drive de l&#8217;Espace collaboratif LNT. Apr&#232;s d&#233;p&#244;t de nouveaux fichiers, demander la mise &#224; jour de l&#8217;index &#224; l&#8217;assistant. Espace r&#233;serv&#233; aux membres de la LNT et aux charg&#233;s de d&#233;veloppement Touch France &#183; <a href="https://charlytrap83-glitch.github.io/lnt/">Retour &#224; l&#8217;Espace LNT</a></p></footer>
+<div class="voile" id="voileDetail" onclick="if(event.target===this)fermerDetail()">
+<div class="fenetre">
+<button class="croix" onclick="fermerDetail()" aria-label="Fermer">&#10005;</button>
+<h3 id="dTitre"></h3>
+<div class="f-info" id="dInfo"></div>
+<div class="f-actions">
+<a class="btn" id="dOuvrir" href="#" target="_blank">Ouvrir dans Drive</a>
+<button class="btn secondaire" onclick="copierLien()">Copier le lien</button>
+</div>
+</div>
+</div>
+<div id="toast">Lien copi&#233;</div>
 <script>
-var IDX=[{"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1wW3eHM51A7QBfPSQ9a0LIeRDhZV5HYEKbM0_KpPFMDw", "f": 0, "m": "form", "s": "2689", "p": ""}, {"t": "Developpement Touch feminin", "id": "1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Documents de reunion", "id": "1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Gouvernance ethique et discipline", "id": "1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "CRM Super Touch 2027", "id": "1yl4TchMUg1Azw8dZvaoHBdzXKBWyxr5g", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Développement Touch féminin", "id": "1yxjsIIN9k5jGCYDFlgwXU2xSK1aetyj_", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Développement Touch féminin", "id": "10iYydxS4ad5ctvextZvL2bKoC-8SrxmA", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Gouvernance éthique et discipline", "id": "1s7R2t8e0z5rkTrESwVAqEzNpddXZ-OF1", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Documents de réunion", "id": "1FRmDN6z8_pTDOl8DZj-uqJN3E5kqlLpi", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Gouvernance éthique et discipline", "id": "1Cgm-5kE6xpRI0kbThq7r1m0l3wpcBE-I", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Super Touch 2027", "id": "1IcJhg_mDUsRRcOEt9mFAxdYro8Mfe6aw", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Super Touch 2028", "id": "1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Social Touch", "id": "1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Promotion du Touch", "id": "1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Documents de réunion", "id": "1mUIhsw_AxtTaoXjrqV88eRpTY9VBDuRF", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1ig2xLnNpFmfwBthRHr4ZYW13uiV4stlQX6xH6oWzsvk", "f": 0, "m": "form", "s": "18743", "p": ""}, {"t": "CANDIDATURES ST 2027", "id": "1_3yfIf7k1vmS4nPjJIXzveSZk9GFqLrpWbWGofN_uHo", "f": 0, "m": "spreadsheet", "s": "2716", "p": ""}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch.xlsx", "id": "1t06BkSydF-yVK9TVgwDS3MRBc45KJWkG", "f": 0, "m": "xlsx", "s": "83534", "p": ""}, {"t": "Annexe 3 - Modèle de Candidature SuperTouch.pptx", "id": "17YwIWqad6ExQt4TDrayNFwvolgYWu0Iu", "f": 0, "m": "pptx", "s": "17613684", "p": ""}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (réponses)", "id": "1Pv9f7mAnEnjQXbjKge8gd4B3HP3GTrz5-J-Fp1XK72g", "f": 0, "m": "spreadsheet", "s": "15283", "p": ""}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (réponses)", "id": "1rBOfYB8z21GGHB5ILVE_KzS0j08iy6-LOPhtbVpmWKc", "f": 0, "m": "spreadsheet", "s": "14604", "p": ""}, {"t": "backoffice.js", "id": "1b2qIJ5Qay2h8Drq4OGqFAUGSSWieLour", "f": 0, "m": "js", "s": "73703", "p": "CRM Super Touch 2027"}, {"t": "SuperTouch2027-mobile.html", "id": "13-9vOUz17B3vW-FCxEHUHDLpE_4-7epl", "f": 0, "m": "html", "s": "2734551", "p": "CRM Super Touch 2027"}, {"t": "SuperTouch2027-LNT.html", "id": "1ZiSGSYg6YOfiC0J7-qgJCPG45x5lue0C", "f": 0, "m": "html", "s": "2734551", "p": "CRM Super Touch 2027"}, {"t": "SuperTouch2027.html", "id": "1APZI_6tKBmq-53NqCuSo1ThTZSGxQfhC", "f": 0, "m": "html", "s": "2661419", "p": "CRM Super Touch 2027"}, {"t": "ST2027-echanges", "id": "1FFQbO0fCIlkdfMJ628589jycQi2RBXZC", "f": 1, "m": "folder", "s": null, "p": "CRM Super Touch 2027"}, {"t": "Recensement des lieux d'accueil du SuperTouch.xlsx", "id": "1R7dQo2Lj2b4KkhzKTJEWy40vZw32OLoY", "f": 0, "m": "xlsx", "s": "19807", "p": "CRM Super Touch 2027"}, {"t": "ST2027-veille-code.zip", "id": "1CdvriVDmoBxxxk8IlB2oiMwUNfbaepRS", "f": 0, "m": "zip", "s": "57258", "p": "CRM Super Touch 2027"}, {"t": "Depots clubs", "id": "1ASGZD9B5GROSk5WetVFWQ6b7GacKzxiU", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027"}, {"t": "Documents de travail", "id": "1sxhULvT8jUmhpDlJ-siSkjczYJN8gOa0", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027"}, {"t": "e2b-202611121405.json", "id": "1h-3q3CTq-PvfG9fN2I4Upr3iyh-S6AGb", "f": 0, "m": "json", "s": "2927", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "e2b-202611060955 (2).json", "id": "1h0ROcWxnnsSYyI7GtPa9jIaDqTVv831w", "f": 0, "m": "json", "s": "349", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "e2b-202611060955 (1).json", "id": "1zg4sysT7jHanSe_g54SD03lX06RiIbs2", "f": 0, "m": "json", "s": "349", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "e2b-202611060955.json", "id": "1AalQbtto6ZZ2_7SqZwF1EtxfS3fdw9Hx", "f": 0, "m": "json", "s": "168", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "e2b-202611060820.json", "id": "1-_EYoVrmwNFAFs2WuEV0mRBeVw7gB1R6", "f": 0, "m": "json", "s": "168", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "crm-export-charles.json", "id": "1L_xOTPCvF6G8wQJWbOwaLHYVidb_1Ovi", "f": 0, "m": "json", "s": "221", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "Bilan du championnat 2026", "id": "1oom81Lr9tT4wLX4S2SNYC-eEZkXCM988", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail"}, {"t": "CANDIDATURES ST 2027", "id": "1k2uOGgPewahLGNJlyhoR4yvx6HRM8BJE", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail"}, {"t": "CANDIDATURES ST 2027 (feuille de suivi)", "id": "1Bthvdr800HHRivs4k6AdMxSaIK920oZkhs3SVCant78", "f": 0, "m": "spreadsheet", "s": "3261", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Expressions-intentions-SuperTouch-2027.pdf", "id": "1ZEG4VYakJk6wG2kmSaXS_7Ug2LzA5k-h", "f": 0, "m": "pdf", "s": "906944", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Carte-France-SuperTouch-2027-Option la Rochelle.pdf", "id": "1GW-X_TBOITsHc8tdsU6OcvUhdis4VCEu", "f": 0, "m": "pdf", "s": "733752", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Carte-France-SuperTouch-2027-Option sans La Rochelle.pdf", "id": "1xoCe5topaqzQKqgUgEuXVp3DYdrGFqCO", "f": 0, "m": "pdf", "s": "733394", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Candidatures journées Super Touch 2027.pdf", "id": "11KzdEJSMxsqx7_kwZCdP0WAxNxckJtKr", "f": 0, "m": "pdf", "s": "64222", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Grille de scroring candidature journées Super Touch 2027.xlsx", "id": "1HCRZSO_Sw0ZShbiDEUH6qRUAoYxhXBzq", "f": 0, "m": "xlsx", "s": "323665", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Vs par weekend-SuperTouch-v3.pdf", "id": "1rGWnqu2mdT7itG6q9p_ey5J_JVh0Lx3r", "f": 0, "m": "pdf", "s": "1035677", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Candidatures journées-Super Touch 2027.pdf", "id": "1CSoPVkEyTsOFGLqrFoDSmIGOMy6x8X_i", "f": 0, "m": "pdf", "s": "95469", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Méthodologie recueil cotation candidatures-SuperTouch 2027.docx", "id": "1o-PUK9lIg0M_OkezteBbnZJRODI74JrH", "f": 0, "m": "docx", "s": "1681340", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Méthodologie recueil candidatures -Super Touch 2027.pdf", "id": "1t2x04gGSaCcw-wzM1GYD5t3wjYZzVjxl", "f": 0, "m": "pdf", "s": "728563", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Candidatures-SuperTouch-2027.pptx", "id": "13yifDNzsnMZuo2jvjVZzKcu0P_5NSd4_", "f": 0, "m": "pptx", "s": "1021033", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Cahier des charges - Organisation d’une Journée Championnat de France Super Touch.pdf", "id": "1DTa6HZxG4Lz_yzOrYdSHTJmTkGIF7ZWU", "f": 0, "m": "pdf", "s": "3206210", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Annexe 3 - Modèle de Candidature SuperTouch.pptx", "id": "1TzI8uwoXvv7kHz6Ewpn05hHXSstmq6CH", "f": 0, "m": "pptx", "s": "17613684", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch.xlsx", "id": "1_2qALGyaFeZwuSLopBLCl261-uovrE6s", "f": 0, "m": "xlsx", "s": "83534", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat - Enquête à destination des clubs", "id": "1J4_eUTXRE2DVU57eZ9X32Zp9mL_juuyKRfYAnBYei9E", "f": 0, "m": "form", "s": "2628", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (v2)", "id": "1CKDeks-X90MpYHrwjCumTAvgxmaKCHLcFfzYX_jExBI", "f": 0, "m": "form", "s": "2655", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (2)", "id": "1TJfCXqq7Gdc8XJlmBFqJ1F0kFO9MyrJlD6blq0mXiS0", "f": 0, "m": "form", "s": "2684", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1X9W7VtGEUJdK_EDNIx1Nqa3dmpUZ_zQMXkyXOMlRes0", "f": 0, "m": "form", "s": "2698", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (réponses)", "id": "114NyQPYcwHBn5NrnSuVAHi9ZHvL23dRjvE59UozH9uU", "f": 0, "m": "spreadsheet", "s": "15282", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1hmO7GkWsW5nhi9TVoLunMLPSmUOmauu77Hp5PfvATgI", "f": 0, "m": "form", "s": "2689", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (v3)", "id": "1bC0h7vKbBDdn4yICirx-SDjrUTxZd0-NYshuWrZjt_M", "f": 0, "m": "form", "s": "2628", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (v2)", "id": "1F7dnR_fLiTo0z3W4d3J7KbIMYbZpww__V9KMXjdHAGM", "f": 0, "m": "form", "s": "2655", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (2)", "id": "1YQVwTUdBX4VW1FOClf0rpXd3vS2f1KsHaYylXdyIr6k", "f": 0, "m": "form", "s": "2684", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1K7aJwld1rBtzBqpdqOeiTDrGrmoI6G6dbfxTsc8KI6c", "f": 0, "m": "form", "s": "2698", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (réponses)", "id": "1_jX7VDYFi7L3-AD6uwYGJpIHrIbqojhOpxHuhnMvZE0", "f": 0, "m": "spreadsheet", "s": "15206", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1MPGkfll9dZfqYNKhLSE1wVVW9nmCHQDHs_vwIl8AcCM", "f": 0, "m": "form", "s": "2689", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan 2026 - Copie des réponses (feuille liée, racine)", "id": "1Xf_cOJpv-1O4caqCAB80Low-l1dK_lbXfHBs-rEqJq4", "f": 0, "m": "spreadsheet", "s": "15206", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan 2026 - Réponses des clubs (original, racine)", "id": "1cH6pH0cvq4Frm9UIn0rk_mVnGsNd2FdYo4sFS5-1kCQ", "f": 0, "m": "spreadsheet", "s": "15285", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan 2026 - Enquête à destination des clubs (export, racine)", "id": "1xdeTrZa38YnlZapxP12ni3JZwhoVV7r7qngljA8iSqA", "f": 0, "m": "form", "s": "2689", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "BORDEAUX", "id": "102Op2mTEECazyZv3tz3U2UyXCzyFMuk5", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "LA ROCHELLE", "id": "17b9hbCXHTZB1UJGc_aSydepJjpz6Fy1Q", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "TOULON", "id": "1HfBdK9V6lXb_LY3qbNGcYm_2QhuZjrkf", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "ROUBAIX", "id": "1LculgIbiARj9q6WfTDz6Zy5S4BfSpfxI", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "CLERMONT", "id": "12BucBjXuQf8kJigQFH6EgFshVwHwzEDs", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "TOULOUSE", "id": "1vEQkJyezkVchGrt24kbjtO10XSHBTjr_", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "VIRIAT", "id": "140UGj_QiEFGyUaJPr0zwDiAWrmLbrN8w", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "Historique SuperTouch", "id": "1EDZ-IEvNQ5iOCaoGoeNVDfcvQOPJrqU9", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "SCORING et RESULTATS", "id": "1Kk2fjHwDWY1wLAW60-qBo5QVgrP6m0qm", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "Reglements", "id": "1n_P_G_ktDgdBSwmigB6P8DwG3UgITWHl", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "Communiqués", "id": "1UgpE27-NIVw-gXKOlVzkPbLhAA-RPAE_", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "Candidature SuperTouch BDX.pptx", "id": "1VE3O4WsfHi9JogFyLQi34O462iNKkCUu", "f": 0, "m": "pptx", "s": "7672248", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / BORDEAUX"}, {"t": "Candidature_Bordeaux_SuperTouch_J1MIXTES.xlsx", "id": "1Trm8YS5TKCAZ5uvF5yky4fx_lW6SL2SP", "f": 0, "m": "xlsx", "s": "26870", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / BORDEAUX"}, {"t": "Candidature BORDEAUX.pdf", "id": "1gJaaya51FGdSqajnMPZPvSA0ZJJN3JLL", "f": 0, "m": "pdf", "s": "1475967", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / BORDEAUX"}, {"t": "Dossier Présentation touch france.pptx", "id": "1LvuxeVgxnVcWx2Uf0xBz5QhmRtZbONsu", "f": 0, "m": "pptx", "s": "9581505", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / LA ROCHELLE"}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch.xlsx", "id": "1oBHZgc12Xa7jVRb32eaIHjVrUA1UXwg8", "f": 0, "m": "xlsx", "s": "61954", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / LA ROCHELLE"}, {"t": "Candidature LA ROCHELLE.pdf", "id": "1NxHA6ZcNS0gH4Y1_hNaz3hHD9BndEPpL", "f": 0, "m": "pdf", "s": "1784322", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / LA ROCHELLE"}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch TOULON.xlsx", "id": "1oK843yKZ45NOsdpur00ny1Hv2LTHcIeM", "f": 0, "m": "xlsx", "s": "36557", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULON"}, {"t": "organisation finales supertouch Toulon.pptx", "id": "1YpWjTO3eqTYR-Z7fKKU-8TK0bptX30OI", "f": 0, "m": "pptx", "s": "37602016", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULON"}, {"t": "Candidature TOULON.pdf", "id": "1m1SwhXu2RbDm8LO6SSo5JMsdV5KgT_vH", "f": 0, "m": "pdf", "s": "59824784", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULON"}, {"t": "Candidature Super Touch - Roubaix 2027 (1).pptx", "id": "1f8s2Ro8fKmHfRSRHgHiqp_6uYpyZYcMp", "f": 0, "m": "pptx", "s": "46901313", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / ROUBAIX"}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch - Roubaix 2027 (2).xlsx", "id": "1V1zBQvAGG6Io2a_uoDFcvJ33qjl6IkU0", "f": 0, "m": "xlsx", "s": "58498", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / ROUBAIX"}, {"t": "Candidature ROUBAIX.pdf", "id": "17FptlYa9OieKcVntR-VNqaFGP9MfkyMm", "f": 0, "m": "pdf", "s": "3930874", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / ROUBAIX"}, {"t": "livret-organisation-ST (1).pptx", "id": "1co7TuE_CetivE_3CYxX-z1KwlnhPeYh_", "f": 0, "m": "pptx", "s": "8370605", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / CLERMONT"}, {"t": "Annexe-1-Checklist-de-Candidature-SuperTouch CLERMONT OUISTI TOUCH FINALES MIXTES.xlsx", "id": "1LCWT8cRd_Evh49SnWFZ4bMGVya_Lc_fj", "f": 0, "m": "xlsx", "s": "56683", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / CLERMONT"}, {"t": "Candidature CLERMONT OUISTI TOUCH.pdf", "id": "1TFBIvar1-w1Urtvs3k3TksDkZf8fjHOF", "f": 0, "m": "pdf", "s": "3368449", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / CLERMONT"}, {"t": "Annexe-1-Checklist-de-Candidature-SuperTouch CLERMONT OUISTI TOUCH -J1 WOMENS-MENS.xlsx", "id": "1UTrX84Iwf3FZ-Uj3vd3Z8uLGzjeO8x8x", "f": 0, "m": "xlsx", "s": "33304", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / CLERMONT"}, {"t": "Checklist de Candidature - SuperTouch TOULOUSE TOUCH- FINALES WOMENS MENS.xlsx", "id": "16NwwVaIrvoaNwXCO6uZN9JDfIYl8Lthp", "f": 0, "m": "xlsx", "s": "31346", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULOUSE"}, {"t": "Visuels Toulouse.pptx", "id": "1rGSsNDH6pKEvE4e60gfIIuJvR-rUBZjh", "f": 0, "m": "pptx", "s": "684251", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULOUSE"}, {"t": "Candidature TOULOUSE.pdf", "id": "1tc25DPkTFBQUznM-NzIaUJ_7huMmxGin", "f": 0, "m": "pdf", "s": "287376", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULOUSE"}, {"t": "Candidature Rugby Club de Viriat - SuperTouch Finale WOMENS MENS.xlsx", "id": "1fPHF4dzsEDFeRLia9JqST9c6cxqIIp5a", "f": 0, "m": "xlsx", "s": "85393", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / VIRIAT"}, {"t": "Candidature Rugby Club de Viriat - SuperTouch Finale Hommes Femmes.pptx", "id": "1_QI6cbcLHKsemFW-yprbnlphLe0tzA43", "f": 0, "m": "pptx", "s": "1202391", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / VIRIAT"}, {"t": "Candidature VIRIAT.pdf", "id": "1kW_Iw4NpHLZIs_xy2yowc2JfnE7YPoge", "f": 0, "m": "pdf", "s": "1328828", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / VIRIAT"}, {"t": "Recensement des lieux d'accueil du SuperTouch.xlsx", "id": "1Li6rN2_9XVw0tTh1Oc1OmGD_uh6-Ocu2", "f": 0, "m": "xlsx", "s": "19807", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / Historique SuperTouch"}, {"t": "Reglement accession nouveaux clubs au SuperTouch.pdf", "id": "1l1TAaUFQB6j8lgH2qBdY3FV1WPIykDas", "f": 0, "m": "pdf", "s": "141084", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / Reglements"}, {"t": "Reglement du SuperTouch 2027.pdf", "id": "1afuHbM468b92hL-H0mknKefUmUZENX5v", "f": 0, "m": "pdf", "s": "700433", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / Reglements"}, {"t": "20261104_LNT_Touch_France_communique_Dates_et_lieux_ST_2027.pdf", "id": "17ybPzE_z0Paoov7nQSlOlkgFsVUfVhsM", "f": 0, "m": "pdf", "s": "371916", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / Communiqués"}];
-var TYPES=[["","Tous"],["folder","Dossiers"],["pdf","PDF"],["xlsx","Tableurs XLSX"],["pptx","Pr&eacute;sentations PPTX"],["docx","Documents Word"],["spreadsheet","Google Sheets"],["form","Google Forms"],["html","CRM"],["json","E2B / JSON"]];
-var FIL="";
+var INDEX=[{"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1wW3eHM51A7QBfPSQ9a0LIeRDhZV5HYEKbM0_KpPFMDw", "f": 0, "m": "form", "s": "2689", "p": ""}, {"t": "Developpement Touch feminin", "id": "1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Documents de reunion", "id": "1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Gouvernance ethique et discipline", "id": "1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "CRM Super Touch 2027", "id": "1yl4TchMUg1Azw8dZvaoHBdzXKBWyxr5g", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Développement Touch féminin", "id": "1yxjsIIN9k5jGCYDFlgwXU2xSK1aetyj_", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Développement Touch féminin", "id": "10iYydxS4ad5ctvextZvL2bKoC-8SrxmA", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Gouvernance éthique et discipline", "id": "1s7R2t8e0z5rkTrESwVAqEzNpddXZ-OF1", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Documents de réunion", "id": "1FRmDN6z8_pTDOl8DZj-uqJN3E5kqlLpi", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Gouvernance éthique et discipline", "id": "1Cgm-5kE6xpRI0kbThq7r1m0l3wpcBE-I", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Super Touch 2027", "id": "1IcJhg_mDUsRRcOEt9mFAxdYro8Mfe6aw", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Super Touch 2028", "id": "1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Social Touch", "id": "1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Promotion du Touch", "id": "1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Documents de réunion", "id": "1mUIhsw_AxtTaoXjrqV88eRpTY9VBDuRF", "f": 1, "m": "folder", "s": null, "p": ""}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1ig2xLnNpFmfwBthRHr4ZYW13uiV4stlQX6xH6oWzsvk", "f": 0, "m": "form", "s": "18743", "p": ""}, {"t": "CANDIDATURES ST 2027", "id": "1_3yfIf7k1vmS4nPjJIXzveSZk9GFqLrpWbWGofN_uHo", "f": 0, "m": "spreadsheet", "s": "2716", "p": ""}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch.xlsx", "id": "1t06BkSydF-yVK9TVgwDS3MRBc45KJWkG", "f": 0, "m": "xlsx", "s": "83534", "p": ""}, {"t": "Annexe 3 - Modèle de Candidature SuperTouch.pptx", "id": "17YwIWqad6ExQt4TDrayNFwvolgYWu0Iu", "f": 0, "m": "pptx", "s": "17613684", "p": ""}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (réponses)", "id": "1Pv9f7mAnEnjQXbjKge8gd4B3HP3GTrz5-J-Fp1XK72g", "f": 0, "m": "spreadsheet", "s": "15283", "p": ""}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (réponses)", "id": "1rBOfYB8z21GGHB5ILVE_KzS0j08iy6-LOPhtbVpmWKc", "f": 0, "m": "spreadsheet", "s": "14604", "p": ""}, {"t": "backoffice.js", "id": "1b2qIJ5Qay2h8Drq4OGqFAUGSSWieLour", "f": 0, "m": "js", "s": "73703", "p": "CRM Super Touch 2027"}, {"t": "SuperTouch2027-mobile.html", "id": "13-9vOUz17B3vW-FCxEHUHDLpE_4-7epl", "f": 0, "m": "html", "s": "2734551", "p": "CRM Super Touch 2027"}, {"t": "SuperTouch2027-LNT.html", "id": "1ZiSGSYg6YOfiC0J7-qgJCPG45x5lue0C", "f": 0, "m": "html", "s": "2734551", "p": "CRM Super Touch 2027"}, {"t": "SuperTouch2027.html", "id": "1APZI_6tKBmq-53NqCuSo1ThTZSGxQfhC", "f": 0, "m": "html", "s": "2661419", "p": "CRM Super Touch 2027"}, {"t": "ST2027-echanges", "id": "1FFQbO0fCIlkdfMJ628589jycQi2RBXZC", "f": 1, "m": "folder", "s": null, "p": "CRM Super Touch 2027"}, {"t": "Recensement des lieux d'accueil du SuperTouch.xlsx", "id": "1R7dQo2Lj2b4KkhzKTJEWy40vZw32OLoY", "f": 0, "m": "xlsx", "s": "19807", "p": "CRM Super Touch 2027"}, {"t": "ST2027-veille-code.zip", "id": "1CdvriVDmoBxxxk8IlB2oiMwUNfbaepRS", "f": 0, "m": "zip", "s": "57258", "p": "CRM Super Touch 2027"}, {"t": "Depots clubs", "id": "1ASGZD9B5GROSk5WetVFWQ6b7GacKzxiU", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027"}, {"t": "Documents de travail", "id": "1sxhULvT8jUmhpDlJ-siSkjczYJN8gOa0", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027"}, {"t": "e2b-202611121405.json", "id": "1h-3q3CTq-PvfG9fN2I4Upr3iyh-S6AGb", "f": 0, "m": "json", "s": "2927", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "e2b-202611060955 (2).json", "id": "1h0ROcWxnnsSYyI7GtPa9jIaDqTVv831w", "f": 0, "m": "json", "s": "349", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "e2b-202611060955 (1).json", "id": "1zg4sysT7jHanSe_g54SD03lX06RiIbs2", "f": 0, "m": "json", "s": "349", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "e2b-202611060955.json", "id": "1AalQbtto6ZZ2_7SqZwF1EtxfS3fdw9Hx", "f": 0, "m": "json", "s": "168", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "e2b-202611060820.json", "id": "1-_EYoVrmwNFAFs2WuEV0mRBeVw7gB1R6", "f": 0, "m": "json", "s": "168", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "crm-export-charles.json", "id": "1L_xOTPCvF6G8wQJWbOwaLHYVidb_1Ovi", "f": 0, "m": "json", "s": "221", "p": "CRM Super Touch 2027 / ST2027-echanges"}, {"t": "Bilan du championnat 2026", "id": "1oom81Lr9tT4wLX4S2SNYC-eEZkXCM988", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail"}, {"t": "CANDIDATURES ST 2027", "id": "1k2uOGgPewahLGNJlyhoR4yvx6HRM8BJE", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail"}, {"t": "CANDIDATURES ST 2027 (feuille de suivi)", "id": "1Bthvdr800HHRivs4k6AdMxSaIK920oZkhs3SVCant78", "f": 0, "m": "spreadsheet", "s": "3261", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Expressions-intentions-SuperTouch-2027.pdf", "id": "1ZEG4VYakJk6wG2kmSaXS_7Ug2LzA5k-h", "f": 0, "m": "pdf", "s": "906944", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Carte-France-SuperTouch-2027-Option la Rochelle.pdf", "id": "1GW-X_TBOITsHc8tdsU6OcvUhdis4VCEu", "f": 0, "m": "pdf", "s": "733752", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Carte-France-SuperTouch-2027-Option sans La Rochelle.pdf", "id": "1xoCe5topaqzQKqgUgEuXVp3DYdrGFqCO", "f": 0, "m": "pdf", "s": "733394", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Candidatures journées Super Touch 2027.pdf", "id": "11KzdEJSMxsqx7_kwZCdP0WAxNxckJtKr", "f": 0, "m": "pdf", "s": "64222", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Grille de scroring candidature journées Super Touch 2027.xlsx", "id": "1HCRZSO_Sw0ZShbiDEUH6qRUAoYxhXBzq", "f": 0, "m": "xlsx", "s": "323665", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Vs par weekend-SuperTouch-v3.pdf", "id": "1rGWnqu2mdT7itG6q9p_ey5J_JVh0Lx3r", "f": 0, "m": "pdf", "s": "1035677", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Candidatures journées-Super Touch 2027.pdf", "id": "1CSoPVkEyTsOFGLqrFoDSmIGOMy6x8X_i", "f": 0, "m": "pdf", "s": "95469", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Méthodologie recueil cotation candidatures-SuperTouch 2027.docx", "id": "1o-PUK9lIg0M_OkezteBbnZJRODI74JrH", "f": 0, "m": "docx", "s": "1681340", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Méthodologie recueil candidatures -Super Touch 2027.pdf", "id": "1t2x04gGSaCcw-wzM1GYD5t3wjYZzVjxl", "f": 0, "m": "pdf", "s": "728563", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Candidatures-SuperTouch-2027.pptx", "id": "13yifDNzsnMZuo2jvjVZzKcu0P_5NSd4_", "f": 0, "m": "pptx", "s": "1021033", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Cahier des charges - Organisation d’une Journée Championnat de France Super Touch.pdf", "id": "1DTa6HZxG4Lz_yzOrYdSHTJmTkGIF7ZWU", "f": 0, "m": "pdf", "s": "3206210", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Annexe 3 - Modèle de Candidature SuperTouch.pptx", "id": "1TzI8uwoXvv7kHz6Ewpn05hHXSstmq6CH", "f": 0, "m": "pptx", "s": "17613684", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch.xlsx", "id": "1_2qALGyaFeZwuSLopBLCl261-uovrE6s", "f": 0, "m": "xlsx", "s": "83534", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat - Enquête à destination des clubs", "id": "1J4_eUTXRE2DVU57eZ9X32Zp9mL_juuyKRfYAnBYei9E", "f": 0, "m": "form", "s": "2628", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (v2)", "id": "1CKDeks-X90MpYHrwjCumTAvgxmaKCHLcFfzYX_jExBI", "f": 0, "m": "form", "s": "2655", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (2)", "id": "1TJfCXqq7Gdc8XJlmBFqJ1F0kFO9MyrJlD6blq0mXiS0", "f": 0, "m": "form", "s": "2684", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1X9W7VtGEUJdK_EDNIx1Nqa3dmpUZ_zQMXkyXOMlRes0", "f": 0, "m": "form", "s": "2698", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (réponses)", "id": "114NyQPYcwHBn5NrnSuVAHi9ZHvL23dRjvE59UozH9uU", "f": 0, "m": "spreadsheet", "s": "15282", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1hmO7GkWsW5nhi9TVoLunMLPSmUOmauu77Hp5PfvATgI", "f": 0, "m": "form", "s": "2689", "p": "Super Touch 2027 / Documents de travail"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (v3)", "id": "1bC0h7vKbBDdn4yICirx-SDjrUTxZd0-NYshuWrZjt_M", "f": 0, "m": "form", "s": "2628", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (v2)", "id": "1F7dnR_fLiTo0z3W4d3J7KbIMYbZpww__V9KMXjdHAGM", "f": 0, "m": "form", "s": "2655", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (2)", "id": "1YQVwTUdBX4VW1FOClf0rpXd3vS2f1KsHaYylXdyIr6k", "f": 0, "m": "form", "s": "2684", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Copie de Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1K7aJwld1rBtzBqpdqOeiTDrGrmoI6G6dbfxTsc8KI6c", "f": 0, "m": "form", "s": "2698", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs (réponses)", "id": "1_jX7VDYFi7L3-AD6uwYGJpIHrIbqojhOpxHuhnMvZE0", "f": 0, "m": "spreadsheet", "s": "15206", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan du championnat du SuperTouch 2026 - Enquête à destination des clubs", "id": "1MPGkfll9dZfqYNKhLSE1wVVW9nmCHQDHs_vwIl8AcCM", "f": 0, "m": "form", "s": "2689", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan 2026 - Copie des réponses (feuille liée, racine)", "id": "1Xf_cOJpv-1O4caqCAB80Low-l1dK_lbXfHBs-rEqJq4", "f": 0, "m": "spreadsheet", "s": "15206", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan 2026 - Réponses des clubs (original, racine)", "id": "1cH6pH0cvq4Frm9UIn0rk_mVnGsNd2FdYo4sFS5-1kCQ", "f": 0, "m": "spreadsheet", "s": "15285", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "Bilan 2026 - Enquête à destination des clubs (export, racine)", "id": "1xdeTrZa38YnlZapxP12ni3JZwhoVV7r7qngljA8iSqA", "f": 0, "m": "form", "s": "2689", "p": "Super Touch 2027 / Documents de travail / Bilan du championnat 2026"}, {"t": "BORDEAUX", "id": "102Op2mTEECazyZv3tz3U2UyXCzyFMuk5", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "LA ROCHELLE", "id": "17b9hbCXHTZB1UJGc_aSydepJjpz6Fy1Q", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "TOULON", "id": "1HfBdK9V6lXb_LY3qbNGcYm_2QhuZjrkf", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "ROUBAIX", "id": "1LculgIbiARj9q6WfTDz6Zy5S4BfSpfxI", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "CLERMONT", "id": "12BucBjXuQf8kJigQFH6EgFshVwHwzEDs", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "TOULOUSE", "id": "1vEQkJyezkVchGrt24kbjtO10XSHBTjr_", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "VIRIAT", "id": "140UGj_QiEFGyUaJPr0zwDiAWrmLbrN8w", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "Historique SuperTouch", "id": "1EDZ-IEvNQ5iOCaoGoeNVDfcvQOPJrqU9", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "SCORING et RESULTATS", "id": "1Kk2fjHwDWY1wLAW60-qBo5QVgrP6m0qm", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "Reglements", "id": "1n_P_G_ktDgdBSwmigB6P8DwG3UgITWHl", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "Communiqués", "id": "1UgpE27-NIVw-gXKOlVzkPbLhAA-RPAE_", "f": 1, "m": "folder", "s": null, "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027"}, {"t": "Candidature SuperTouch BDX.pptx", "id": "1VE3O4WsfHi9JogFyLQi34O462iNKkCUu", "f": 0, "m": "pptx", "s": "7672248", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / BORDEAUX"}, {"t": "Candidature_Bordeaux_SuperTouch_J1MIXTES.xlsx", "id": "1Trm8YS5TKCAZ5uvF5yky4fx_lW6SL2SP", "f": 0, "m": "xlsx", "s": "26870", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / BORDEAUX"}, {"t": "Candidature BORDEAUX.pdf", "id": "1gJaaya51FGdSqajnMPZPvSA0ZJJN3JLL", "f": 0, "m": "pdf", "s": "1475967", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / BORDEAUX"}, {"t": "Dossier Présentation touch france.pptx", "id": "1LvuxeVgxnVcWx2Uf0xBz5QhmRtZbONsu", "f": 0, "m": "pptx", "s": "9581505", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / LA ROCHELLE"}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch.xlsx", "id": "1oBHZgc12Xa7jVRb32eaIHjVrUA1UXwg8", "f": 0, "m": "xlsx", "s": "61954", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / LA ROCHELLE"}, {"t": "Candidature LA ROCHELLE.pdf", "id": "1NxHA6ZcNS0gH4Y1_hNaz3hHD9BndEPpL", "f": 0, "m": "pdf", "s": "1784322", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / LA ROCHELLE"}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch TOULON.xlsx", "id": "1oK843yKZ45NOsdpur00ny1Hv2LTHcIeM", "f": 0, "m": "xlsx", "s": "36557", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULON"}, {"t": "organisation finales supertouch Toulon.pptx", "id": "1YpWjTO3eqTYR-Z7fKKU-8TK0bptX30OI", "f": 0, "m": "pptx", "s": "37602016", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULON"}, {"t": "Candidature TOULON.pdf", "id": "1m1SwhXu2RbDm8LO6SSo5JMsdV5KgT_vH", "f": 0, "m": "pdf", "s": "59824784", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULON"}, {"t": "Candidature Super Touch - Roubaix 2027 (1).pptx", "id": "1f8s2Ro8fKmHfRSRHgHiqp_6uYpyZYcMp", "f": 0, "m": "pptx", "s": "46901313", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / ROUBAIX"}, {"t": "Annexe 1 - Checklist de Candidature - SuperTouch - Roubaix 2027 (2).xlsx", "id": "1V1zBQvAGG6Io2a_uoDFcvJ33qjl6IkU0", "f": 0, "m": "xlsx", "s": "58498", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / ROUBAIX"}, {"t": "Candidature ROUBAIX.pdf", "id": "17FptlYa9OieKcVntR-VNqaFGP9MfkyMm", "f": 0, "m": "pdf", "s": "3930874", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / ROUBAIX"}, {"t": "livret-organisation-ST (1).pptx", "id": "1co7TuE_CetivE_3CYxX-z1KwlnhPeYh_", "f": 0, "m": "pptx", "s": "8370605", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / CLERMONT"}, {"t": "Annexe-1-Checklist-de-Candidature-SuperTouch CLERMONT OUISTI TOUCH FINALES MIXTES.xlsx", "id": "1LCWT8cRd_Evh49SnWFZ4bMGVya_Lc_fj", "f": 0, "m": "xlsx", "s": "56683", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / CLERMONT"}, {"t": "Candidature CLERMONT OUISTI TOUCH.pdf", "id": "1TFBIvar1-w1Urtvs3k3TksDkZf8fjHOF", "f": 0, "m": "pdf", "s": "3368449", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / CLERMONT"}, {"t": "Annexe-1-Checklist-de-Candidature-SuperTouch CLERMONT OUISTI TOUCH -J1 WOMENS-MENS.xlsx", "id": "1UTrX84Iwf3FZ-Uj3vd3Z8uLGzjeO8x8x", "f": 0, "m": "xlsx", "s": "33304", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / CLERMONT"}, {"t": "Checklist de Candidature - SuperTouch TOULOUSE TOUCH- FINALES WOMENS MENS.xlsx", "id": "16NwwVaIrvoaNwXCO6uZN9JDfIYl8Lthp", "f": 0, "m": "xlsx", "s": "31346", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULOUSE"}, {"t": "Visuels Toulouse.pptx", "id": "1rGSsNDH6pKEvE4e60gfIIuJvR-rUBZjh", "f": 0, "m": "pptx", "s": "684251", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULOUSE"}, {"t": "Candidature TOULOUSE.pdf", "id": "1tc25DPkTFBQUznM-NzIaUJ_7huMmxGin", "f": 0, "m": "pdf", "s": "287376", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / TOULOUSE"}, {"t": "Candidature Rugby Club de Viriat - SuperTouch Finale WOMENS MENS.xlsx", "id": "1fPHF4dzsEDFeRLia9JqST9c6cxqIIp5a", "f": 0, "m": "xlsx", "s": "85393", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / VIRIAT"}, {"t": "Candidature Rugby Club de Viriat - SuperTouch Finale Hommes Femmes.pptx", "id": "1_QI6cbcLHKsemFW-yprbnlphLe0tzA43", "f": 0, "m": "pptx", "s": "1202391", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / VIRIAT"}, {"t": "Candidature VIRIAT.pdf", "id": "1kW_Iw4NpHLZIs_xy2yowc2JfnE7YPoge", "f": 0, "m": "pdf", "s": "1328828", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / VIRIAT"}, {"t": "Recensement des lieux d'accueil du SuperTouch.xlsx", "id": "1Li6rN2_9XVw0tTh1Oc1OmGD_uh6-Ocu2", "f": 0, "m": "xlsx", "s": "19807", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / Historique SuperTouch"}, {"t": "Reglement accession nouveaux clubs au SuperTouch.pdf", "id": "1l1TAaUFQB6j8lgH2qBdY3FV1WPIykDas", "f": 0, "m": "pdf", "s": "141084", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / Reglements"}, {"t": "Reglement du SuperTouch 2027.pdf", "id": "1afuHbM468b92hL-H0mknKefUmUZENX5v", "f": 0, "m": "pdf", "s": "700433", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / Reglements"}, {"t": "20261104_LNT_Touch_France_communique_Dates_et_lieux_ST_2027.pdf", "id": "17ybPzE_z0Paoov7nQSlOlkgFsVUfVhsM", "f": 0, "m": "pdf", "s": "371916", "p": "Super Touch 2027 / Documents de travail / CANDIDATURES ST 2027 / Communiqués"}];
+var STYLES={
+ folder:{c:"#0b5394",bg:"#eaf3fb",ic:"&#128193;",nom:"Dossier"},
+ pdf:{c:"#c0392b",bg:"#fdecea",ic:"&#128196;",nom:"PDF"},
+ xlsx:{c:"#1e8e5a",bg:"#e8f6ef",ic:"&#128202;",nom:"XLSX"},
+ spreadsheet:{c:"#1e8e5a",bg:"#e8f6ef",ic:"&#128202;",nom:"Google Sheets"},
+ pptx:{c:"#b07d2b",bg:"#fbf3e3",ic:"&#128209;",nom:"PPTX"},
+ docx:{c:"#3b6fb5",bg:"#eaf1fb",ic:"&#128221;",nom:"DOCX"},
+ form:{c:"#7c3aed",bg:"#f1e9fd",ic:"&#128203;",nom:"Google Forms"},
+ html:{c:"#64748b",bg:"#f1f5f9",ic:"&#127760;",nom:"HTML"},
+ js:{c:"#b03a3a",bg:"#fbeaea",ic:"&#9881;",nom:"JS"},
+ json:{c:"#64748b",bg:"#f1f5f9",ic:"&#9881;",nom:"JSON"},
+ zip:{c:"#64748b",bg:"#f1f5f9",ic:"&#128230;",nom:"ZIP"}
+};
+var FILTRES=[
+ {k:"tous",nom:"Tous"},
+ {k:"folder",nom:"Dossiers"},
+ {k:"pdf",nom:"PDF"},
+ {k:"xlsx",nom:"XLSX"},
+ {k:"pptx",nom:"PPTX"},
+ {k:"docx",nom:"DOCX"},
+ {k:"spreadsheet",nom:"Google Sheets"},
+ {k:"form",nom:"Google Forms"},
+ {k:"html",nom:"Pages web"}
+];
+var filtreActif="tous";
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-function lien(it){return it.f===1?("https://drive.google.com/drive/folders/"+it.id):("https://drive.google.com/file/d/"+it.id+"/view");}
-function lib(m){var t=TYPES.find(function(x){return x[0]===m});return t?t[1]:(m||"DOC");}
-function taille(s){if(!s)return"";var n=parseInt(s,10);if(isNaN(n))return"";if(n>1048576)return(n/1048576).toFixed(1)+" Mo";if(n>1024)return Math.round(n/1024)+" Ko";return n+" o";}
-function initFil(){var h="";TYPES.forEach(function(t){h+='<button class="f'+(t[0]===FIL?" on":"")+'" data-t="'+t[0]+'">'+t[1]+"</button>";});document.getElementById("fil").innerHTML=h;
-Array.prototype.forEach.call(document.querySelectorAll(".f"),function(b){b.onclick=function(){FIL=(FIL===b.dataset.t?"":b.dataset.t);initFil();rendre();};});}
-function rendre(){var q=norm(document.getElementById("q").value.trim());
-var mots=q.split(/\s+/).filter(Boolean);
-var r=IDX.filter(function(it){if(FIL&&it.m!==FIL)return false;if(!mots.length)return true;
-var c=norm(it.t+" "+it.p+" "+it.m);return mots.every(function(m){return c.indexOf(m)!==-1;});});
-r.sort(function(a,b){var da=a.f?0:1,db=b.f?0:1;if(da!==db)return da-db;return a.t.localeCompare(b.t,"fr");});
-var h="";
-if(!r.length)h='<div class="vide">Aucun r&eacute;sultat.</div>';
-r.slice(0,200).forEach(function(it){h+='<a class="card" href="'+lien(it)+'" target="_blank" rel="noopener"><span class="badge b-'+it.m+'">'+lib(it.m)+'</span><span class="ti"><b>'+it.t+"</b>"+(it.p?'<span class="chemin">'+it.p+"</span>":"")+"</span>"+(it.s?'<span class="taille">'+taille(it.s)+"</span>":"")+"</a>";});
-document.getElementById("res").innerHTML=h;
-document.getElementById("compte").textContent=r.length?r.length+" r&eacute;sultat"+(r.length>1?"s":""):"";
+function lienDoc(d){return d.f?"https://drive.google.com/drive/folders/"+d.id:"https://drive.google.com/file/d/"+d.id+"/view";}
+function taille(s){s=+s||0;if(s<1024)return s+" o";if(s<1048576)return (s/1024).toFixed(0)+" Ko";return (s/1048576).toFixed(1)+" Mo";}
+function ech(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function surlign(t,mots){
+ var bas=norm(t),frag="",i=0,ajout=0;
+ t=ech(t);
+ var basE=ech(bas);
+ if(!mots.length)return t;
+ var positions=[];
+ mots.forEach(function(m){
+  var j=0;
+  while((j=bas.indexOf(m,j))!==-1){positions.push([j,j+m.length]);j+=m.length;}
+ });
+ positions.sort(function(a,b){return a[0]-b[0];});
+ var fusion=[];
+ positions.forEach(function(p){
+  if(fusion.length&&p[0]<=fusion[fusion.length-1][1])fusion[fusion.length-1][1]=Math.max(fusion[fusion.length-1][1],p[1]);
+  else fusion.push(p);
+ });
+ for(var k=0;k<t.length;){
+  if(ajout<fusion.length&&k===fusion[ajout][0]){
+   frag+="<mark>"+t.substring(k,fusion[ajout][1])+"</mark>";
+   k=fusion[ajout][1];ajout++;
+  }else{frag+=t.charAt(k);k++;}
+ }
+ return frag;
 }
-document.getElementById("q").addEventListener("input",rendre);
-initFil();rendre();
+function compter(){
+ var q=norm(document.getElementById("q").value.trim()).split(/\s+/).filter(Boolean);
+ var res=INDEX.filter(function(d){
+  var t=norm(d.t+" "+d.p);
+  return q.every(function(m){return t.indexOf(m)!==-1;});
+ });
+ if(filtreActif!=="tous")res=res.filter(function(d){return d.m===filtreActif||(filtreActif==="html"&&(d.m==="html"||d.m==="js"||d.m==="json"||d.m==="zip"));});
+ return {q:q,res:res};
+}
+function afficher(){
+ var c=compter(),res=c.res,q=c.q;
+ var comp=document.getElementById("compteur");
+ comp.textContent=res.length+" r\u00e9sultat"+(res.length>1?"s":"");
+ comp.style.animation="none";void comp.offsetWidth;comp.style.animation="";
+ var cont=document.getElementById("resultats");
+ cont.innerHTML="";
+ if(!res.length){
+  cont.innerHTML="<div class='vide'><span class='em'>&#128373;</span>Aucun document ne correspond \u00e0 <b>&#171; "+ech(document.getElementById("q").value.trim())+" &#187;</b>.<br>Essayez un autre mot-cl\u00e9 ou v\u00e9rifiez l&#8217;orthographe (la recherche ignore les accents).</div>";
+  return;
+ }
+ res.slice(0,80).forEach(function(d,i){
+  var st=STYLES[d.m]||STYLES.html;
+  var carte=document.createElement("div");
+  carte.className="carte-res";
+  carte.style.borderLeftColor=st.c;
+  carte.style.animationDelay=Math.min(i*35,500)+"ms";
+  var chemin=d.p?d.p.split(" / ").map(ech).join("<span class='sep'>&#8250;</span>"):"Racine de l&#8217;Espace";
+  carte.innerHTML="<div class='icone' style='background:"+st.bg+";color:"+st.c+"'>"+st.ic+"</div>"
+   +"<div class='corps'><span class='badge' style='color:"+st.c+";background:"+st.bg+"'>"+st.nom+"</span>"
+   +"<div class='titre-res'>"+surlign(d.t,q)+"</div>"
+   +"<div class='chemin'>"+chemin+(d.f?"":" \u00b7 "+taille(d.s))+"</div>"
+   +"<div class='actions'><button class='b1'>Ouvrir</button><button class='b2'>D\u00e9tails</button></div></div>";
+  carte.addEventListener("click",function(ev){if(ev.target.tagName!=="BUTTON")ouvrir(d.id);});
+  var boutons=carte.querySelectorAll("button");
+  boutons[0].addEventListener("click",function(){ouvrir(d.id);});
+  boutons[1].addEventListener("click",function(){voirDetail(d.id);});
+  cont.appendChild(carte);
+ });
+ if(res.length>80){
+  var p=document.createElement("div");p.className="info-index";p.style.textAlign="center";p.style.marginTop="10px";
+  p.textContent="Premiers 80 r\u00e9sultats affich\u00e9s sur "+res.length+". Affinez la recherche.";
+  cont.appendChild(p);
+ }
+}
+function ouvrir(id){
+ var d=INDEX.find(function(x){return x.id===id;});
+ if(d)window.open(lienDoc(d),"_blank");
+}
+var detail=null;
+function voirDetail(id){
+ detail=INDEX.find(function(x){return x.id===id;});
+ if(!detail)return;
+ var st=STYLES[detail.m]||STYLES.html;
+ document.getElementById("dTitre").innerHTML="<span class='badge' style='color:"+st.c+";background:"+st.bg+"'>"+st.nom+"</span><br>"+surlign(detail.t,[]);
+ document.getElementById("dInfo").innerHTML="<b>Emplacement :</b> "+(detail.p||"Racine de l&#8217;Espace LNT")+"<br>"
+  +(detail.f?"":"<b>Taille :</b> "+taille(detail.s)+"<br>")
+  +"<b>Type :</b> "+st.nom+(detail.f?" (dossier)":" (fichier)")+"<br><b>Identifiant Drive :</b> "+detail.id;
+ document.getElementById("dOuvrir").href=lienDoc(detail);
+ document.getElementById("voileDetail").classList.add("ouvert");
+}
+function fermerDetail(){document.getElementById("voileDetail").classList.remove("ouvert");}
+function copierLien(){
+ if(!detail)return;
+ var t=document.getElementById("toast");
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lienDoc(detail));}
+ else{var a=document.createElement("textarea");a.value=lienDoc(detail);document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);}
+ t.classList.add("visible");setTimeout(function(){t.classList.remove("visible");},1800);
+}
+function initFiltres(){
+ var f=document.getElementById("filtres");
+ FILTRES.forEach(function(fl){
+  var b=document.createElement("button");
+  b.className="chip"+(fl.k===filtreActif?" actif":"");
+  var n=fl.k==="tous"?INDEX.length:(fl.k==="html"?INDEX.filter(function(d){return d.m==="html"||d.m==="js"||d.m==="json"||d.m==="zip";}).length:INDEX.filter(function(d){return d.m===fl.k;}).length);
+  b.innerHTML=fl.nom+"<span class='n'>"+n+"</span>";
+  b.onclick=function(){
+   filtreActif=fl.k;
+   document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("actif");});
+   b.classList.add("actif");
+   afficher();
+  };
+  f.appendChild(b);
+ });
+}
+document.getElementById("q").addEventListener("input",afficher);
+document.addEventListener("keydown",function(ev){
+ if(ev.key==="/"&&document.activeElement!==document.getElementById("q")){ev.preventDefault();document.getElementById("q").focus();}
+ if(ev.key==="Escape")fermerDetail();
+});
+initFiltres();
+afficher();
 </script>
 </body>
 </html>
