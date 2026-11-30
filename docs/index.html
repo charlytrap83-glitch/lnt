@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace collaboratif LNT</title>
+<!-- ESPACE LNT : marqueur de controle doGet, ne pas supprimer -->
+<style>
+:root{--bleu:#0b5394;--bleu2:#eaf3fb;--vert:#1e8e5a;--vertbg:#e8f6ef;
+--ambre:#b07d2b;--ambrebg:#fbf3e3;--rouge:#b03a3a;--rougebg:#fbeaea;
+--gris:#64748b;--grisbg:#f1f5f9;--texte:#1e293b;--violet:#5b21b6;--bord:#e2e8f0;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
+body{background:#f5f7fa;color:var(--texte);font-size:15px;-webkit-text-size-adjust:100%}
+header{background:var(--bleu);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:10;
+box-shadow:0 2px 6px rgba(0,0,0,.15);display:flex;align-items:center;gap:12px}
+.logo{background:#fff;border-radius:9px;padding:5px 7px;display:flex;align-items:center;flex:none}
+.logo img{display:block;height:34px;width:auto}
+header .titres h1{font-size:1.05rem;letter-spacing:.5px}
+header .titres p{font-size:.72rem;opacity:.85;margin-top:1px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;
+border-bottom:1px solid var(--bord);position:sticky;top:54px;z-index:9}
+nav button{white-space:nowrap;padding:8px 14px;border-radius:8px;border:none;background:none;
+color:#475569;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit}
+nav button.actif{background:var(--bleu);color:#fff}
+main{max-width:1050px;margin:0 auto;padding:14px}
+section.onglet{display:none}
+section.onglet.actif{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bloc-titre{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:800;
+letter-spacing:.05em;text-transform:uppercase;margin:16px 0 8px}
+.bloc-titre .pt{width:10px;height:10px;border-radius:50%;background:var(--bleu)}
+.bloc-titre .pt.ambre{background:var(--ambre)}
+.bloc-titre .pt.vert{background:var(--vert)}
+.bloc-titre .pt.violet{background:var(--violet)}
+.sous{display:flex;gap:6px;margin:6px 0 12px;flex-wrap:wrap}
+.sous button{padding:7px 13px;border-radius:8px;border:1px solid var(--bord);background:#fff;
+color:#475569;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit}
+.sous button.actif{background:var(--bleu2);color:var(--bleu);border-color:var(--bleu)}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:13px;margin-bottom:10px}
+.carte.crm{border-left:5px solid var(--bleu)}
+.carte.doc{border-left:5px solid var(--ambre)}
+.carte.depot{border-left:5px solid var(--vert)}
+.carte.fem{border-left:5px solid var(--violet)}
+.carte.promo{border-left:5px solid var(--vert)}
+.carte.gouv{border-left:5px solid var(--rouge)}
+.carte.social{border-left:5px solid var(--gris)}
+.carte h2{font-size:1rem;margin:0 0 6px;color:var(--bleu);display:flex;align-items:center;gap:8px}
+.carte p{font-size:.85rem;line-height:1.5;color:var(--texte)}
+.btn{display:inline-block;background:var(--bleu);color:#fff;text-decoration:none;
+padding:8px 16px;border-radius:8px;font-size:.85rem;font-weight:600;border:none;cursor:pointer;font-family:inherit}
+.muted{color:var(--gris);font-size:.8rem}
+label{display:block;font-size:.75rem;margin:10px 0 4px;font-weight:600;color:var(--texte)}
+input[type=text],input[type=email],select,textarea{width:100%;padding:9px;
+border:1px solid var(--bord);border-radius:8px;font-size:.9rem;font-family:inherit;
+background:#fff;color:var(--texte)}
+input[type=text]:focus,input[type=email]:focus,select:focus,textarea:focus,
+.fenetre input:focus{outline:none;border-color:var(--bleu)}
+input[type=file]{width:100%;margin-top:4px;font-size:.85rem}
+input[type=submit]{margin-top:14px;width:100%}
+.rgpd{font-size:.68rem;color:var(--gris);line-height:1.5;border-top:1px solid var(--bord);
+margin-top:14px;padding-top:10px}
+.champpiege{position:absolute;left:-4000px}
+.voile{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:20;
+align-items:center;justify-content:center}
+.voile.ouvert{display:flex}
+.fenetre{background:#fff;border-radius:12px;padding:26px 22px;max-width:380px;
+width:90%;box-shadow:0 4px 18px rgba(0,0,0,.3);text-align:center;border-top:5px solid var(--bleu)}
+.fenetre h3{margin:0 0 8px;color:var(--bleu);font-size:1.05rem}
+.fenetre p{font-size:.8rem;color:var(--gris);margin:0 0 14px;line-height:1.5}
+.fenetre input{width:100%;padding:10px;border:1px solid var(--bord);
+border-radius:8px;font-size:15px;text-align:center;letter-spacing:2px;font-family:inherit}
+.fenetre .btn{width:100%;margin-top:12px}
+.cal-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.cal-tete h3{font-size:1.02rem;color:var(--bleu);margin:0;flex:1;min-width:120px}
+.cal-tete .btn{padding:6px 13px;background:#fff;color:var(--bleu);border:1px solid var(--bord)}
+.cal-jours{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-jours span{text-align:center;font-size:.68rem;font-weight:700;color:var(--gris);
+text-transform:uppercase;letter-spacing:.03em}
+.cal-grille{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-jour{background:#fff;border:1px solid var(--bord);border-radius:8px;min-height:54px;
+padding:5px 6px;font-size:.8rem;font-weight:700;color:var(--texte);display:flex;
+flex-direction:column;gap:3px;overflow:hidden}
+.cal-jour.hors{background:var(--grisbg);color:var(--gris)}
+.cal-jour.auj{background:var(--bleu2);border-color:var(--bleu)}
+.cal-ev{font-size:.62rem;font-weight:600;line-height:1.15;color:var(--bleu);
+background:var(--bleu2);border-radius:5px;padding:2px 4px;cursor:pointer;overflow:hidden;
+text-overflow:ellipsis;white-space:nowrap}
+.cal-ev.comp{color:var(--vert);background:var(--vertbg)}
+.cal-liste .evl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bord)}
+.cal-liste .evl:last-child{border-bottom:none}
+.cal-liste .date{flex:none;width:64px;text-align:center;background:var(--bleu2);color:var(--bleu);
+border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.2}
+.cal-liste .date small{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;opacity:.8}
+.evl .infos{flex:1;min-width:120px}
+.evl .infos h3{font-size:.88rem;margin:0 0 2px;color:var(--texte)}
+.evl .infos p{font-size:.78rem;margin:0;color:var(--gris)}
+.evl .actions{flex:none;display:flex;flex-direction:column;gap:5px}
+.evl .actions .btn{font-size:.7rem;padding:5px 10px;text-align:center}
+.btn.vert{background:var(--vert)}
+.btn.violet{background:var(--violet)}
+@media(max-width:640px){header{flex-wrap:wrap}nav{top:60px}}
+</style>
+</head>
+<body>
+<header><span class="logo"><img src="data:image/png;base64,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" alt="Touch France"></span>
+<div class="titres"><h1>ESPACE COLLABORATIF LNT</h1>
+<p>Ligue Nationale de Touch &#183; Touch France</p></div></header>
+
+<nav id="nav">
+<button class="actif" data-onglet="tb-st">Super Touch</button>
+<button data-onglet="tb-docs">Documents de r&#233;union</button>
+<button data-onglet="tb-fem">Touch f&#233;minin</button>
+<button data-onglet="tb-promo">Promotion du Touch</button>
+<button data-onglet="tb-gouv">Gouvernance</button>
+<button data-onglet="tb-social">Social Touch</button>
+<button data-onglet="tb-cal">Calendrier</button>
+</nav>
+
+<main>
+
+<!-- ======================= SUPER TOUCH ======================= -->
+<section class="onglet actif" id="tb-st">
+<div class="sous">
+<button class="actif" data-sous="st27">Super Touch 2027</button>
+<button data-sous="st28">Super Touch 2028</button>
+</div>
+
+<div id="st27">
+<div class="bloc-titre"><span class="pt"></span>Super Touch 2027</div>
+<div class="carte crm"><h2>Suivi du championnat (CRM)</h2>
+<p>Tableau de bord des week-ends, candidatures des &#233;quipes et suivi des points en cours, toujours &#224; jour.</p>
+<p style="margin-top:8px"><a class="btn" href="#" onclick="ouvrirCRM(event)">Ouvrir le CRM</a></p></div>
+<div class='carte'><h2>Documents d'organisation (Drive f&#233;d&#233;ral)</h2><p>Dossier ORGA SuperTouch 26/27 transmis par Thibault : tous les documents d'organisation des week-ends, regroup&#233;s par date, avec le lien vers le dossier des candidatures.</p><p style='margin-top:8px'><a class='btn' href='https://drive.google.com/drive/folders/1JxJ2p1ihxkqgIZkXP6DLc3e44YoA2iey' target='_blank'>Ouvrir le dossier d'organisation</a></p></div>
+<div class="carte depot"><h2>D&#233;poser un document</h2>
+<p>R&#233;serv&#233; aux clubs et partenaires du Super Touch 2027. Votre document est transmis directement &#224; la commission LNT.</p>
+<form id="formDepot" action="https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec" method="post" enctype="multipart/form-data" onsubmit="return preparerDepot(event)">
+<input type="text" name="nomClub" id="nomClub" class="champpiege" tabindex="-1" autocomplete="off">
+<label for="club">Club ou organisation *</label>
+<input type="text" id="club" name="club" maxlength="120" required>
+<label for="type">Type de document *</label>
+<select id="type" name="type">
+<option>Candidature de participation</option>
+<option>Dossier organisation (week-end h&#244;te)</option>
+<option>Document administratif</option>
+<option>Autre</option></select>
+<label for="email">Adresse e-mail de contact *</label>
+<input type="email" id="email" name="email" maxlength="160" required>
+<label for="message">Message (facultatif)</label>
+<textarea id="message" name="message" rows="3" maxlength="1000"></textarea>
+<label for="fichier">Fichier &#224; d&#233;poser * (25 Mo maximum)</label>
+<input type="file" id="fichier" accept="*/*" required>
+<input type="hidden" id="contenu" name="contenu">
+<input type="hidden" id="mime" name="mime">
+<input type="hidden" id="nomFichier" name="nomFichier">
+<input class="btn" type="submit" value="D&#233;poser le document">
+</form>
+<div id="erreur" style="color:var(--rouge);font-size:.8rem;margin-top:8px"></div>
+</div>
+</div>
+
+<div id="st28" style="display:none">
+<div class="bloc-titre"><span class="pt"></span>Super Touch 2028</div>
+<div class="carte crm"><h2>Suivi du championnat 2028</h2>
+<p class="muted">Le suivi du championnat Super Touch 2028 sera ouvert ici le moment venu.</p></div>
+<div class="carte doc"><h2>Documents de travail 2028</h2>
+<p class="muted">Le dossier de travail de la saison 2028 sera disponible prochainement.</p></div>
+<div class="carte depot"><h2>D&#233;poser un document</h2>
+<p class="muted">Le d&#233;p&#244;t de documents pour la saison 2028 sera ouvert prochainement.</p></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px'>Cr&#233;ez des dossiers, d&#233;posez vos fichiers (25 Mo maximum, tous formats Office et Google), consultez et ouvrez les documents. Un clic sur un dossier l'ouvre, un clic sur un fichier l'affiche.</p><iframe src='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=st28' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe></div>
+</div>
+</section>
+
+<!-- ======================= DOCUMENTS DE REUNION ======================= -->
+<section class="onglet" id="tb-docs">
+<div class="bloc-titre"><span class="pt ambre"></span>Documents de travail, suite des r&#233;unions</div>
+<div class="carte doc"><h2>Documents de r&#233;union</h2>
+<p>Comptes rendus, dossiers et d&#233;cisions issues des r&#233;unions de la LNT. Chaque r&#233;union alimente cette section.</p>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px'>Cr&#233;ez des dossiers, d&#233;posez vos fichiers (25 Mo maximum, tous formats Office et Google), consultez et ouvrez les documents. Un clic sur un dossier l'ouvre, un clic sur un fichier l'affiche.</p><iframe src='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=docs' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe></div></div>
+</section>
+
+<!-- ======================= TOUCH FEMININ ======================= -->
+<section class="onglet" id="tb-fem">
+<div class="bloc-titre"><span class="pt violet"></span>D&#233;veloppement Touch f&#233;minin</div>
+<div class="carte fem"><h2>Touch f&#233;minin</h2>
+<p>Actions de d&#233;veloppement du Touch chez les joueuses, les &#233;quipes f&#233;minines et les comp&#233;titions dédi&#233;es.</p>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px'>Cr&#233;ez des dossiers, d&#233;posez vos fichiers (25 Mo maximum, tous formats Office et Google), consultez et ouvrez les documents. Un clic sur un dossier l'ouvre, un clic sur un fichier l'affiche.</p><iframe src='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=fem' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe></div></div>
+</section>
+
+<!-- ======================= PROMOTION DU TOUCH ======================= -->
+<section class="onglet" id="tb-promo">
+<div class="bloc-titre"><span class="pt vert"></span>Promotion du Touch</div>
+<div class="carte promo"><h2>Promotion du Touch</h2>
+<p>Actions de promotion du Touch aupr&#232;s des clubs, des collectivit&#233;s, des &#233;coles et du grand public.</p>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px'>Cr&#233;ez des dossiers, d&#233;posez vos fichiers (25 Mo maximum, tous formats Office et Google), consultez et ouvrez les documents. Un clic sur un dossier l'ouvre, un clic sur un fichier l'affiche.</p><iframe src='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=promo' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe></div></div>
+</section>
+
+<!-- ======================= GOUVERNANCE ======================= -->
+<section class="onglet" id="tb-gouv">
+<div class="bloc-titre"><span class="pt" style="background:var(--rouge)"></span>Gouvernance, &#233;thique et discipline</div>
+<div class="carte gouv"><h2>Gouvernance, &#233;thique et discipline</h2>
+<p>R&#232;gles de gouvernance de la ligue, charte d&#8217;&#233;thique et proc&#233;dures disciplinaires applicables aux comp&#233;titions.</p>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px'>Cr&#233;ez des dossiers, d&#233;posez vos fichiers (25 Mo maximum, tous formats Office et Google), consultez et ouvrez les documents. Un clic sur un dossier l'ouvre, un clic sur un fichier l'affiche.</p><iframe src='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=gouv' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe></div></div>
+</section>
+
+<!-- ======================= SOCIAL TOUCH ======================= -->
+<section class="onglet" id="tb-social">
+<div class="bloc-titre"><span class="pt" style="background:var(--gris)"></span>Social Touch</div>
+<div class="carte social"><h2>Social Touch</h2>
+<p>Volet social et solidaire du Touch : actions clubs, inclusion, &#233;v&#233;nements &#224; vocation sociale.</p>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px'>Cr&#233;ez des dossiers, d&#233;posez vos fichiers (25 Mo maximum, tous formats Office et Google), consultez et ouvrez les documents. Un clic sur un dossier l'ouvre, un clic sur un fichier l'affiche.</p><iframe src='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=social' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe></div></div>
+</section>
+
+<!-- ======================= CALENDRIER ======================= -->
+<section class="onglet" id="tb-cal">
+<div class="bloc-titre"><span class="pt" style="background:var(--vert)"></span>Calendrier de la ligue</div>
+
+<div class="carte">
+<div class="cal-tete">
+<button class="btn" onclick="calMois(-1)" aria-label="Mois pr&#233;c&#233;dent">&#8249;</button>
+<h3 id="calTitre">Calendrier</h3>
+<button class="btn" onclick="calMois(1)" aria-label="Mois suivant">&#8250;</button>
+</div>
+<div class="cal-jours"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+<div class="cal-grille" id="calGrille"></div>
+<p class="muted" style="margin-top:8px">Les rendez-vous officiels du Super Touch 2027 apparaissent en vert dans le calendrier. Cliquez sur une &#233;ch&#233;ance pour l&#8217;ajouter &#224; votre agenda.</p>
+</div>
+
+<div class="carte cal-liste">
+<h2>Prochaines &#233;ch&#233;ances</h2>
+<div id="calListe"></div>
+</div>
+
+<div class="carte">
+<h2>R&#233;unions LNT en ligne (Teams)</h2>
+<p>Deux fa&#231;ons d&#8217;organiser une r&#233;union de travail &#224; distance avec les membres de la LNT :</p>
+<p style="margin-top:10px"><strong>1. Cr&#233;er directement la r&#233;union Teams.</strong><br>
+Le bouton ouvre Microsoft Teams (application ou navigateur, avec votre compte Microsoft).
+Renseignez le titre, par exemple &#171; R&#233;union LNT &#8211; [sujet] &#187;, la date, l&#8217;heure, invitez les participants puis validez : le lien de connexion est g&#233;n&#233;r&#233; automatiquement pour tout le monde.</p>
+<p style="margin-top:10px"><a class="btn violet" href="https://teams.microsoft.com/l/meeting/new" target="_blank" rel="noopener">Cr&#233;er une r&#233;union Teams</a></p>
+<p style="margin-top:14px"><strong>2. Passer par la commission LNT.</strong><br>
+Vous pr&#233;f&#233;rez que la commission organise et envoie les invitations ? Envoyez la demande avec le sujet, la date souhait&#233;e et les participants, la commission cr&#233;e la r&#233;union et transmet le lien &#224; tous.</p>
+<p style="margin-top:10px"><a class="btn" href="mailto:supertouch@touchfrance.fr?subject=Demande%20de%20r%C3%A9union%20Teams%20LNT&amp;body=Objet%20de%20la%20r%C3%A9union%20%3A%0ADate%20et%20heure%20souhait%C3%A9es%20%3A%0AParticipants%20%3A">Demander une r&#233;union &#224; la commission</a></p>
+</div>
+</section>
+
+<p class="rgpd">Les documents d&#233;pos&#233;s servent uniquement &#224; l&#8217;organisation des comp&#233;titions de la LNT.
+Acc&#232;s r&#233;serv&#233; aux membres de la LNT et aux charg&#233;s de d&#233;veloppement Touch France.
+Pour exercer vos droits (acc&#232;s, rectification, suppression) : supertouch@touchfrance.fr. Traitement conforme au RGPD.</p>
+</main>
+
+<div class="voile" id="voileCRM" onclick="if(event.target===this)fermerCRM()">
+<div class="fenetre"><h3>Acc&#232;s r&#233;serv&#233; LNT</h3>
+<p>Le suivi du championnat est r&#233;serv&#233; aux membres de la LNT. Saisissez le code d&#8217;acc&#232;s qui vous a &#233;t&#233; communiqu&#233;.</p>
+<input type="password" id="codeCRM" maxlength="30" autocomplete="off" placeholder="Code d&#8217;acc&#232;s">
+<div id="erreurCRM" style="color:var(--rouge);font-size:.8rem;margin-top:8px"></div>
+<button class="btn" onclick="verifierCode()">Valider</button>
+<p style="margin-top:12px"><a href="#" onclick="fermerCRM();return false"
+style="color:var(--gris);font-size:.75rem">Annuler</a></p>
+</div></div>
+
+<script>
+var CODE_CRM = "LNT2027";
+var LIEN_CRM = "https://charlytrap83-glitch.github.io/supertouch2027/";
+document.querySelectorAll("#nav button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#nav button").forEach(function(x){x.classList.remove("actif")});
+    b.classList.add("actif");
+    document.querySelectorAll("section.onglet").forEach(function(s){s.classList.remove("actif")});
+    document.getElementById(b.getAttribute("data-onglet")).classList.add("actif");
+  });
+});
+document.querySelectorAll(".sous button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var sous = b.parentElement;
+    sous.querySelectorAll("button").forEach(function(x){x.classList.remove("actif")});
+    b.classList.add("actif");
+    var st = sous.parentElement;
+    st.querySelectorAll(".sous ~ div").forEach(function(){});
+    ["st27","st28"].forEach(function(id){
+      document.getElementById(id).style.display =
+        (b.getAttribute("data-sous") === id && st.id === "tb-st") ? "" : "none";
+    });
+  });
+});
+function ouvrirCRM(ev){
+  ev.preventDefault();
+  document.getElementById("voileCRM").classList.add("ouvert");
+  document.getElementById("codeCRM").value="";
+  document.getElementById("erreurCRM").textContent="";
+  setTimeout(function(){document.getElementById("codeCRM").focus();},50);
+}
+function fermerCRM(){document.getElementById("voileCRM").classList.remove("ouvert");}
+function verifierCode(){
+  var c=document.getElementById("codeCRM").value;
+  if(c===CODE_CRM){
+    fermerCRM();
+    window.open(LIEN_CRM,"_blank");
+  }else{
+    document.getElementById("erreurCRM").textContent="Code incorrect. V&#233;rifiez aupr&#232;s de la commission LNT.";
+    document.getElementById("codeCRM").value="";
+    document.getElementById("codeCRM").focus();
+  }
+}
+document.getElementById("codeCRM").addEventListener("keydown",
+function(ev){if(ev.key==="Enter"){ev.preventDefault();verifierCode();}});
+function preparerDepot(ev){
+  ev.preventDefault();
+  var erreur=document.getElementById("erreur"); erreur.textContent="";
+  if(document.getElementById("nomClub").value){return false;}
+  var f=document.getElementById("fichier").files[0];
+  if(!f){erreur.textContent="Choisissez un fichier.";return false;}
+  if(f.size > 25*1024*1024){erreur.textContent="Fichier trop volumineux (25 Mo maximum).";return false;}
+  var lecteur=new FileReader();
+  lecteur.onload=function(){
+    var parties=String(lecteur.result).split(",");
+    document.getElementById("contenu").value=parties[1];
+    document.getElementById("mime").value=f.type||"application/octet-stream";
+    document.getElementById("nomFichier").value=f.name;
+    document.getElementById("formDepot").submit();
+  };
+  lecteur.readAsDataURL(f);
+  return false;
+}
+
+/* ================= CALENDRIER ================= */
+var MOIS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août",
+"septembre","octobre","novembre","décembre"];
+var EVENEMENTS = [
+{id:"st27-j1mix", titre:"J1 Mixtes &#183; Super Touch 2027", lieu:"Bordeaux Touch",
+ debut:"2027-03-06", fin:"2027-03-07", type:"comp"},
+{id:"st27-j1wm", titre:"J1 Women / Men &#183; Super Touch 2027", lieu:"ASPTT Clermont Ouisti'Touch",
+ debut:"2027-04-03", fin:"2027-04-04", type:"comp"},
+{id:"st27-fmix", titre:"Finales Mixtes &#183; Super Touch 2027", lieu:"Les Manchots de Roubaix",
+ debut:"2027-06-05", fin:"2027-06-06", type:"comp"},
+{id:"st27-fwm", titre:"Finales Women / Men &#183; Super Touch 2027", lieu:"Toulouse Touch",
+ debut:"2027-06-26", fin:"2027-06-27", type:"comp"}
+];
+var calRef = new Date();
+calRef.setDate(1);
+
+function evDuJour(a,m,j){
+  var cle = a + "-" + ("0"+(m+1)).slice(-2) + "-" + ("0"+j).slice(-2);
+  var res = [];
+  EVENEMENTS.forEach(function(e){
+    if(cle >= e.debut && cle <= e.fin){ res.push(e); }
+  });
+  return res;
+}
+function calMois(delta){
+  calRef.setMonth(calRef.getMonth() + delta);
+  calRendre();
+}
+function calRendre(){
+  var a = calRef.getFullYear(), m = calRef.getMonth();
+  document.getElementById("calTitre").textContent =
+    MOIS_FR[m].charAt(0).toUpperCase() + MOIS_FR[m].slice(1) + " " + a;
+  var auj = new Date();
+  var g = document.getElementById("calGrille");
+  g.innerHTML = "";
+  var decal = (calRef.getDay() + 6) % 7; /* lundi premier */
+  var nbJours = new Date(a, m + 1, 0).getDate();
+  for(var i = 0; i < decal; i++){
+    g.insertAdjacentHTML("beforeend", "<div class='cal-jour hors'></div>");
+  }
+  for(var j = 1; j <= nbJours; j++){
+    var cls = "cal-jour";
+    if(j === auj.getDate() && m === auj.getMonth() && a === auj.getFullYear()){ cls += " auj"; }
+    var evs = evDuJour(a, m, j);
+    var bloc = "<div class='" + cls + "'><span>" + j + "</span>";
+    evs.forEach(function(e){
+      bloc += "<span class='cal-ev " + e.type + "' title=\"" + e.titre + " - " + e.lieu +
+        "\" onclick='telechargerICS(\"" + e.id + "\")'>" + e.titre.split(" ")[0] + "</span>";
+    });
+    bloc += "</div>";
+    g.insertAdjacentHTML("beforeend", bloc);
+  }
+}
+function calListeRendre(){
+  var l = document.getElementById("calListe");
+  var html = "";
+  EVENEMENTS.forEach(function(e){
+    var d = new Date(e.debut + "T12:00:00");
+    var mois = MOIS_FR[d.getMonth()];
+    html += "<div class='evl'>"
+      + "<div class='date'>" + ("0"+d.getDate()).slice(-2) + "<small>" + mois.slice(0,4) + "</small></div>"
+      + "<div class='infos'><h3>" + e.titre + "</h3>"
+      + "<p>" + (e.debut === e.fin
+          ? "le " + d.getDate() + " " + mois + " " + d.getFullYear()
+          : "les " + d.getDate() + " et " + (d.getDate()+1) + " " + mois + " " + d.getFullYear())
+      + " &#183; H&#244;te : " + e.lieu + "</p></div>"
+      + "<div class='actions'><button class='btn vert' onclick='telechargerICS(\"" + e.id + "\")'>"
+      + "Ajouter &#224; mon agenda</button></div></div>";
+  });
+  l.innerHTML = html;
+}
+function telechargerICS(id){
+  var e = EVENEMENTS.filter(function(x){ return x.id === id; })[0];
+  if(!e){ return; }
+  var d = e.debut.replace(/-/g, "");
+  var f = new Date(new Date(e.fin + "T12:00:00").getTime() + 86400000);
+  var fTxt = f.getFullYear() + ("0"+(f.getMonth()+1)).slice(-2) + ("0"+f.getDate()).slice(-2);
+  var ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LNT Touch France//Espace LNT//FR\r\n"
+    + "BEGIN:VEVENT\r\nUID:" + e.id + "@lnt.touchfrance\r\n"
+    + "DTSTAMP:" + d + "T090000Z\r\n"
+    + "DTSTART;VALUE=DATE:" + d + "\r\n"
+    + "DTEND;VALUE=DATE:" + fTxt + "\r\n"
+    + "SUMMARY:" + e.titre.replace(/&#233;/g,"e").replace(/&#232;/g,"e").replace(/&#183;/g,"-") + "\r\n"
+    + "LOCATION:" + e.lieu + "\r\n"
+    + "DESCRIPTION:Super Touch 2027 - Ligue Nationale de Touch, Touch France\r\n"
+    + "END:VEVENT\r\nEND:VCALENDAR\r\n";
+  var blob = new Blob([ics], {type: "text/calendar;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = e.id + ".ics";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+calRendre();
+calListeRendre();
+</script>
+</body>
+</html>
