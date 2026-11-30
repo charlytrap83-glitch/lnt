@@ -131,31 +131,6 @@ border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.
 <p>Tableau de bord des week-ends, candidatures des &#233;quipes et suivi des points en cours, toujours &#224; jour.</p>
 <p style="margin-top:8px"><a class="btn" href="#" onclick="ouvrirCRM(event)">Ouvrir le CRM</a></p></div>
 <div class='carte'><h2>Documents d'organisation (Drive f&#233;d&#233;ral)</h2><p>Dossier ORGA SuperTouch 26/27 transmis par Thibault : tous les documents d'organisation des week-ends, regroup&#233;s par date, avec le lien vers le dossier des candidatures.</p><p style='margin-top:8px'><a class='btn' href='https://drive.google.com/drive/folders/1JxJ2p1ihxkqgIZkXP6DLc3e44YoA2iey' target='_blank'>Ouvrir le dossier d'organisation</a></p></div>
-<div class="carte depot"><h2>D&#233;poser un document</h2>
-<p>R&#233;serv&#233; aux clubs et partenaires du Super Touch 2027. Votre document est transmis directement &#224; la commission LNT.</p>
-<form id="formDepot" action="https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec" method="post" enctype="multipart/form-data" onsubmit="return preparerDepot(event)">
-<input type="text" name="nomClub" id="nomClub" class="champpiege" tabindex="-1" autocomplete="off">
-<label for="club">Club ou organisation *</label>
-<input type="text" id="club" name="club" maxlength="120" required>
-<label for="type">Type de document *</label>
-<select id="type" name="type">
-<option>Candidature de participation</option>
-<option>Dossier organisation (week-end h&#244;te)</option>
-<option>Document administratif</option>
-<option>Autre</option></select>
-<label for="email">Adresse e-mail de contact *</label>
-<input type="email" id="email" name="email" maxlength="160" required>
-<label for="message">Message (facultatif)</label>
-<textarea id="message" name="message" rows="3" maxlength="1000"></textarea>
-<label for="fichier">Fichier &#224; d&#233;poser * (25 Mo maximum)</label>
-<input type="file" id="fichier" accept="*/*" required>
-<input type="hidden" id="contenu" name="contenu">
-<input type="hidden" id="mime" name="mime">
-<input type="hidden" id="nomFichier" name="nomFichier">
-<input class="btn" type="submit" value="D&#233;poser le document">
-</form>
-<div id="erreur" style="color:var(--rouge);font-size:.8rem;margin-top:8px"></div>
-</div>
 </div>
 
 <div id="st28" style="display:none">
@@ -164,8 +139,6 @@ border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.
 <p class="muted">Le suivi du championnat Super Touch 2028 sera ouvert ici le moment venu.</p></div>
 <div class="carte doc"><h2>Documents de travail 2028</h2>
 <p class="muted">Le dossier de travail de la saison 2028 sera disponible prochainement.</p></div>
-<div class="carte depot"><h2>D&#233;poser un document</h2>
-<p class="muted">Le d&#233;p&#244;t de documents pour la saison 2028 sera ouvert prochainement.</p></div>
 <div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px'>Cr&#233;ez des dossiers, d&#233;posez vos fichiers (25 Mo maximum, tous formats Office et Google), consultez et ouvrez les documents. Un clic sur un dossier l'ouvre, un clic sur un fichier l'affiche.</p><iframe src='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=st28' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe></div>
 </div>
 </section>
@@ -303,24 +276,6 @@ function verifierCode(){
 }
 document.getElementById("codeCRM").addEventListener("keydown",
 function(ev){if(ev.key==="Enter"){ev.preventDefault();verifierCode();}});
-function preparerDepot(ev){
-  ev.preventDefault();
-  var erreur=document.getElementById("erreur"); erreur.textContent="";
-  if(document.getElementById("nomClub").value){return false;}
-  var f=document.getElementById("fichier").files[0];
-  if(!f){erreur.textContent="Choisissez un fichier.";return false;}
-  if(f.size > 25*1024*1024){erreur.textContent="Fichier trop volumineux (25 Mo maximum).";return false;}
-  var lecteur=new FileReader();
-  lecteur.onload=function(){
-    var parties=String(lecteur.result).split(",");
-    document.getElementById("contenu").value=parties[1];
-    document.getElementById("mime").value=f.type||"application/octet-stream";
-    document.getElementById("nomFichier").value=f.name;
-    document.getElementById("formDepot").submit();
-  };
-  lecteur.readAsDataURL(f);
-  return false;
-}
 
 /* ================= CALENDRIER ================= */
 var MOIS_FR = ["janvier","février","mars","avril","mai","juin","juillet","août",
