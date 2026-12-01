@@ -142,6 +142,11 @@ border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.
 .btn.violet{background:var(--violet)}
 @media(max-width:640px){header{flex-wrap:wrap;padding:26px 14px 22px}
 header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}}
+#bandeau{position:relative;height:172px;border-radius:14px;overflow:hidden;margin:0 0 16px;box-shadow:0 3px 12px rgba(15,23,42,.18)}
+#bandeau img{width:100%;height:100%;object-fit:cover;display:block;animation:bandeauIn .7s ease}
+#bandeau .legende{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(6,60,110,.82));color:#fff;font-size:.78rem;font-weight:600;letter-spacing:.03em;padding:30px 16px 9px}
+@keyframes bandeauIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@media (max-width:620px){#bandeau{height:118px}}
 </style>
 </head>
 <body>
@@ -162,6 +167,9 @@ header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}}
 </nav>
 
 <main>
+<div id="bandeau"><img id="bandeauImg" src="img/bann-st.jpg" alt=""><div class="legende" id="bandeauLegende">Super Touch &#183; Championnat de France des clubs</div></div>
+
+
 
 <!-- ======================= SUPER TOUCH ======================= -->
 <section class="onglet actif" id="tb-st">
@@ -335,6 +343,7 @@ document.querySelectorAll("#nav button").forEach(function(b){
     b.classList.add("actif");
     document.querySelectorAll("section.onglet").forEach(function(s){s.classList.remove("actif")});
     document.getElementById(b.getAttribute("data-onglet")).classList.add("actif");
+    majBandeau(b.getAttribute("data-onglet"),sousActif());
   });
 });
 document.querySelectorAll(".sous button").forEach(function(b){
@@ -348,8 +357,41 @@ document.querySelectorAll(".sous button").forEach(function(b){
       document.getElementById(id).style.display =
         (b.getAttribute("data-sous") === id && st.id === "tb-st") ? "" : "none";
     });
+    majBandeau("tb-st",b.getAttribute("data-sous"));
   });
 });
+function sousActif(){var a=document.querySelector('.sous button.actif');return a?a.getAttribute('data-sous'):'st27';}
+var BANDEAUX={
+ 'tb-st':['img/bann-st.jpg','Super Touch &#183; Championnat de France des clubs'],
+ 'tb-st|st27':['img/bann-st27.jpg','Super Touch 2027'],
+ 'tb-st|st28':['img/bann-st28.jpg','Super Touch 2028'],
+ 'tb-docs':['img/bann-docs.jpg','Documents de r\u00e9union'],
+ 'tb-fem':['img/bann-fem.jpg','D\u00e9veloppement du Touch f\u00e9minin'],
+ 'tb-promo':['img/bann-promo.jpg','Promotion du Touch'],
+ 'tb-gouv':['img/bann-gouv.jpg','Gouvernance, \u00e9thique et discipline'],
+ 'tb-social':['img/bann-social.jpg','Social Touch'],
+ 'tb-cal':['img/bann-cal.jpg','Calendrier'],
+ 'tb-adr':['img/bann-adr.jpg',"Carnet d'adresses"]
+};
+function majBandeau(onglet,sous){
+ var k = onglet==='tb-st' ? 'tb-st|'+(sous||'st27') : onglet;
+ var b = BANDEAUX[k]||BANDEAUX['tb-st'];
+ var img=document.getElementById('bandeauImg');
+ if(img.getAttribute('src')!==b[0]){ img.src=b[0]; img.style.animation='none'; void img.offsetWidth; img.style.animation=''; }
+ document.getElementById('bandeauLegende').innerHTML=b[1];
+}
+function activerHash(){
+ var h=location.hash.replace('#','');
+ if(!h||!document.getElementById(h))return;
+ var btnNav=document.querySelector('#nav button[data-onglet="'+h+'"]');
+ if(btnNav){btnNav.click();return;}
+ if(h==='st27'||h==='st28'){
+  var bn=document.querySelector('#nav button[data-onglet="tb-st"]');
+  if(bn)bn.click();
+  var bs=document.querySelector('.sous button[data-sous="'+h+'"]');
+  if(bs)bs.click();
+ }
+}
 function ouvrirCRM(ev){
   ev.preventDefault();
   document.getElementById("voileCRM").classList.add("ouvert");
@@ -596,6 +638,7 @@ function adrExportCSV(){
   a.click();
   document.body.removeChild(a);
 }
+activerHash();
 </script>
 </body>
 </html>
