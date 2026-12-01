@@ -947,7 +947,7 @@ function dpEch(t){var d=document.createElement('div');d.textContent=t==null?'':t
 function dpFermer(){document.getElementById('dpVoile').style.display='none';}
 function dpMsg(t,coul){var m=document.getElementById('dpMsg');m.textContent=t||'';m.style.color=coul||'var(--gris)';}
 function dpOuvrir(cle,titre){
- dpEtat.cle=cle;dpEtat.titre=titre;dpEtat.dossierId=null;dpEtat.fileAttente=[];dpEtat.nbTotal=0;
+ dpEtat.cle=cle;dpEtat.titre=titre;dpEtat.dossierId=DP_DOSSIERS[cle]||null;dpEtat.fileAttente=[];dpEtat.nbTotal=0;
  document.getElementById('dpTitre').innerHTML='D&#233;p&#244;t &#8211; '+dpEch(titre);
  document.getElementById('dpDrive').href='https://drive.google.com/drive/folders/'+(DP_DOSSIERS[cle]||'');
  document.getElementById('dpModule').href=DP_URL+'?app=explorer&onglet='+encodeURIComponent(cle);
