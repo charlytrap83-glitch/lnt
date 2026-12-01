@@ -54,6 +54,8 @@ main{max-width:960px;margin:0 auto;padding:22px 14px 30px}
 .badge{display:inline-block;font-size:.63rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:2px 7px;margin-bottom:5px}
 .chemin{font-size:.74rem;color:var(--gris);margin-top:3px;word-wrap:break-word}
 .chemin .sep{opacity:.5;margin:0 3px}
+.onglet-lien{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;color:var(--bleu);text-decoration:none;margin-top:6px;background:var(--bleu-bg);border-radius:6px;padding:3px 9px;transition:all .15s}
+.onglet-lien:hover{background:var(--bleu);color:#fff}
 .actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 .b1,.b2{font-size:.74rem;font-weight:700;text-decoration:none;border-radius:7px;padding:6px 12px;transition:all .15s;border:none;cursor:pointer;font-family:inherit}
 .b1{background:var(--bleu);color:#fff}
@@ -63,6 +65,24 @@ main{max-width:960px;margin:0 auto;padding:22px 14px 30px}
 .vide{text-align:center;padding:50px 20px;color:var(--gris);animation:apparition .4s ease both}
 .vide .em{font-size:2.6rem;display:block;margin-bottom:12px;animation:flotte 4s ease-in-out infinite}
 .vide b{color:var(--texte)}
+/* --- etat d'accueil --- */
+.accueil{text-align:center;padding:26px 12px 10px;animation:apparition .45s ease both}
+.accueil h3{font-size:1.05rem;color:var(--bleu);margin-bottom:6px}
+.accueil .astuce{font-size:.82rem;color:var(--gris);margin-bottom:20px}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.sugg{border:1px solid var(--bord);background:#fff;font-size:.8rem;font-weight:600;color:var(--texte);padding:8px 15px;border-radius:20px;cursor:pointer;transition:all .18s;font-family:inherit}
+.sugg:hover{border-color:var(--bleu);color:var(--bleu);transform:translateY(-2px);box-shadow:0 4px 12px rgba(11,83,148,.15)}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.stat{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:12px 20px;min-width:110px;transition:transform .18s}
+.stat:hover{transform:translateY(-2px)}
+.stat .v{font-size:1.35rem;font-weight:800;color:var(--bleu)}
+.stat .l{font-size:.7rem;color:var(--gris);margin-top:2px}
+.grille-onglets{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;text-align:left}
+.ong-carte{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:14px;text-decoration:none;color:var(--texte);transition:transform .18s,box-shadow .18s,border-color .18s;animation:apparition .5s ease both}
+.ong-carte:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,23,42,.12);border-color:var(--bleu-c)}
+.ong-carte .ic{font-size:1.3rem;margin-bottom:6px}
+.ong-carte b{display:block;font-size:.88rem;color:var(--bleu);margin-bottom:3px}
+.ong-carte span{font-size:.72rem;color:var(--gris);line-height:1.4;display:block}
 .voile{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);z-index:20;align-items:center;justify-content:center;padding:16px}
 .voile.ouvert{display:flex;animation:fondapp .25s ease both}
 .fenetre{background:#fff;border-radius:14px;padding:26px 22px;max-width:430px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35);border-top:5px solid var(--bleu);animation:popin .3s cubic-bezier(.2,1.4,.4,1) both;position:relative}
@@ -101,10 +121,10 @@ footer{max-width:960px;margin:0 auto;padding:6px 14px 26px}
 <main>
 <section class="hero">
 <h2>Moteur de recherche de documents</h2>
-<p class="sous">Tous les dossiers et fichiers de l&#8217;Espace collaboratif LNT, retrouv&#233;s en un instant.</p>
+<p class="sous">Tapez un mot-cl&#233; : le moteur vous conduit au fichier dans Drive, ou directement &#224; l&#8217;onglet de l&#8217;Espace.</p>
 <div class="champ">
 <span class="loupe">&#128269;</span>
-<input id="q" type="text" placeholder="Tapez un mot-cl&#233; : r&#232;glement, candidature, Toulon, bilan&#8230;" autocomplete="off" spellcheck="false">
+<input id="q" type="text" placeholder="R&#232;glement, candidature, Toulon, bilan, scoring&#8230;" autocomplete="off" spellcheck="false">
 <span class="raccourci">/</span>
 </div>
 </section>
@@ -115,7 +135,7 @@ footer{max-width:960px;margin:0 auto;padding:6px 14px 26px}
 <div class="filtres" id="filtres"></div>
 <div id="resultats"></div>
 </main>
-<footer><p class="pied">Index de 104 &#233;l&#233;ments (dossiers et fichiers) g&#233;n&#233;r&#233; le 1 d&#233;c. 2026 &#224; partir du Drive de l&#8217;Espace collaboratif LNT. Apr&#232;s d&#233;p&#244;t de nouveaux fichiers, demander la mise &#224; jour de l&#8217;index &#224; l&#8217;assistant. Espace r&#233;serv&#233; aux membres de la LNT et aux charg&#233;s de d&#233;veloppement Touch France &#183; <a href="https://charlytrap83-glitch.github.io/lnt/">Retour &#224; l&#8217;Espace LNT</a></p></footer>
+<footer><p class="pied">Index de 104 &#233;l&#233;ments (dossiers et fichiers) g&#233;n&#233;r&#233; le 1 d&#233;c. 2026 &#224; partir du Drive de l&#8217;Espace collaboratif LNT. Les dossiers restent organis&#233;s dans les onglets de l&#8217;Espace ; ce moteur est une interface de recherche qui conduit au fichier ou &#224; l&#8217;onglet concern&#233;. Apr&#232;s d&#233;p&#244;t de nouveaux fichiers, demander la mise &#224; jour de l&#8217;index &#224; l&#8217;assistant. Espace r&#233;serv&#233; aux membres de la LNT et aux charg&#233;s de d&#233;veloppement Touch France &#183; <a href="https://charlytrap83-glitch.github.io/lnt/">Retour &#224; l&#8217;Espace LNT</a></p></footer>
 <div class="voile" id="voileDetail" onclick="if(event.target===this)fermerDetail()">
 <div class="fenetre">
 <button class="croix" onclick="fermerDetail()" aria-label="Fermer">&#10005;</button>
@@ -154,15 +174,41 @@ var FILTRES=[
  {k:"form",nom:"Google Forms"},
  {k:"html",nom:"Pages web"}
 ];
+var SUGGESTIONS=["r\u00e8glement","candidature","bilan 2026","scoring","communiqu\u00e9","toulon","bordeaux","check-list","calendrier","lieux d'accueil"];
+var NAVESPACE="https://charlytrap83-glitch.github.io/lnt/";
+var ONGLETS_ESPACE=[
+ {k:"st27",ic:"&#127941;",n:"Super Touch 2027",d:"CRM, documents de travail, candidatures et organisation du championnat"},
+ {k:"st28",ic:"&#128197;",n:"Super Touch 2028",d:"Dossier de travail de la saison 2028"},
+ {k:"tb-docs",ic:"&#128221;",n:"Documents de r\u00e9union",d:"Comptes rendus et documents des r\u00e9unions LNT"},
+ {k:"tb-fem",ic:"&#9792;",n:"D\u00e9veloppement du Touch f\u00e9minin",d:"Actions de d\u00e9veloppement du Touch f\u00e9minin"},
+ {k:"tb-promo",ic:"&#128227;",n:"Promotion du Touch",d:"Promotion et communication du Touch"},
+ {k:"tb-gouv",ic:"&#9878;",n:"Gouvernance",d:"Gouvernance, \u00e9thique et discipline"},
+ {k:"tb-social",ic:"&#129309;",n:"Social Touch",d:"Volet social et projets solidaires"},
+ {k:"tb-cal",ic:"&#128467;",n:"Calendrier",d:"Calendrier des \u00e9v\u00e9nements"},
+ {k:"tb-adr",ic:"&#128231;",n:"Carnet d'adresses",d:"Contacts des clubs et partenaires"}
+];
 var filtreActif="tous";
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 function lienDoc(d){return d.f?"https://drive.google.com/drive/folders/"+d.id:"https://drive.google.com/file/d/"+d.id+"/view";}
+function lienEspace(k){return NAVESPACE+"#"+k;}
+function ongletDe(d){
+ var c=norm(d.p?d.p:d.t).split(" / ")[0];
+ if(c.indexOf("super touch 2028")===0)return {k:"st28",n:"Super Touch 2028"};
+ if(c.indexOf("super touch 2027")===0)return {k:"st27",n:"Super Touch 2027"};
+ if(c.indexOf("crm super touch")===0)return {k:"st27",n:"Super Touch 2027"};
+ if(c.indexOf("st2027-echanges")===0||c.indexOf("depots clubs")===0)return {k:"st27",n:"Super Touch 2027"};
+ if(c.indexOf("developpement touch feminin")===0)return {k:"tb-fem",n:"D\u00e9veloppement du Touch f\u00e9minin"};
+ if(c.indexOf("documents de reunion")===0)return {k:"tb-docs",n:"Documents de r\u00e9union"};
+ if(c.indexOf("gouvernance")===0)return {k:"tb-gouv",n:"Gouvernance, \u00e9thique et discipline"};
+ if(c.indexOf("promotion du touch")===0)return {k:"tb-promo",n:"Promotion du Touch"};
+ if(c.indexOf("social touch")===0)return {k:"tb-social",n:"Social Touch"};
+ return {k:"st27",n:"Super Touch 2027"};
+}
 function taille(s){s=+s||0;if(s<1024)return s+" o";if(s<1048576)return (s/1024).toFixed(0)+" Ko";return (s/1048576).toFixed(1)+" Mo";}
 function ech(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function surlign(t,mots){
  var bas=norm(t),frag="",i=0,ajout=0;
  t=ech(t);
- var basE=ech(bas);
  if(!mots.length)return t;
  var positions=[];
  mots.forEach(function(m){
@@ -194,17 +240,24 @@ function compter(){
 }
 function afficher(){
  var c=compter(),res=c.res,q=c.q;
+ var vide=!document.getElementById("q").value.trim();
  var comp=document.getElementById("compteur");
- comp.textContent=res.length+" r\u00e9sultat"+(res.length>1?"s":"");
- comp.style.animation="none";void comp.offsetWidth;comp.style.animation="";
  var cont=document.getElementById("resultats");
  cont.innerHTML="";
- if(!res.length){
-  cont.innerHTML="<div class='vide'><span class='em'>&#128373;</span>Aucun document ne correspond \u00e0 <b>&#171; "+ech(document.getElementById("q").value.trim())+" &#187;</b>.<br>Essayez un autre mot-cl\u00e9 ou v\u00e9rifiez l&#8217;orthographe (la recherche ignore les accents).</div>";
+ if(vide){
+  comp.textContent=104+" \u00e9l\u00e9ments index\u00e9s";
+  afficherAccueil(cont);
   return;
  }
- res.slice(0,80).forEach(function(d,i){
+ comp.textContent=res.length+" r\u00e9sultat"+(res.length>1?"s":"");
+ comp.style.animation="none";void comp.offsetWidth;comp.style.animation="";
+ if(!res.length){
+  cont.innerHTML="<div class='vide'><span class='em'>&#128373;</span>Aucun document ne correspond \u00e0 <b>&#171; "+ech(document.getElementById("q").value.trim())+" &#187;</b>.<br>Essayez un autre mot-cl\u00e9 ou v\u00e9rifiez l'orthographe (la recherche ignore les accents).</div>";
+  return;
+ }
+ res.slice(0,60).forEach(function(d,i){
   var st=STYLES[d.m]||STYLES.html;
+  var og=ongletDe(d);
   var carte=document.createElement("div");
   carte.className="carte-res";
   carte.style.borderLeftColor=st.c;
@@ -214,18 +267,47 @@ function afficher(){
    +"<div class='corps'><span class='badge' style='color:"+st.c+";background:"+st.bg+"'>"+st.nom+"</span>"
    +"<div class='titre-res'>"+surlign(d.t,q)+"</div>"
    +"<div class='chemin'>"+chemin+(d.f?"":" \u00b7 "+taille(d.s))+"</div>"
-   +"<div class='actions'><button class='b1'>Ouvrir</button><button class='b2'>D\u00e9tails</button></div></div>";
-  carte.addEventListener("click",function(ev){if(ev.target.tagName!=="BUTTON")ouvrir(d.id);});
+   +"<a class='onglet-lien' href='"+lienEspace(og.k)+"' onclick='event.stopPropagation()'>&#128194; Onglet : "+og.n+"</a>"
+   +"<div class='actions'><button class='b1'>Ouvrir dans Drive</button><button class='b2'>D\u00e9tails</button></div></div>";
+  carte.addEventListener("click",function(ev){if(ev.target.tagName!=="BUTTON"&&ev.target.tagName!=="A")ouvrir(d.id);});
   var boutons=carte.querySelectorAll("button");
   boutons[0].addEventListener("click",function(){ouvrir(d.id);});
   boutons[1].addEventListener("click",function(){voirDetail(d.id);});
   cont.appendChild(carte);
  });
- if(res.length>80){
+ if(res.length>60){
   var p=document.createElement("div");p.className="info-index";p.style.textAlign="center";p.style.marginTop="10px";
-  p.textContent="Premiers 80 r\u00e9sultats affich\u00e9s sur "+res.length+". Affinez la recherche.";
+  p.textContent="Premiers 60 r\u00e9sultats affich\u00e9s sur "+res.length+". Affinez la recherche.";
   cont.appendChild(p);
  }
+}
+function afficherAccueil(cont){
+ var nbD=INDEX.filter(function(d){return d.f;}).length;
+ var html="<div class='accueil'>"
+  +"<h3>O\u00f9 chercher ?</h3>"
+  +"<p class='astuce'>La recherche part d'un mot-cl\u00e9. Les dossiers restent organis\u00e9s dans les onglets de l&#8217;Espace : chaque r\u00e9sultat indique son onglet et peut y emmener directement.</p>"
+  +"<div class='suggestions'>";
+ SUGGESTIONS.forEach(function(s){
+  html+="<button class='sugg' data-s='"+ech(s)+"'>"+ech(s)+"</button>";
+ });
+ html+="</div><div class='stats'>"
+  +"<div class='stat'><div class='v'>"+104+"</div><div class='l'>\u00e9l\u00e9ments index\u00e9s</div></div>"
+  +"<div class='stat'><div class='v'>"+nbD+"</div><div class='l'>dossiers</div></div>"
+  +"<div class='stat'><div class='v'>"+(104-nbD)+"</div><div class='l'>fichiers</div></div>"
+  +"</div>"
+  +"<div class='grille-onglets'>";
+ ONGLETS_ESPACE.forEach(function(o,i){
+  html+="<a class='ong-carte' style='animation-delay:"+(i*40)+"ms' href='"+lienEspace(o.k)+"'><span class='ic'>"+o.ic+"</span><b>"+o.n+"</b><span>"+o.d+"</span></a>";
+ });
+ html+="</div></div>";
+ cont.innerHTML=html;
+ cont.querySelectorAll(".sugg").forEach(function(b){
+  b.addEventListener("click",function(){
+   document.getElementById("q").value=b.getAttribute("data-s");
+   afficher();
+   document.getElementById("q").focus();
+  });
+ });
 }
 function ouvrir(id){
  var d=INDEX.find(function(x){return x.id===id;});
@@ -236,8 +318,10 @@ function voirDetail(id){
  detail=INDEX.find(function(x){return x.id===id;});
  if(!detail)return;
  var st=STYLES[detail.m]||STYLES.html;
- document.getElementById("dTitre").innerHTML="<span class='badge' style='color:"+st.c+";background:"+st.bg+"'>"+st.nom+"</span><br>"+surlign(detail.t,[]);
- document.getElementById("dInfo").innerHTML="<b>Emplacement :</b> "+(detail.p||"Racine de l&#8217;Espace LNT")+"<br>"
+ var og=ongletDe(detail);
+ document.getElementById("dTitre").innerHTML="<span class='badge' style='color:"+st.c+";background:"+st.bg+"'>"+st.nom+"</span><br>"+ech(detail.t);
+ document.getElementById("dInfo").innerHTML="<b>Onglet de l&#8217;Espace :</b> <a href='"+lienEspace(og.k)+"' target='_blank' style='color:var(--bleu)'>"+og.n+"</a><br>"
+  +"<b>Emplacement :</b> "+ech(detail.p||"Racine de l&#8217;Espace LNT")+"<br>"
   +(detail.f?"":"<b>Taille :</b> "+taille(detail.s)+"<br>")
   +"<b>Type :</b> "+st.nom+(detail.f?" (dossier)":" (fichier)")+"<br><b>Identifiant Drive :</b> "+detail.id;
  document.getElementById("dOuvrir").href=lienDoc(detail);
