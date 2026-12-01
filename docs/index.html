@@ -168,7 +168,7 @@ header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}}
 </nav>
 
 <main>
-<div id="bandeau"><img id="bandeauImg" src="img/bann-st.jpg" alt=""><span class="credit">&#169; Photo : Touch France &#183; SuperTouch</span><div class="legende" id="bandeauLegende">Super Touch &#183; Championnat de France des clubs</div></div>
+<div id="bandeau"><img id="bandeauImg" src="img/photo-st.jpg?v=20261201" alt=""><span class="credit">&#169; Photo : Touch France &#183; SuperTouch</span><div class="legende" id="bandeauLegende">Super Touch &#183; Championnat de France des clubs</div></div>
 
 
 
@@ -363,16 +363,16 @@ document.querySelectorAll(".sous button").forEach(function(b){
 });
 function sousActif(){var a=document.querySelector('.sous button.actif');return a?a.getAttribute('data-sous'):'st27';}
 var BANDEAUX={
- 'tb-st':['img/bann-st.jpg','Super Touch &#183; Championnat de France des clubs'],
- 'tb-st|st27':['img/bann-st27.jpg','Super Touch 2027'],
- 'tb-st|st28':['img/bann-st28.jpg','Super Touch 2028'],
- 'tb-docs':['img/bann-docs.jpg','Documents de r\u00e9union'],
- 'tb-fem':['img/bann-fem.jpg','D\u00e9veloppement du Touch f\u00e9minin'],
- 'tb-promo':['img/bann-promo.jpg','Promotion du Touch'],
- 'tb-gouv':['img/bann-gouv.jpg','Gouvernance, \u00e9thique et discipline'],
- 'tb-social':['img/bann-social.jpg','Social Touch'],
- 'tb-cal':['img/bann-cal.jpg','Calendrier'],
- 'tb-adr':['img/bann-adr.jpg',"Carnet d'adresses"]
+ 'tb-st':['img/photo-st.jpg?v=20261201','Super Touch &#183; Championnat de France des clubs'],
+ 'tb-st|st27':['img/photo-st27.jpg?v=20261201','Super Touch 2027'],
+ 'tb-st|st28':['img/photo-st28.jpg?v=20261201','Super Touch 2028'],
+ 'tb-docs':['img/photo-docs.jpg?v=20261201','Documents de r\u00e9union'],
+ 'tb-fem':['img/photo-fem.jpg?v=20261201','D\u00e9veloppement du Touch f\u00e9minin'],
+ 'tb-promo':['img/photo-promo.jpg?v=20261201','Promotion du Touch'],
+ 'tb-gouv':['img/photo-gouv.jpg?v=20261201','Gouvernance, \u00e9thique et discipline'],
+ 'tb-social':['img/photo-social.jpg?v=20261201','Social Touch'],
+ 'tb-cal':['img/photo-cal.jpg?v=20261201','Calendrier'],
+ 'tb-adr':['img/photo-adr.jpg?v=20261201',"Carnet d'adresses"]
 };
 function majBandeau(onglet,sous){
  var k = onglet==='tb-st' ? 'tb-st|'+(sous||'st27') : onglet;
