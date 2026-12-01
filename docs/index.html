@@ -146,7 +146,9 @@ border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.
 header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}}
 #bandeau{position:relative;height:172px;border-radius:14px;overflow:hidden;margin:0 0 16px;box-shadow:0 3px 12px rgba(15,23,42,.18)}
 #bandeau img{width:100%;height:100%;object-fit:cover;display:block;animation:bandeauIn .7s ease}
-#bandeau img.logo{object-fit:contain;background:#fff;padding:14px 0}
+#bandeau img.logo{position:relative;z-index:2;object-fit:contain;height:100%;width:100%;background:none;padding:0}
+#bandeau .bgflou{position:absolute;inset:0;z-index:1;background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(28px) saturate(1.08);transform:scale(1.14)}
+#bandeau .bgflou::after{content:'';position:absolute;inset:0;background:rgba(6,30,70,.18)}
 #bandeau img.logo+.credit{display:none}
 @keyframes bandeauIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 #bandeau .credit{position:absolute;right:10px;bottom:8px;font-size:.62rem;color:rgba(255,255,255,.85);background:rgba(6,60,110,.45);border-radius:5px;padding:2px 8px}
@@ -225,7 +227,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 </nav>
 
 <main>
-<div id="bandeau"><img id="bandeauImg" src="img/photo-st.jpg?v=20261201" alt=""><span class="credit">&#169; Photo : Touch France &#183; SuperTouch</span></div>
+<div id="bandeau"><div class="bgflou" id="bgFlou" style="display:none"></div><img id="bandeauImg" src="img/photo-st.jpg?v=20261201" alt=""><span class="credit">&#169; Photo : Touch France &#183; SuperTouch</span></div>
 
 
 
@@ -456,6 +458,8 @@ function majBandeau(onglet,sous){
  var img=document.getElementById('bandeauImg');
  if(img.getAttribute('src')!==b[0]){ img.src=b[0]; img.style.animation='none'; void img.offsetWidth; img.style.animation=''; }
  img.classList.toggle('logo', b[2]==='logo');
+ var flou=document.getElementById('bgFlou');
+ if(flou){ if(b[2]==='logo'){ flou.style.backgroundImage="url('"+b[0]+"')"; flou.style.display='block'; } else { flou.style.display='none'; } }
 }
 function activerHash(){
  var h=location.hash.replace('#','');
