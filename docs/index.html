@@ -242,6 +242,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <div id="st27">
 <div class="bloc-titre"><span class="pt"></span>Super Touch 2027</div>
+<div class="carte" id="carteActivite"><h2>Derniers d&#233;p&#244;ts</h2><p class="muted" style="font-size:.85rem" id="actListe">Chargement&#8230;</p></div>
 <div class="carte crm"><h2>Suivi du championnat (CRM)</h2>
 <p>Tableau de bord des week-ends, candidatures des &#233;quipes et suivi des points en cours, toujours &#224; jour.</p>
 <p style="margin-top:8px"><a class="btn" href="#" onclick="ouvrirCRM(event)">Ouvrir le CRM</a></p></div>
@@ -255,7 +256,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="carte doc"><h2>Documents de travail 2028</h2>
 <p class="muted">Dossier de travail de la saison 2028, disponible et modifiable dans Google Drive.</p>
 <p style='margin-top:8px'><a class='btn' href='https://drive.google.com/drive/folders/1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy' target='_blank'>Ouvrir le dossier 2028</a></p></div>
-<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy' target='_blank' onclick="dpOuvrir('st28','Super Touch 2028');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=st28' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy' target='_blank'>Ouvrir dans Drive</a></p></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy' target='_blank' onclick="dpOuvrir('st28','Super Touch 2028');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=st28' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy');return false;">Actualiser</a></p></div>
 </div>
 </section>
 
@@ -265,7 +266,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="carte doc"><h2>Documents de r&#233;union</h2>
 <p>Comptes rendus, dossiers et d&#233;cisions issues des r&#233;unions de la LNT. Chaque r&#233;union alimente cette section.</p>
 <div class='carte' style='border-left:5px solid var(--ambre);background:var(--ambrebg)'><h2 style='color:var(--ambre)'>&#9888; Mise en service du d&#233;p&#244;t en cours sur cet onglet</h2><p style='font-size:.85rem;line-height:1.55'>Le dossier Drive de cet onglet n&#8217;est pas encore partag&#233; &#224; tous les membres : l&#8217;affichage ci-dessous et le d&#233;p&#244;t direct peuvent montrer une erreur Google pour certains membres. <b>En attendant, le module de d&#233;p&#244;t simple</b> (bouton ci-dessous) fonctionne pour tous : d&#233;poser un fichier ou cr&#233;er un dossier sans compte Google, 25 Mo maximum.</p><p style='font-size:.78rem;margin-top:8px;color:var(--gris)'><b>Pour l&#8217;organisateur (une seule fois, 30 secondes)</b> : ouvrir le dossier dans Google Drive avec le compte h&#233;bergeur de l&#8217;Espace &#8594; bouton &#171; Partager &#187; &#8594; sous &#171; Acc&#232;s g&#233;n&#233;ral &#187; choisir &#171; Tous les utilisateurs disposant du lien &#187; &#8594; r&#244;le &#171; &#201;diteur &#187; &#8594; Enregistrer. L&#8217;onglet et le d&#233;p&#244;t direct fonctionneront alors pour tous, sans compte Google.</p></div>
-<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS' target='_blank' onclick="dpOuvrir('docs','Documents de r&#233;union');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=docs' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS' target='_blank'>Ouvrir dans Drive</a></p></div></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS' target='_blank' onclick="dpOuvrir('docs','Documents de r&#233;union');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=docs' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS');return false;">Actualiser</a></p></div></div>
 </section>
 
 <!-- ======================= ENQUETES VERS LES CLUBS ======================= -->
@@ -274,7 +275,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="carte doc"><h2>Enqu&#234;tes et bilans des clubs</h2>
 <p>Tous les formulaires d&#8217;enqu&#234;te envoy&#233;s aux clubs, leurs r&#233;ponses et les bilans qui en d&#233;coulent, regroup&#233;s dans un dossier d&#233;di&#233; du Drive de la LNT.</p>
 <div class='carte' style='border-left:5px solid var(--ambre);background:var(--ambrebg)'><h2 style='color:var(--ambre)'>&#9888; Mise en service du d&#233;p&#244;t en cours sur cet onglet</h2><p style='font-size:.85rem;line-height:1.55'>Le dossier Drive de cet onglet vient d&#8217;&#234;tre cr&#233;&#233; : l&#8217;affichage ci-dessous et le d&#233;p&#244;t direct peuvent montrer une erreur Google pour certains membres tant qu&#8217;il n&#8217;est pas partag&#233; &#224; tous.</p><p style='font-size:.78rem;margin-top:8px;color:var(--gris)'><b>Pour l&#8217;organisateur (une seule fois, 30 secondes)</b> : ouvrir le dossier dans Google Drive &#8594; bouton &#171; Partager &#187; &#8594; sous &#171; Acc&#232;s g&#233;n&#233;ral &#187; choisir &#171; Tous les utilisateurs disposant du lien &#187; &#8594; r&#244;le &#171; &#201;diteur &#187; &#8594; Enregistrer. L&#8217;onglet et le d&#233;p&#244;t direct fonctionneront alors pour tous, sans compte Google.</p></div>
-<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO' target='_blank' onclick="dpOuvrir('enq','Enqu&#234;tes vers les clubs');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO' target='_blank'>Ouvrir dans Drive</a></p></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO' target='_blank' onclick="dpOuvrir('enq','Enqu&#234;tes vers les clubs');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO');return false;">Actualiser</a></p></div>
 <div class='carte'><h2>Bilans et enqu&#234;tes existants (Drive)</h2><p style='font-size:.85rem;line-height:1.55;margin-bottom:8px'>Les 19 fichiers bilan et enqu&#234;te du Drive ont &#233;t&#233; regroup&#233;s dans le dossier de cet onglet (l&#8217;Espace documentaire ci-dessus les affiche). Les liens ci-dessous ouvrent les fichiers d&#8217;origine, encore pr&#233;sents &#224; leur ancien emplacement : &#224; supprimer apr&#232;s v&#233;rification du regroupement (voir le canal back office du CRM).</p>
 <p style='margin:10px 0 4px;font-weight:600'>Dossier &#171; Bilan du championnat 2026 &#187;</p><ul style='margin:0 0 0 18px;line-height:1.9;font-size:.9rem'><li><a href='https://drive.google.com/drive/folders/1oom81Lr9tT4wLX4S2SNYC-eEZkXCM988' target='_blank'>Dossier &#171; Bilan du championnat 2026 &#187;</a> (8 fichiers ci-dessous)</li><li><a href='https://docs.google.com/forms/d/1MPGkfll9dZfqYNKhLSE1wVVW9nmCHQDHs_vwIl8AcCM/viewform' target='_blank'>Bilan du championnat du SuperTouch 2026 - Enqu&#234;te &#224; destination des clubs (formulaire original)</a></li><li><a href='https://docs.google.com/forms/d/1bC0h7vKbBDdn4yICirx-SDjrUTxZd0-NYshuWrZjt_M/viewform' target='_blank'>Bilan du championnat du SuperTouch 2026 - Enqu&#234;te &#224; destination des clubs (v3)</a></li><li><a href='https://docs.google.com/forms/d/1F7dnR_fLiTo0z3W4d3J7KbIMYbZpww__V9KMXjdHAGM/viewform' target='_blank'>Bilan du championnat du SuperTouch 2026 - Enqu&#234;te &#224; destination des clubs (v2)</a></li><li><a href='https://docs.google.com/forms/d/1YQVwTUdBX4VW1FOClf0rpXd3vS2f1KsHaYylXdyIr6k/viewform' target='_blank'>Copie de l&#8217;enqu&#234;te (2)</a></li><li><a href='https://docs.google.com/forms/d/1K7aJwld1rBtzBqpdqOeiTDrGrmoI6G6dbfxTsc8KI6c/viewform' target='_blank'>Copie de l&#8217;enqu&#234;te</a></li><li><a href='https://docs.google.com/forms/d/1xdeTrZa38YnlZapxP12ni3JZwhoVV7r7qngljA8iSqA/viewform' target='_blank'>Enqu&#234;te (export, racine de l&#8217;Espace)</a></li><li><a href='https://docs.google.com/spreadsheets/d/1_jX7VDYFi7L3-AD6uwYGJpIHrIbqojhOpxHuhnMvZE0/view' target='_blank'>R&#233;ponses de l&#8217;enqu&#234;te (feuille li&#233;e)</a></li><li><a href='https://docs.google.com/spreadsheets/d/1Xf_cOJpv-1O4caqCAB80Low-l1dK_lbXfHBs-rEqJq4/view' target='_blank'>Copie des r&#233;ponses (feuille li&#233;e)</a></li><li><a href='https://docs.google.com/spreadsheets/d/1cH6pH0cvq4Frm9UIn0rk_mVnGsNd2FdYo4sFS5-1kCQ/view' target='_blank'>R&#233;ponses des clubs (original, racine)</a></li></ul>
 <p style='margin:12px 0 4px;font-weight:600'>Dossier &#171; Documents de travail LNT &#187;</p><ul style='margin:0 0 0 18px;line-height:1.9;font-size:.9rem'><li><a href='https://docs.google.com/forms/d/1hmO7GkWsW5nhi9TVoLunMLPSmUOmauu77Hp5PfvATgI/viewform' target='_blank'>Enqu&#234;te bilan des clubs (version de travail)</a></li><li><a href='https://docs.google.com/forms/d/1J4_eUTXRE2DVU57eZ9X32Zp9mL_juuyKRfYAnBYei9E/viewform' target='_blank'>Bilan du championnat - Enqu&#234;te &#224; destination des clubs</a></li><li><a href='https://docs.google.com/forms/d/1CKDeks-X90MpYHrwjCumTAvgxmaKCHLcFfzYX_jExBI/viewform' target='_blank'>Enqu&#234;te (v2)</a></li><li><a href='https://docs.google.com/forms/d/1TJfCXqq7Gdc8XJlmBFqJ1F0kFO9MyrJlD6blq0mXiS0/viewform' target='_blank'>Copie de l&#8217;enqu&#234;te (2)</a></li><li><a href='https://docs.google.com/forms/d/1X9W7VtGEUJdK_EDNIx1Nqa3dmpUZ_zQMXkyXOMlRes0/viewform' target='_blank'>Copie de l&#8217;enqu&#234;te</a></li><li><a href='https://docs.google.com/spreadsheets/d/114NyQPYcwHBn5NrnSuVAHi9ZHvL23dRjvE59UozH9uU/view' target='_blank'>R&#233;ponses de l&#8217;enqu&#234;te</a></li></ul>
@@ -287,7 +288,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="carte fem"><h2>Touch f&#233;minin</h2>
 <p>Actions de d&#233;veloppement du Touch chez les joueuses, les &#233;quipes f&#233;minines et les comp&#233;titions dédi&#233;es.</p>
 <div class='carte' style='border-left:5px solid var(--ambre);background:var(--ambrebg)'><h2 style='color:var(--ambre)'>&#9888; Mise en service du d&#233;p&#244;t en cours sur cet onglet</h2><p style='font-size:.85rem;line-height:1.55'>Le dossier Drive de cet onglet n&#8217;est pas encore partag&#233; &#224; tous les membres : l&#8217;affichage ci-dessous et le d&#233;p&#244;t direct peuvent montrer une erreur Google pour certains membres. <b>En attendant, le module de d&#233;p&#244;t simple</b> (bouton ci-dessous) fonctionne pour tous : d&#233;poser un fichier ou cr&#233;er un dossier sans compte Google, 25 Mo maximum.</p><p style='font-size:.78rem;margin-top:8px;color:var(--gris)'><b>Pour l&#8217;organisateur (une seule fois, 30 secondes)</b> : ouvrir le dossier dans Google Drive avec le compte h&#233;bergeur de l&#8217;Espace &#8594; bouton &#171; Partager &#187; &#8594; sous &#171; Acc&#232;s g&#233;n&#233;ral &#187; choisir &#171; Tous les utilisateurs disposant du lien &#187; &#8594; r&#244;le &#171; &#201;diteur &#187; &#8594; Enregistrer. L&#8217;onglet et le d&#233;p&#244;t direct fonctionneront alors pour tous, sans compte Google.</p></div>
-<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq' target='_blank' onclick="dpOuvrir('fem','Touch f&#233;minin');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=fem' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq' target='_blank'>Ouvrir dans Drive</a></p></div></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq' target='_blank' onclick="dpOuvrir('fem','Touch f&#233;minin');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=fem' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq');return false;">Actualiser</a></p></div></div>
 </section>
 
 <!-- ======================= PROMOTION DU TOUCH ======================= -->
@@ -295,7 +296,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="bloc-titre"><span class="pt vert"></span>Promotion du Touch</div>
 <div class="carte promo"><h2>Promotion du Touch</h2>
 <p>Actions de promotion du Touch aupr&#232;s des clubs, des collectivit&#233;s, des &#233;coles et du grand public.</p>
-<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx' target='_blank' onclick="dpOuvrir('promo','Promotion du Touch');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=promo' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx' target='_blank'>Ouvrir dans Drive</a></p></div></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx' target='_blank' onclick="dpOuvrir('promo','Promotion du Touch');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=promo' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx');return false;">Actualiser</a></p></div></div>
 </section>
 
 <!-- ======================= GOUVERNANCE ======================= -->
@@ -304,7 +305,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="carte gouv"><h2>Gouvernance, &#233;thique et discipline</h2>
 <p>R&#232;gles de gouvernance de la ligue, charte d&#8217;&#233;thique et proc&#233;dures disciplinaires applicables aux comp&#233;titions.</p>
 <div class='carte' style='border-left:5px solid var(--ambre);background:var(--ambrebg)'><h2 style='color:var(--ambre)'>&#9888; Mise en service du d&#233;p&#244;t en cours sur cet onglet</h2><p style='font-size:.85rem;line-height:1.55'>Le dossier Drive de cet onglet n&#8217;est pas encore partag&#233; &#224; tous les membres : l&#8217;affichage ci-dessous et le d&#233;p&#244;t direct peuvent montrer une erreur Google pour certains membres. <b>En attendant, le module de d&#233;p&#244;t simple</b> (bouton ci-dessous) fonctionne pour tous : d&#233;poser un fichier ou cr&#233;er un dossier sans compte Google, 25 Mo maximum.</p><p style='font-size:.78rem;margin-top:8px;color:var(--gris)'><b>Pour l&#8217;organisateur (une seule fois, 30 secondes)</b> : ouvrir le dossier dans Google Drive avec le compte h&#233;bergeur de l&#8217;Espace &#8594; bouton &#171; Partager &#187; &#8594; sous &#171; Acc&#232;s g&#233;n&#233;ral &#187; choisir &#171; Tous les utilisateurs disposant du lien &#187; &#8594; r&#244;le &#171; &#201;diteur &#187; &#8594; Enregistrer. L&#8217;onglet et le d&#233;p&#244;t direct fonctionneront alors pour tous, sans compte Google.</p></div>
-<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5' target='_blank' onclick="dpOuvrir('gouv','Gouvernance');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=gouv' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5' target='_blank'>Ouvrir dans Drive</a></p></div></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5' target='_blank' onclick="dpOuvrir('gouv','Gouvernance');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=gouv' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5');return false;">Actualiser</a></p></div></div>
 </section>
 
 <!-- ======================= BUDGET ======================= -->
@@ -313,7 +314,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="carte doc"><h2>Budget de la commission LNT</h2>
 <p>Budgets, suivis de d&#233;penses et pi&#232;ces justificatives du Super Touch et des actions de la commission, regroup&#233;s dans un dossier d&#233;di&#233; du Drive de la LNT.</p>
 <div class='carte'><h2>Dossier partag&#233;</h2><p style='font-size:.85rem;line-height:1.55'>Dossier Budget partag&#233; &#224; tous les membres : affichage et d&#233;p&#244;t fonctionnent sans compte Google.</p></div>
-<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV' target='_blank' onclick="dpOuvrir('budget','Budget');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV' target='_blank'>Ouvrir dans Drive</a></p></div></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV' target='_blank' onclick="dpOuvrir('budget','Budget');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV');return false;">Actualiser</a></p></div></div>
 </section>
 
 <!-- ======================= SOCIAL TOUCH ======================= -->
@@ -321,7 +322,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="bloc-titre"><span class="pt" style="background:var(--gris)"></span>Social Touch</div>
 <div class="carte social"><h2>Social Touch</h2>
 <p>Volet social et solidaire du Touch : actions clubs, inclusion, &#233;v&#233;nements &#224; vocation sociale.</p>
-<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO' target='_blank' onclick="dpOuvrir('social','Social Touch');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=social' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO' target='_blank'>Ouvrir dans Drive</a></p></div></div>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO' target='_blank' onclick="dpOuvrir('social','Social Touch');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec?app=explorer&amp;onglet=social' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO');return false;">Actualiser</a></p></div></div>
 </section>
 
 <!-- ======================= CALENDRIER ======================= -->
@@ -445,6 +446,7 @@ document.querySelectorAll("#nav button").forEach(function(b){
     document.querySelectorAll("section.onglet").forEach(function(s){s.classList.remove("actif")});
     document.getElementById(b.getAttribute("data-onglet")).classList.add("actif");
     majBandeau(b.getAttribute("data-onglet"),sousActif());
+    try{window.localStorage.setItem("lntOnglet",b.getAttribute("data-onglet"));}catch(e){}
   });
 });
 document.querySelectorAll(".sous button").forEach(function(b){
@@ -744,6 +746,7 @@ function adrExportCSV(){
   document.body.removeChild(a);
 }
 activerHash();
+try{if(!location.hash){var _o=window.localStorage.getItem("lntOnglet");if(_o){var _b=document.querySelector('#nav button[data-onglet="'+_o+'"]');if(_b){_b.click();}}}}catch(e){}
 </script>
 
 <div class="voile" id="voileRech" onclick="if(event.target===this)rcFermerDetail()">
@@ -919,6 +922,12 @@ rcInitFiltres();
 .dpNav{width:30px;height:30px;min-width:30px;border:1px solid var(--bord);border-radius:8px;background:#fff;color:var(--bleu);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
 .dpNav:hover{background:var(--grisbg)}
 .dpNav[disabled]{opacity:.35;cursor:default}
+.dpSup{color:var(--gris);font-size:.8rem;padding:2px 6px;border-radius:6px}
+.dpSup:hover{color:#b00020;background:#fdecea}
+.dpRen{color:var(--gris);font-size:.8rem;padding:2px 6px;border-radius:6px}
+.dpRen:hover{color:var(--bleu);background:var(--grisbg)}
+#dpGlisser.fonce{background:var(--grisbg);border-color:var(--vert)}
+@media (max-width:640px){#dpFen{max-width:100% !important;margin:0 !important;border-radius:0 !important}#dpVoile{padding:0 !important}#dpContenu{max-height:45vh !important}}
 </style>
 <div id="dpVoile" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,15,40,.55);z-index:9000;overflow:auto;padding:20px" onclick="if(event.target===this)dpFermer()">
 <div id="dpFen" style="max-width:640px;margin:20px auto;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(8,15,40,.35);overflow:hidden">
@@ -929,15 +938,21 @@ rcInitFiltres();
 <button onclick="dpFermer()" style="background:none;border:none;color:#fff;font-size:19px;cursor:pointer;line-height:1" aria-label="Fermer">&#10005;</button>
 </div>
 </div>
-<div style="padding:16px 20px">
+<div style="padding:16px 20px" id="dpCorps">
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <button id="dpRetour" class="dpNav" onclick="dpRetour()" aria-label="Retour" title="Retour" disabled>&#8592;</button>
 <button id="dpAvant" class="dpNav" onclick="dpAvancer()" aria-label="Avancer" title="Avancer" disabled>&#8594;</button>
 <button id="dpHaut" class="dpNav" onclick="dpRemonter()" aria-label="Remonter d'un niveau" title="Remonter d'un niveau" disabled>&#8593;</button>
+<button id="dpMaj" class="dpNav" onclick="dpRafraichir()" aria-label="Actualiser" title="Actualiser">&#8635;</button>
 <div id="dpFil" style="font-size:.8rem;color:var(--gris);min-height:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
 </div>
 <div id="dpMsg" style="font-size:.85rem;color:var(--gris);margin:6px 0;min-height:20px"></div>
+<div style="display:flex;align-items:center;gap:8px;margin:8px 0">
+<input id="dpFiltre" type="text" placeholder="Filtrer la liste" style="flex:1;border:1px solid var(--bord);border-radius:8px;padding:6px 10px;font-size:.8rem;color:#303030;background:#fff">
+<span id="dpCompte" style="font-size:.72rem;color:var(--gris);white-space:nowrap"></span>
+</div>
 <div id="dpContenu" style="border:1px solid var(--bord);border-radius:10px;min-height:110px;max-height:320px;overflow:auto;margin:8px 0"></div>
+<div id="dpFile" style="display:none;border:1px solid var(--bord);border-radius:10px;margin:8px 0;max-height:220px;overflow:auto"></div>
 <div id="dpGlisser" style="border:2px dashed var(--bord);border-radius:10px;padding:14px;text-align:center;font-size:.85rem;color:var(--gris);margin:10px 0">Glissez-d&#233;posez des fichiers ici (25 Mo maximum par fichier)</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
 <button class="btn" style="background:#1e8e5a" onclick="document.getElementById('dpInput').click()">D&#233;poser des fichiers</button>
@@ -952,13 +967,47 @@ rcInitFiltres();
 <script>
 var DP_URL='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec';
 var DP_DOSSIERS={st28:'1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy',docs:'1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS',fem:'1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq',promo:'1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx',gouv:'1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5',social:'1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO',enq:'13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO',budget:'1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV'};
-var dpEtat={cle:null,titre:'',dossierId:null,fileAttente:[],nbTotal:0,hist:[],futur:[],chemin:[],grand:false};
+var DP_TITRES={st28:'Super Touch 2028',docs:'Documents de r\u00e9union',fem:'D\u00e9veloppement Touch f\u00e9minin',promo:'Promotion du Touch',gouv:'Gouvernance',social:'Social Touch',enq:'Enqu\u00eates vers les clubs',budget:'Budget'};
+var dpEtat={cle:null,titre:'',dossierId:null,fileAttente:[],nbTotal:0,hist:[],futur:[],chemin:[],grand:false,dossiersListe:[],fichiersListe:[],enCours:null,faits:[],succes:false};
+var dpMsgTimer=null;
 function dpEch(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;}
-function dpFermer(){document.getElementById('dpVoile').style.display='none';}
-function dpMsg(t,coul){var m=document.getElementById('dpMsg');m.textContent=t||'';m.style.color=coul||'var(--gris)';}
+function dpMsg(t,coul){
+ var m=document.getElementById('dpMsg');m.textContent=t||'';m.style.color=coul||'var(--gris)';
+ dpEtat.succes=(coul==='var(--vert)');
+ if(dpMsgTimer){clearTimeout(dpMsgTimer);dpMsgTimer=null;}
+ if(t&&coul==='var(--vert)'){dpMsgTimer=setTimeout(function(){dpEtat.succes=false;dpMsg('');},6000);}
+}
+function dpFermer(){
+ if((dpEtat.enCours||dpEtat.fileAttente.length)&&!confirm('Un d\u00e9p\u00f4t est en cours. Fermer quand m\u00eame ?')){return;}
+ document.getElementById('dpVoile').style.display='none';dpRafraichirVues();
+}
+function dpMajSrc(fr){
+ var s=String(fr.src).split('#');
+ fr.src=s[0]+(s[0].indexOf('?')>0?'&':'?')+'maj='+new Date().getTime()+(s[1]?'#'+s[1]:'');
+}
+function dpRafraichirVues(){
+ var vs=document.querySelectorAll("iframe[src*='embeddedfolderview']");
+ for(var i=0;i<vs.length;i++){dpMajSrc(vs[i]);}
+}
+function dpMajVue(id){
+ var vs=document.querySelectorAll("iframe[src*='"+id+"']");
+ for(var i=0;i<vs.length;i++){dpMajSrc(vs[i]);}
+}
+function dpAgrandirEtat(g){
+ dpEtat.grand=g;
+ document.getElementById('dpFen').style.maxWidth=g?'1080px':'640px';
+ document.getElementById('dpContenu').style.maxHeight=g?'55vh':'320px';
+ try{window.localStorage.setItem('dpGrand',g?'1':'0');}catch(e){}
+}
+function dpAgrandir(){dpAgrandirEtat(!dpEtat.grand);}
 function dpOuvrir(cle,titre){
- dpEtat.cle=cle;dpEtat.titre=titre;dpEtat.dossierId=DP_DOSSIERS[cle]||null;dpEtat.fileAttente=[];dpEtat.nbTotal=0;dpEtat.hist=[];dpEtat.futur=[];dpEtat.grand=false;document.getElementById('dpFen').style.maxWidth='640px';document.getElementById('dpContenu').style.maxHeight='320px';
- document.getElementById('dpTitre').innerHTML='D&#233;p&#244;t &#8211; '+dpEch(titre);
+ dpEtat.cle=cle;dpEtat.titre=titre;dpEtat.dossierId=DP_DOSSIERS[cle]||null;dpEtat.fileAttente=[];dpEtat.nbTotal=0;dpEtat.hist=[];dpEtat.futur=[];dpEtat.chemin=[];dpEtat.dossiersListe=[];dpEtat.fichiersListe=[];dpEtat.enCours=null;dpEtat.faits=[];dpEtat.succes=false;dpMsg('');
+ document.getElementById('dpFiltre').value='';
+ document.getElementById('dpFile').style.display='none';
+ document.getElementById('dpFile').innerHTML='';
+ var g=false;try{g=window.localStorage.getItem('dpGrand')==='1';}catch(e){}
+ dpAgrandirEtat(g);
+ document.getElementById('dpTitre').textContent='D\u00e9p\u00f4t \u2013 '+titre;
  document.getElementById('dpDrive').href='https://drive.google.com/drive/folders/'+(DP_DOSSIERS[cle]||'');
  document.getElementById('dpModule').href=DP_URL+'?app=explorer&onglet='+encodeURIComponent(cle);
  document.getElementById('dpInput').value='';
@@ -984,11 +1033,6 @@ function dpRemonter(){
  if(dpEtat.chemin.length<2){return;}
  dpAller(dpEtat.chemin[dpEtat.chemin.length-2].id);
 }
-function dpAgrandir(){
- dpEtat.grand=!dpEtat.grand;
- document.getElementById('dpFen').style.maxWidth=dpEtat.grand?'1080px':'640px';
- document.getElementById('dpContenu').style.maxHeight=dpEtat.grand?'55vh':'320px';
-}
 function dpApi(action,extra,ok,ko){
  var corps={action:action,cle:dpEtat.cle,dossierId:dpEtat.dossierId};
  if(extra){for(var k in extra){corps[k]=extra[k];}}
@@ -1002,69 +1046,202 @@ function dpApi(action,extra,ok,ko){
   })
   .catch(function(){ko&&ko('Connexion au module impossible : v\u00e9rifie la connexion Internet.');});
 }
-function dpRafraichir(){
- dpMsg('');
+function dpErreurAction(e){
+ if(e==='Action inconnue.'){dpMsg('Cette fonction sera active d\u00e8s la mise \u00e0 jour du module (consigne \u00ab Mise-a-jour-module-complet.txt \u00bb dans le Drive).','var(--ambre)');return;}
+ dpMsg(e,'var(--ambre)');
+}
+function dpNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function dpFiltrer(){
+ var q=dpNorm(document.getElementById('dpFiltre').value.trim());
+ var lignes=document.getElementById('dpContenu').querySelectorAll('.dpLigne,.dpFic');
+ var visibles=0;
+ for(var i=0;i<lignes.length;i++){
+  var sp=lignes[i].getElementsByTagName('span');
+  var nom=dpNorm(sp.length>1?sp[1].textContent:'');
+  var ok=!q||nom.indexOf(q)>=0;
+  lignes[i].style.display=ok?'':'none';
+  if(ok){visibles++;}
+ }
+ var vide=document.getElementById('dpVideFiltre');
+ if(visibles===0&&lignes.length>0){
+  if(!vide){var d=document.createElement('div');d.id='dpVideFiltre';d.style.cssText='padding:12px;color:var(--gris);font-size:.85rem';d.textContent='Aucun \u00e9l\u00e9ment ne correspond au filtre.';document.getElementById('dpContenu').appendChild(d);}
+ }else if(vide){vide.parentNode.removeChild(vide);}
+}
+function dpTrouver(liste,id){for(var i=0;i<liste.length;i++){if(liste[i].id===id){return liste[i];}}return null;}
+function dpRenommer(id,estFichier){
+ if(!id||id===dpEtat.dossierId){return;}
+ var e=dpTrouver(estFichier?dpEtat.fichiersListe:dpEtat.dossiersListe,id);
+ if(!e){return;}
+ var nom=prompt('Nouveau nom :',e.nom);
+ if(nom===null){return;}
+ nom=nom.trim();
+ if(!nom||nom===e.nom){return;}
+ dpMsg('Renommage en cours\u2026');
+ dpApi('renommer',{cibleId:id,nom:nom,estFichier:estFichier===true},function(r){dpMsg('\u00ab '+(r.nom||nom)+' \u00bb renomm\u00e9.','var(--vert)');dpRafraichir(true);},dpErreurAction);
+}
+function dpSupprimer(id,estFichier){
+ if(!id||id===dpEtat.dossierId){return;}
+ var e=dpTrouver(estFichier?dpEtat.fichiersListe:dpEtat.dossiersListe,id);
+ if(!e){return;}
+ if(!confirm('Supprimer '+(estFichier?'le fichier':'le dossier')+' \u00ab '+e.nom+' \u00bb ?')){return;}
+ dpMsg('Suppression en cours\u2026');
+ dpApi('supprimer',{cibleId:id,estFichier:estFichier===true},function(){dpMsg('\u00ab '+e.nom+' \u00bb supprim\u00e9.','var(--vert)');dpRafraichir(true);},dpErreurAction);
+}
+function dpNouveauDossier(){
+ if(!dpEtat.cle){return;}
+ var nom=prompt('Nom du nouveau dossier :');
+ if(!nom){return;}
+ nom=nom.trim();
+ if(!nom){return;}
+ dpMsg('Cr\u00e9ation en cours\u2026');
+ dpApi('creer',{nom:nom},function(r){dpMsg('Dossier \u00ab '+(r.nom||nom)+' \u00bb cr\u00e9\u00e9.','var(--vert)');dpRafraichir(true);},dpErreurAction);
+}
+function dpRafraichir(garder){
+ if(!garder&&!dpEtat.succes){dpMsg('');}
+ document.getElementById('dpCompte').textContent='';
  document.getElementById('dpContenu').innerHTML='<div style="padding:12px;color:var(--gris);font-size:.85rem">Chargement\u2026</div>';
  dpApi('lister',null,function(r){
-  dpEtat.dossierId=r.id;dpEtat.chemin=r.chemin;
+  dpEtat.dossierId=r.id;dpEtat.chemin=r.chemin;dpEtat.dossiersListe=r.dossiers;dpEtat.fichiersListe=r.fichiers;
   document.getElementById('dpRetour').disabled=!dpEtat.hist.length;
   document.getElementById('dpAvant').disabled=!dpEtat.futur.length;
   document.getElementById('dpHaut').disabled=(r.chemin.length<2);
+  document.getElementById('dpTitre').textContent='D\u00e9p\u00f4t \u2013 '+r.nom;
   var f='';
   for(var i=0;i<r.chemin.length;i++){var c=r.chemin[i];f+=(i>0?' \u203a ':'')+"<span class='dpCrumb' data-id='"+c.id+"'>"+dpEch(c.nom)+"</span>";}
   document.getElementById('dpFil').innerHTML=f;
   var cs=document.getElementById('dpFil').querySelectorAll('.dpCrumb');
   for(var j=0;j<cs.length;j++){cs[j].onclick=function(){dpAller(this.getAttribute('data-id'));};}
   var h='';
-  for(var k=0;k<r.dossiers.length;k++){var d=r.dossiers[k];h+="<div class='dpLigne' data-d='"+d.id+"'><span>&#128193;</span><span style='flex:1'>"+dpEch(d.nom)+"</span><span style='color:var(--gris);font-size:.75rem'>dossier</span></div>";}
-  for(var m=0;m<r.fichiers.length;m++){var fi=r.fichiers[m];h+="<div class='dpFic' data-u='"+fi.url+"'><span>&#128196;</span><span style='flex:1'>"+dpEch(fi.nom)+"</span><span style='color:var(--gris);font-size:.75rem'>"+dpEch(fi.date)+"</span></div>";}
+  for(var k=0;k<r.dossiers.length;k++){var d=r.dossiers[k];
+   h+="<div class='dpLigne' data-d='"+d.id+"'><span>&#128193;</span><span style='flex:1'>"+dpEch(d.nom)+"</span><span style='color:var(--gris);font-size:.75rem'>dossier</span><span class='dpRen' data-r='"+d.id+"' title='Renommer'>&#9998;</span><span class='dpSup' data-s='"+d.id+"' title='Supprimer'>&#128465;</span></div>";}
+  for(var m=0;m<r.fichiers.length;m++){var fi=r.fichiers[m];
+   h+="<div class='dpFic' data-u='"+fi.url+"' data-f='"+fi.id+"'><span>&#128196;</span><span style='flex:1'>"+dpEch(fi.nom)+"</span><span style='color:var(--gris);font-size:.75rem'>"+dpEch(fi.date)+"</span><span class='dpRen' data-r='"+fi.id+"' data-fic='1' title='Renommer'>&#9998;</span><span class='dpSup' data-s='"+fi.id+"' data-fic='1' title='Supprimer'>&#128465;</span></div>";}
   if(h===''){h='<div style="padding:12px;color:var(--gris);font-size:.85rem">Aucun dossier ni fichier pour le moment.</div>';}
   document.getElementById('dpContenu').innerHTML=h;
+  document.getElementById('dpCompte').textContent=r.dossiers.length+' dossier'+(r.dossiers.length>1?'s':'')+', '+r.fichiers.length+' fichier'+(r.fichiers.length>1?'s':'');
   var ls=document.getElementById('dpContenu').querySelectorAll('.dpLigne');
   for(var a=0;a<ls.length;a++){ls[a].onclick=function(){dpAller(this.getAttribute('data-d'));};}
+  var rs=document.getElementById('dpContenu').querySelectorAll('.dpRen');
+  for(var b=0;b<rs.length;b++){rs[b].onclick=function(ev){ev.stopPropagation();dpRenommer(this.getAttribute('data-r'),this.getAttribute('data-fic')==='1');};}
+  var ss=document.getElementById('dpContenu').querySelectorAll('.dpSup');
+  for(var q2=0;q2<ss.length;q2++){ss[q2].onclick=function(ev){ev.stopPropagation();dpSupprimer(this.getAttribute('data-s'),this.getAttribute('data-fic')==='1');};}
   var fs2=document.getElementById('dpContenu').querySelectorAll('.dpFic');
-  for(var b=0;b<fs2.length;b++){fs2[b].onclick=function(){window.open(this.getAttribute('data-u'),'_blank');};}
+  for(var b2=0;b2<fs2.length;b2++){fs2[b2].onclick=function(){window.open(this.getAttribute('data-u'),'_blank');};}
+  dpFiltrer();
  },function(e){document.getElementById('dpContenu').innerHTML='';document.getElementById('dpFil').textContent='';dpMsg(e,'var(--ambre)');});
 }
-function dpNouveauDossier(){
- if(!dpEtat.cle)return;
- var nom=prompt('Nom du nouveau dossier :');
- if(!nom)return;
- nom=nom.trim();
- if(!nom)return;
- dpMsg('Cr\u00e9ation en cours\u2026');
- dpApi('creer',{nom:nom},function(){dpMsg('Dossier \u00ab '+nom+' \u00bb cr\u00e9\u00e9.','var(--vert)');dpRafraichir();},function(e){dpMsg(e,'var(--ambre)');});
+function dpNomUnique(n){
+ var pt=n.lastIndexOf('.'),base=n,ext='';
+ if(pt>0){base=n.substring(0,pt);ext=n.substring(pt);}
+ for(var i=0;i<dpEtat.fichiersListe.length;i++){
+  if(dpEtat.fichiersListe[i].nom===n){
+   var d=new Date();var p=function(v){return v<10?'0'+v:String(v);};
+   var horo=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+'h'+p(d.getMinutes());
+   return base+' ('+horo+')'+ext;
+  }
+ }
+ return n;
+}
+function dpFileRendu(){
+ var h='';
+ for(var i=0;i<dpEtat.faits.length;i++){var f=dpEtat.faits[i];
+  h+="<div style='display:flex;gap:8px;align-items:center;padding:5px 8px;font-size:.8rem;color:"+(f.ok?'var(--vert)':'var(--ambre)')+"'><span>"+(f.ok?'&#10003;':'&#10007;')+"</span><span style='flex:1'>"+dpEch(f.nom)+"</span>"+(f.ok?"<span class='dpCop' data-u='"+f.url+"' style='color:var(--bleu);text-decoration:underline;cursor:pointer;white-space:nowrap'>copier le lien</span>":"<span style='font-size:.72rem'>"+dpEch(f.msg||'')+"</span>")+"</div>";
+ }
+ if(dpEtat.enCours){
+  h+="<div style='padding:5px 8px;font-size:.8rem'><div style='display:flex;gap:8px;align-items:center'><span style='flex:1'>"+dpEch(dpEtat.enCours.nom)+"</span><span>"+dpEtat.enCours.pct+" %</span></div><div style='height:5px;border-radius:3px;background:var(--grisbg);margin-top:5px;overflow:hidden'><div style='height:5px;background:var(--bleu);width:"+dpEtat.enCours.pct+"%'></div></div></div>";
+ }
+ for(var j=0;j<dpEtat.fileAttente.length;j++){
+  h+="<div style='padding:5px 8px;font-size:.8rem;color:var(--gris)'><span>&#8226;</span> "+dpEch(dpEtat.fileAttente[j].name)+" <span style='font-size:.72rem'>(en attente)</span></div>";
+ }
+ var pan=document.getElementById('dpFile');
+ pan.innerHTML=h;
+ var cs=pan.querySelectorAll('.dpCop');
+ for(var k=0;k<cs.length;k++){cs[k].onclick=function(){dpCopier(this.getAttribute('data-u'),this);};}
+}
+function dpCopier(u,elem){
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u);}
+  else{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);}
+  if(elem){var av=elem.textContent;elem.textContent='lien copi\u00e9';setTimeout(function(){elem.textContent=av;},2000);}
+ }catch(e){dpMsg(u,'var(--gris)');}
 }
 function dpEnvoyer(f){
- if(f.size>26214400){dpMsg('Fichier \u00ab '+f.name+' \u00bb trop volumineux (25 Mo maximum).','var(--ambre)');dpSuivant();return;}
- var rang=dpEtat.nbTotal-dpEtat.fileAttente.length+1;
- dpMsg('D\u00e9p\u00f4t du fichier '+rang+'/'+dpEtat.nbTotal+' ('+f.name+')\u2026 patientez.');
+ if(f.size>26214400){dpEtat.faits.push({nom:f.name,ok:false,msg:'Trop volumineux (25 Mo maximum).'});dpFileRendu();dpSuivant();return;}
+ dpEtat.enCours={nom:f.name,pct:0};dpFileRendu();
  var lecteur=new FileReader();
  lecteur.onload=function(){
   var parties=String(lecteur.result).split(',');
-  dpApi('deposer',{nom:f.name,mime:f.type||'application/octet-stream',data:parties[1]},function(){
-   dpMsg('Fichier \u00ab '+f.name+' \u00bb d\u00e9pos\u00e9.','var(--vert)');dpSuivant();
-  },function(e){dpMsg(e,'var(--ambre)');dpSuivant();});
+  var corps=JSON.stringify({action:'deposer',cle:dpEtat.cle,dossierId:dpEtat.dossierId,nom:dpNomUnique(f.name),mime:f.type||'application/octet-stream',data:parties[1]});
+  var x=new XMLHttpRequest();
+  x.open('POST',DP_URL,true);
+  x.upload.onprogress=function(ev){if(ev.lengthComputable&&dpEtat.enCours){dpEtat.enCours.pct=Math.min(99,Math.round(ev.loaded/ev.total*100));dpFileRendu();}};
+  x.onload=function(){
+   var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
+   if(j&&!j.erreur){dpEtat.enCours.pct=100;dpEtat.faits.push({nom:f.name,ok:true,url:'https://drive.google.com/file/d/'+j.id+'/view'});}
+   else{dpEtat.faits.push({nom:f.name,ok:false,msg:(j&&j.erreur)?j.erreur:'Le module ne r\u00e9pond pas, le fichier n\u2019a pas \u00e9t\u00e9 d\u00e9pos\u00e9.'});}
+   dpEtat.enCours=null;dpFileRendu();dpSuivant();
+  };
+  x.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'Connexion impossible.'});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
+  x.send(corps);
  };
- lecteur.onerror=function(){dpMsg('Lecture du fichier impossible.','var(--ambre)');dpSuivant();};
+ lecteur.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'Lecture du fichier impossible.'});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
  lecteur.readAsDataURL(f);
 }
 function dpSuivant(){
  if(dpEtat.fileAttente.length){dpEnvoyer(dpEtat.fileAttente.shift());}
- else{dpEtat.nbTotal=0;dpRafraichir();}
+ else if(dpEtat.nbTotal&&dpEtat.faits.length===dpEtat.nbTotal){
+  var ok=0;
+  for(var i=0;i<dpEtat.faits.length;i++){if(dpEtat.faits[i].ok){ok++;}}
+  var pl=(dpEtat.nbTotal>1)?'s':'';
+  dpMsg(ok===dpEtat.nbTotal?dpEtat.nbTotal+' fichier'+pl+' d\u00e9pos\u00e9'+pl+'.':'D\u00e9p\u00f4t termin\u00e9 : '+ok+' fichier'+((ok>1)?'s':'')+' sur '+dpEtat.nbTotal+'.',ok===dpEtat.nbTotal?'var(--vert)':'var(--ambre)');
+  dpEtat.nbTotal=0;dpRafraichir(true);
+ }
 }
 function dpFiles(liste){
- var fs3=[];
- for(var i=0;i<liste.length;i++){fs3.push(liste[i]);}
- if(!fs3.length)return;
- dpEtat.fileAttente=fs3;dpEtat.nbTotal=fs3.length;dpSuivant();
+ var fs=[];
+ for(var i=0;i<liste.length;i++){fs.push(liste[i]);}
+ if(!fs.length){return;}
+ dpEtat.fileAttente=fs;dpEtat.nbTotal=fs.length;dpEtat.faits=[];
+ document.getElementById('dpFile').style.display='block';
+ dpFileRendu();dpSuivant();
+}
+function dpActivite(){
+ fetch(DP_URL,{method:'POST',body:JSON.stringify({action:'activite',nb:30})})
+  .then(function(r){return r.text();})
+  .then(function(t){
+   var j=null;try{j=JSON.parse(t);}catch(e){}
+   var carte=document.getElementById('carteActivite');if(!carte){return;}
+   if(!j||j.erreur){carte.style.display='none';return;}
+   var retenus=[];
+   for(var i=0;i<j.fichiers.length;i++){
+    var f=j.fichiers[i],cle=null;
+    for(var k in DP_DOSSIERS){if(DP_DOSSIERS[k]===f.ongletId){cle=k;break;}}
+    if(!cle){continue;}
+    retenus.push({nom:f.nom,url:f.url,date:f.date,onglet:DP_TITRES[cle]||f.onglet});
+    if(retenus.length>=5){break;}
+   }
+   var c=document.getElementById('actListe');
+   if(!retenus.length){c.textContent='Aucun d\u00e9p\u00f4t r\u00e9cent pour le moment.';return;}
+   var h='';
+   for(var m=0;m<retenus.length;m++){var r=retenus[m];
+    h+="<div style='display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bord);font-size:.85rem'><span>&#128196;</span><a style='flex:1;color:var(--bleu);text-decoration:underline' target='_blank' href='"+r.url+"'>"+dpEch(r.nom)+"</a><span style='color:var(--gris);font-size:.75rem;white-space:nowrap'>"+dpEch(r.onglet)+" &#183; "+dpEch(r.date)+"</span></div>";
+   }
+   c.innerHTML=h;
+  })
+  .catch(function(){var carte=document.getElementById('carteActivite');if(carte){carte.style.display='none';}});
 }
 document.getElementById('dpInput').addEventListener('change',function(){dpFiles(this.files);this.value='';});
+document.getElementById('dpFiltre').addEventListener('input',dpFiltrer);
 var zg=document.getElementById('dpGlisser');
 zg.addEventListener('dragover',function(e){e.preventDefault();e.stopPropagation();zg.classList.add('fonce');});
 zg.addEventListener('dragleave',function(e){e.preventDefault();e.stopPropagation();zg.classList.remove('fonce');});
 zg.addEventListener('drop',function(e){e.preventDefault();e.stopPropagation();zg.classList.remove('fonce');if(e.dataTransfer.files.length){dpFiles(e.dataTransfer.files);}});
+var dpVoile=document.getElementById('dpVoile'),dpFen=document.getElementById('dpFen');
+['dragenter','dragover'].forEach(function(ev){dpVoile.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();dpFen.style.outline='3px dashed var(--vert)';});});
+dpVoile.addEventListener('dragleave',function(e){if(e.target===dpVoile){dpFen.style.outline='';}});
+dpVoile.addEventListener('drop',function(e){e.preventDefault();e.stopPropagation();dpFen.style.outline='';if(e.dataTransfer&&e.dataTransfer.files.length){dpFiles(e.dataTransfer.files);}});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&document.getElementById('dpVoile').style.display!=='none'){dpFermer();}});
+dpActivite();
 </script>
 </body>
 </html>
