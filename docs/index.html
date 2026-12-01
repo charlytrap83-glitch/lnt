@@ -146,6 +146,8 @@ border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.
 header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}}
 #bandeau{position:relative;height:172px;border-radius:14px;overflow:hidden;margin:0 0 16px;box-shadow:0 3px 12px rgba(15,23,42,.18)}
 #bandeau img{width:100%;height:100%;object-fit:cover;display:block;animation:bandeauIn .7s ease}
+#bandeau img.logo{object-fit:contain;background:#fff;padding:14px 0}
+#bandeau img.logo+.credit{display:none}
 @keyframes bandeauIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 #bandeau .credit{position:absolute;right:10px;bottom:8px;font-size:.62rem;color:rgba(255,255,255,.85);background:rgba(6,60,110,.45);border-radius:5px;padding:2px 8px}
 @media (max-width:620px){#bandeau{height:118px}}
@@ -382,10 +384,10 @@ document.querySelectorAll(".sous button").forEach(function(b){
 function sousActif(){var a=document.querySelector('.sous button.actif');return a?a.getAttribute('data-sous'):'st27';}
 var BANDEAUX={
  'tb-st':['img/photo-st.jpg?v=20261201','Super Touch &#183; Championnat de France des clubs'],
- 'tb-st|st27':['img/photo-st27.jpg?v=20261201','Super Touch 2027'],
- 'tb-st|st28':['img/photo-st28.jpg?v=20261201','Super Touch 2028'],
+ 'tb-st|st27':['img/logo-st27.jpg?v=20261202','Super Touch 2027','logo'],
+ 'tb-st|st28':['img/logo-st28.jpg?v=20261202','Super Touch 2028','logo'],
  'tb-docs':['img/photo-docs.jpg?v=20261201','Documents de r\u00e9union'],
- 'tb-fem':['img/photo-fem.jpg?v=20261201','D\u00e9veloppement du Touch f\u00e9minin'],
+ 'tb-fem':['img/photo-fem.jpg?v=20261202','D\u00e9veloppement du Touch f\u00e9minin'],
  'tb-promo':['img/photo-promo.jpg?v=20261201','Promotion du Touch'],
  'tb-gouv':['img/photo-gouv.jpg?v=20261201','Gouvernance, \u00e9thique et discipline'],
  'tb-social':['img/photo-social.jpg?v=20261201','Social Touch'],
@@ -397,6 +399,7 @@ function majBandeau(onglet,sous){
  var b = BANDEAUX[k]||BANDEAUX['tb-st'];
  var img=document.getElementById('bandeauImg');
  if(img.getAttribute('src')!==b[0]){ img.src=b[0]; img.style.animation='none'; void img.offsetWidth; img.style.animation=''; }
+ img.classList.toggle('logo', b[2]==='logo');
 }
 function activerHash(){
  var h=location.hash.replace('#','');
