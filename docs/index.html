@@ -242,7 +242,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <div id="st27">
 <div class="bloc-titre"><span class="pt"></span>Super Touch 2027</div>
-<div class="carte" id="carteActivite"><h2>Derniers d&#233;p&#244;ts</h2><p class="muted" style="font-size:.85rem" id="actListe">Chargement&#8230;</p></div>
+
 <div class="carte crm"><h2>Suivi du championnat (CRM)</h2>
 <p>Tableau de bord des week-ends, candidatures des &#233;quipes et suivi des points en cours, toujours &#224; jour.</p>
 <p style="margin-top:8px"><a class="btn" href="#" onclick="ouvrirCRM(event)">Ouvrir le CRM</a></p></div>
@@ -1273,31 +1273,7 @@ function dpFiles(liste){
  document.getElementById('dpFile').style.display='block';
  dpFileRendu();dpSuivant();
 }
-function dpActivite(){
- fetch(DP_URL,{method:'POST',body:JSON.stringify({action:'activite',nb:30})})
-  .then(function(r){return r.text();})
-  .then(function(t){
-   var j=null;try{j=JSON.parse(t);}catch(e){}
-   var carte=document.getElementById('carteActivite');if(!carte){return;}
-   if(!j||j.erreur){carte.style.display='none';return;}
-   var retenus=[];
-   for(var i=0;i<j.fichiers.length;i++){
-    var f=j.fichiers[i],cle=null;
-    for(var k in DP_DOSSIERS){if(DP_DOSSIERS[k]===f.ongletId){cle=k;break;}}
-    if(!cle){continue;}
-    retenus.push({nom:f.nom,url:f.url,date:f.date,onglet:DP_TITRES[cle]||f.onglet});
-    if(retenus.length>=5){break;}
-   }
-   var c=document.getElementById('actListe');
-   if(!retenus.length){c.textContent='Aucun d\u00e9p\u00f4t r\u00e9cent pour le moment.';return;}
-   var h='';
-   for(var m=0;m<retenus.length;m++){var r=retenus[m];
-    h+="<div style='display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bord);font-size:.85rem'><span>&#128196;</span><a style='flex:1;color:var(--bleu);text-decoration:underline' target='_blank' href='"+r.url+"'>"+dpEch(r.nom)+"</a><span style='color:var(--gris);font-size:.75rem;white-space:nowrap'>"+dpEch(r.onglet)+" &#183; "+dpEch(r.date)+"</span></div>";
-   }
-   c.innerHTML=h;
-  })
-  .catch(function(){var carte=document.getElementById('carteActivite');if(carte){carte.style.display='none';}});
-}
+
 document.getElementById('dpInput').addEventListener('change',function(){dpFiles(this.files);this.value='';});
 document.getElementById('dpFiltre').addEventListener('input',dpFiltrer);
 var zg=document.getElementById('dpGlisser');
@@ -1309,7 +1285,6 @@ var dpVoile=document.getElementById('dpVoile'),dpFen=document.getElementById('dp
 dpVoile.addEventListener('dragleave',function(e){if(e.target===dpVoile){dpFen.style.outline='';}});
 dpVoile.addEventListener('drop',function(e){e.preventDefault();e.stopPropagation();dpFen.style.outline='';if(e.dataTransfer&&e.dataTransfer.files.length){dpFiles(e.dataTransfer.files);}});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&document.getElementById('dpVoile').style.display!=='none'){dpFermerWin();}});
-dpActivite();
 </script>
 <script>
 /* ===== Environnement de bureau professionnel et explorateur de depot ===== */
