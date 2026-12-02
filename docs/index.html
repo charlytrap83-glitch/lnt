@@ -1033,7 +1033,7 @@ body.lntBureau #lntTache{display:flex}
 var DP_URL='https://script.google.com/macros/s/AKfycbyF7KA_u-VQLwGVcBlbBO0h44CXbcRN2e_qIvvzqPiBRt2bA_577FE3t6UcViiMoHEX/exec';
 var DP_DOSSIERS={st28:'1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy',docs:'1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS',fem:'1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq',promo:'1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx',gouv:'1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5',social:'1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO',enq:'13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO',budget:'1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV'};
 var DP_TITRES={st28:'Super Touch 2028',docs:'Documents de r\u00e9union',fem:'D\u00e9veloppement Touch f\u00e9minin',promo:'Promotion du Touch',gouv:'Gouvernance',social:'Social Touch',enq:'Enqu\u00eates vers les clubs',budget:'Budget'};
-var dpEtat={cle:null,titre:'',dossierId:null,fileAttente:[],nbTotal:0,hist:[],futur:[],chemin:[],grand:false,dossiersListe:[],fichiersListe:[],enCours:null,faits:[],succes:false};
+var dpEtat={cle:null,titre:'',dossierId:null,fileAttente:[],nbTotal:0,hist:[],futur:[],chemin:[],grand:false,dossiersListe:[],fichiersListe:[],enCours:null,faits:[],succes:false,driveOuvert:false};
 var dpMsgTimer=null;
 function dpEch(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;}
 function dpMsg(t,coul){
@@ -1066,7 +1066,7 @@ function dpAgrandirEtat(g){
 }
 function dpAgrandir(){dpAgrandirEtat(!dpEtat.grand);}
 function dpOuvrir(cle,titre){
- dpEtat.cle=cle;dpEtat.titre=titre;dpEtat.dossierId=DP_DOSSIERS[cle]||null;dpEtat.fileAttente=[];dpEtat.nbTotal=0;dpEtat.hist=[];dpEtat.futur=[];dpEtat.chemin=[];dpEtat.dossiersListe=[];dpEtat.fichiersListe=[];dpEtat.enCours=null;dpEtat.faits=[];dpEtat.succes=false;dpMsg('');
+ dpEtat.cle=cle;dpEtat.titre=titre;dpEtat.dossierId=DP_DOSSIERS[cle]||null;dpEtat.fileAttente=[];dpEtat.nbTotal=0;dpEtat.hist=[];dpEtat.futur=[];dpEtat.chemin=[];dpEtat.dossiersListe=[];dpEtat.fichiersListe=[];dpEtat.enCours=null;dpEtat.faits=[];dpEtat.succes=false;dpEtat.driveOuvert=false;dpMsg('');
  document.getElementById('dpFiltre').value='';
  document.getElementById('dpFile').style.display='none';
  document.getElementById('dpFile').innerHTML='';
@@ -1098,6 +1098,7 @@ function dpRemonter(){
  if(dpEtat.chemin.length<2){return;}
  dpAller(dpEtat.chemin[dpEtat.chemin.length-2].id);
 }
+function dpDriveUrl(){try{return DP_DOSSIERS[dpEtat.cle]?('https://drive.google.com/drive/folders/'+DP_DOSSIERS[dpEtat.cle]):null;}catch(e){return null;}}
 function dpApi(action,extra,ok,ko){
  var corps={action:action,cle:dpEtat.cle,dossierId:dpEtat.dossierId};
  if(extra){for(var k in extra){corps[k]=extra[k];}}
@@ -1109,7 +1110,7 @@ function dpApi(action,extra,ok,ko){
    if(j.erreur){ko&&ko(j.erreur);return;}
    ok&&ok(j);
   })
-  .catch(function(){ko&&ko('Connexion au module impossible : v\u00e9rifie la connexion Internet.');});
+  .catch(function(){if(action==='lister'||action==='creer'){ko&&ko('D\u00e9p\u00f4t int\u00e9gr\u00e9 indisponible depuis cet appareil : le dossier Drive de l\u2019onglet s\u2019ouvre, d\u00e9posez-y vos fichiers puis Actualiser ici.');try{var du=dpDriveUrl();if(du&&!dpEtat.driveOuvert){dpEtat.driveOuvert=true;window.open(du,'_blank');}}catch(e){}return;}ko&&ko('Connexion au module impossible.');});
 }
 function dpErreurAction(e){
  if(e==='Action inconnue.'){dpMsg('Cette fonction sera active d\u00e8s la mise \u00e0 jour du module (consigne \u00ab Mise-a-jour-module-complet.txt \u00bb dans le Drive).','var(--ambre)');return;}
@@ -1210,7 +1211,7 @@ function dpNomUnique(n){
 function dpFileRendu(){
  var h='';
  for(var i=0;i<dpEtat.faits.length;i++){var f=dpEtat.faits[i];
-  h+="<div style='display:flex;gap:8px;align-items:center;padding:5px 8px;font-size:.8rem;color:"+(f.ok?'var(--vert)':'var(--ambre)')+"'><span>"+(f.ok?'&#10003;':'&#10007;')+"</span><span style='flex:1'>"+dpEch(f.nom)+"</span>"+(f.ok?"<span class='dpCop' data-u='"+f.url+"' style='color:var(--bleu);text-decoration:underline;cursor:pointer;white-space:nowrap'>copier le lien</span>":"<span style='font-size:.72rem'>"+dpEch(f.msg||'')+"</span>")+"</div>";
+  h+="<div style='display:flex;gap:8px;align-items:center;padding:5px 8px;font-size:.8rem;color:"+(f.ok?'var(--vert)':'var(--ambre)')+"'><span>"+(f.ok?'&#10003;':'&#10007;')+"</span><span style='flex:1'>"+dpEch(f.nom)+"</span>"+(f.ok?"<span class='dpCop' data-u='"+f.url+"' style='color:var(--bleu);text-decoration:underline;cursor:pointer;white-space:nowrap'>copier le lien</span>":"<span style='font-size:.72rem'>"+dpEch(f.msg||'')+"</span>"+(f.drive?"<span class='dpLien' data-u='"+f.drive+"' style='color:var(--bleu);text-decoration:underline;cursor:pointer;white-space:nowrap;font-size:.72rem'>dossier Drive</span>":""))+"</div>";
  }
  if(dpEtat.enCours){
   h+="<div style='padding:5px 8px;font-size:.8rem'><div style='display:flex;gap:8px;align-items:center'><span style='flex:1'>"+dpEch(dpEtat.enCours.nom)+"</span><span>"+dpEtat.enCours.pct+" %</span></div><div style='height:5px;border-radius:3px;background:var(--grisbg);margin-top:5px;overflow:hidden'><div style='height:5px;background:var(--bleu);width:"+dpEtat.enCours.pct+"%'></div></div></div>";
@@ -1222,6 +1223,8 @@ function dpFileRendu(){
  pan.innerHTML=h;
  var cs=pan.querySelectorAll('.dpCop');
  for(var k=0;k<cs.length;k++){cs[k].onclick=function(){dpCopier(this.getAttribute('data-u'),this);};}
+ var ls=pan.querySelectorAll('.dpLien');
+ for(var l=0;l<ls.length;l++){ls[l].onclick=function(){window.open(this.getAttribute('data-u'),'_blank');};}
 }
 function dpCopier(u,elem){
  try{
@@ -1243,10 +1246,10 @@ function dpEnvoyer(f){
   x.onload=function(){
    var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
    if(j&&!j.erreur){dpEtat.enCours.pct=100;dpEtat.faits.push({nom:f.name,ok:true,url:'https://drive.google.com/file/d/'+j.id+'/view'});}
-   else{dpEtat.faits.push({nom:f.name,ok:false,msg:(j&&j.erreur)?j.erreur:'Le module ne r\u00e9pond pas, le fichier n\u2019a pas \u00e9t\u00e9 d\u00e9pos\u00e9.'});}
+   else{dpEtat.faits.push({nom:f.name,ok:false,msg:(j&&j.erreur)?j.erreur:'Le module ne r\u00e9pond pas, le fichier n\u2019a pas \u00e9t\u00e9 d\u00e9pos\u00e9.',drive:(j&&j.erreur)?null:dpDriveUrl()});}
    dpEtat.enCours=null;dpFileRendu();dpSuivant();
   };
-  x.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'Connexion impossible.'});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
+  x.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'D\u00e9p\u00f4t int\u00e9gr\u00e9 indisponible depuis cet appareil : d\u00e9posez dans le dossier Drive puis Actualiser.',drive:dpDriveUrl()});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
   x.send(corps);
  };
  lecteur.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'Lecture du fichier impossible.'});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
