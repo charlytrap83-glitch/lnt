@@ -25,6 +25,10 @@ border:1px solid #e3e6ea;cursor:pointer;transition:box-shadow .15s,transform .15
 .logo img{display:block;height:52px;width:auto}
 header .titres h1{font-family:"Poppins","Segoe UI",Arial,sans-serif;font-weight:900;font-size:1.42rem;letter-spacing:1.4px;color:#fff}
 header .titres p{font-size:.8rem;color:rgba(255,255,255,.82);margin-top:3px;letter-spacing:.4px}
+.crb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 0 8px 18px;border-left:2px solid rgba(255,255,255,.22)}
+.crb-l{font-size:.6rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--orvif);font-weight:800}
+.crb strong{font-family:"Poppins","Segoe UI",Arial,sans-serif;font-size:.9rem;font-weight:800;color:#fff;line-height:1.15}
+.crb-c{font-variant-numeric:tabular-nums;font-size:1.05rem;font-weight:700;color:#fff;letter-spacing:.6px}
 nav{display:flex;gap:10px;overflow-x:auto;padding:12px 16px;background:var(--navy);
 border-bottom:3px solid var(--orvif);position:sticky;top:0;z-index:9;scroll-behavior:smooth;scrollbar-width:thin}
 nav::-webkit-scrollbar{height:5px}
@@ -155,7 +159,8 @@ border-radius:8px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.
 .btn.vert{background:var(--vert)}
 .btn.violet{background:var(--violet)}
 @media(max-width:640px){header{flex-wrap:wrap;padding:26px 14px 22px}
-header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}}
+header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}
+.crb{border-left:none;padding:6px 0 0;align-items:center;text-align:center}}
 #bandeau{position:relative;height:172px;border-radius:14px;overflow:hidden;margin:0 0 16px;box-shadow:0 3px 12px rgba(15,23,42,.18)}
 #bandeau img{width:100%;height:100%;object-fit:cover;display:block;animation:bandeauIn .7s ease}
 #bandeau img.logo{position:relative;z-index:2;object-fit:contain;height:100%;width:100%;background:none;padding:0}
@@ -211,6 +216,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <span class="lgcap">Site officiel &#8599;</span></span>
 <div class="titres"><h1>ESPACE COLLABORATIF LNT</h1>
 <p>Ligue Nationale de Touch &#183; Touch France</p></div>
+<div class="crb"><span class="crb-l">Prochaine journ&#233;e</span><strong id="crbJ"></strong><span class="crb-c" id="crbC"></span></div>
 </header>
 
 
@@ -457,6 +463,18 @@ function tfSite(){
  document.getElementById("voileTF").classList.add("ouvert");
 }
 function fermerTF(){document.getElementById("voileTF").classList.remove("ouvert")}
+var ST_JOURNEES=[["2027-03-05T23:00:00Z","J1 Mixtes à Bordeaux"],["2027-04-02T22:00:00Z","J1 Women / Men à Clermont-Ferrand"],["2027-06-04T22:00:00Z","Finales Mixtes à Roubaix"],["2027-06-25T22:00:00Z","Finales Women / Men à Toulouse"]];
+function crbMaj(){
+ var n=Date.now(),c=null;
+ for(var i=0;i<ST_JOURNEES.length;i++){var d=new Date(ST_JOURNEES[i][0]).getTime();if(d>n){c=[d,ST_JOURNEES[i][1]];break;}}
+ var ej=document.getElementById("crbJ"),ec=document.getElementById("crbC");
+ if(!ej||!ec)return;
+ if(!c){ej.textContent="Saison terminée";ec.textContent="";return;}
+ ej.textContent=c[1];
+ var s=Math.max(0,c[0]-n)/1000|0,j=s/86400|0,h=(s-j*86400)/3600|0,m=(s-j*86400-h*3600)/60|0,x=s%60;
+ ec.textContent=j+" j "+(h<10?"0":"")+h+" h "+(m<10?"0":"")+m+" min "+(x<10?"0":"")+x+" s";
+}
+crbMaj();setInterval(crbMaj,1000);
 </script>
 <script>
 var CODE_CRM = "LNT2027";
