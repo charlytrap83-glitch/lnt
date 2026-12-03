@@ -128,6 +128,19 @@ background:var(--bleu2);border-radius:5px;padding:2px 4px;cursor:pointer;overflo
 text-overflow:ellipsis;white-space:nowrap}
 .cal-ev.comp{color:var(--vert);background:var(--vertbg)}
 .cal-ev.reunion{color:var(--violet);background:#ede9fe}
+.cal-ev.echeance{color:var(--ambre);background:var(--ambrebg)}
+.cal-badge{position:absolute;top:5px;right:6px;min-width:17px;height:17px;line-height:17px;border-radius:9px;
+background:var(--rouge);color:#fff;font-size:.62rem;font-weight:800;padding:0 4px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#btnNavCal{position:relative}
+.fen-cal .champ{display:block;text-align:left;margin-bottom:10px}
+.fen-cal .champ label{display:block;text-align:left;font-size:.68rem;font-weight:700;color:var(--gris);
+text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.fen-cal .champ input,.fen-cal .champ select,.fen-cal .champ textarea{width:100%;padding:8px;
+border:1px solid var(--bord);border-radius:8px;font-size:.85rem;text-align:left;letter-spacing:0;font-family:inherit}
+.fen-cal .deux{display:flex;gap:8px}
+.fen-cal .deux .champ{flex:1}
+.cal-note-info{font-size:.74rem;color:var(--gris);text-align:left;background:var(--bleu2);
+border-radius:8px;padding:8px 10px;margin:0 0 12px;line-height:1.45}
 .cal-legende{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .cal-legende span{font-size:.7rem;color:var(--gris);display:flex;align-items:center;gap:5px}
 .cal-legende i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -244,7 +257,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <button data-onglet="tb-gouv"><span class="nv"><img src="img/photo-gouv.jpg?v=20261201" alt=""></span>Gouvernance</button>
 <button data-onglet="tb-budget"><span class="nv"><img src="img/photo-budget.jpg?v=20261203d" alt=""></span>Budget</button>
 <button data-onglet="tb-social"><span class="nv"><img src="img/photo-social.jpg?v=20261201" alt=""></span>Social Touch</button>
-<button data-onglet="tb-cal"><span class="nv"><img src="img/photo-cal.jpg?v=20261201" alt=""></span>Calendrier</button>
+<button data-onglet="tb-cal" id="btnNavCal"><span class="nv"><img src="img/photo-cal.jpg?v=20261201" alt=""></span>Calendrier<span class="cal-badge" id="calBadge" style="display:none"></span></button>
 <button data-onglet="tb-adr"><span class="nv"><img src="img/photo-adr.jpg?v=20261201" alt=""></span>Carnet d&#8217;adresses</button>
 </nav>
 
@@ -368,8 +381,10 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 </div>
 <div class="cal-jours"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
 <div class="cal-grille" id="calGrille"></div>
-<div class="cal-legende"><span><i style="background:var(--vertbg);border:1px solid var(--vert)"></i>Week-ends officiels du Super Touch</span><span><i style="background:#ede9fe;border:1px solid var(--violet)"></i>R&#233;unions LNT</span><span><i style="background:var(--bleu2);border:1px solid var(--bleu)"></i>Aujourd&#8217;hui</span></div>
-<p class="muted" style="margin-top:8px">Naviguez par mois ou par ann&#233;e, revenez au jour courant avec &#171; Aujourd&#8217;hui &#187;. Cliquez sur une &#233;ch&#233;ance pour l&#8217;ajouter &#224; votre agenda, cliquez sur une r&#233;union pour rejoindre la visio Teams.</p>
+<div class="cal-legende"><span><i style="background:var(--vertbg);border:1px solid var(--vert)"></i>Week-ends officiels du Super Touch</span><span><i style="background:#ede9fe;border:1px solid var(--violet)"></i>R&#233;unions LNT</span><span><i style="background:var(--ambrebg);border:1px solid var(--ambre)"></i>&#201;ch&#233;ances et saisies des membres</span><span><i style="background:var(--bleu2);border:1px solid var(--bleu)"></i>Aujourd&#8217;hui</span></div>
+<p style="margin-top:10px"><button class="btn vert" onclick="calNouveau()">Ajouter un &#233;v&#233;nement au calendrier</button></p>
+<p class="muted" style="margin-top:8px">Naviguez par mois ou par ann&#233;e, revenez au jour courant avec &#171; Aujourd&#8217;hui &#187;. Cliquez sur une &#233;ch&#233;ance pour l&#8217;ajouter &#224; votre agenda, cliquez sur une r&#233;union pour rejoindre la visio Teams, cliquez sur un &#233;v&#233;nement saisi par un membre pour le consulter, le modifier ou le supprimer.</p>
+<p class="muted" style="margin-top:6px">La saisie est r&#233;serv&#233;e aux membres de la LNT : le bouton demande le code d&#8217;acc&#232;s de l&#8217;espace et votre nom. Chaque cr&#233;ation ou modification par un membre est horodat&#233;e et sign&#233;e du nom de son auteur.</p>
 </div>
 
 <div class="carte cal-liste">
@@ -446,6 +461,46 @@ style="color:var(--gris);font-size:.75rem">Annuler</a></p>
 <button class="btn violet" onclick="verifierCodeADR()">Valider</button>
 <p style="margin-top:12px"><a href="#" onclick="fermerADR();return false"
 style="color:var(--gris);font-size:.75rem">Annuler</a></p>
+</div></div>
+
+<div class="voile" id="voileCAL" onclick="if(event.target===this)calFermer()">
+<div class="fenetre fen-cal" style="max-width:440px;max-height:88vh;overflow:auto;text-align:left">
+<h3 style="text-align:center" id="calTitreFen">Nouvel &#233;v&#233;nement</h3>
+<div id="calInfo" class="cal-note-info" style="display:none"></div>
+<div id="calGate" style="display:none">
+<span class="champ"><label>Code d&#8217;acc&#232;s de l&#8217;espace</label><input type="password" id="calCode" maxlength="30" autocomplete="off"></span>
+</div>
+<span class="champ"><label>Titre *</label><input type="text" id="calTitre" maxlength="120" placeholder="Exemple : R&#233;union commission financi&#232;re"></span>
+<span class="deux">
+<span class="champ"><label>Date *</label><input type="date" id="calDate"></span>
+<span class="champ"><label>Cat&#233;gorie (couleur)</label><select id="calCat">
+<option value="reunion">R&#233;union (violet)</option>
+<option value="comp">Comp&#233;tition (vert)</option>
+<option value="echeance">&#201;ch&#233;ance (ambre)</option>
+<option value="info">Information (bleu)</option>
+</select></span>
+</span>
+<span class="deux">
+<span class="champ"><label>Heure de d&#233;but *</label><input type="time" id="calHeureD"></span>
+<span class="champ"><label>Heure de fin</label><input type="time" id="calHeureF"></span>
+</span>
+<span class="champ"><label>Lieu</label><input type="text" id="calLieu" maxlength="120" placeholder="Optionnel"></span>
+<span class="champ"><label>Note</label><textarea id="calNote" maxlength="600" rows="2" placeholder="Optionnel"></textarea></span>
+<span class="champ"><label>Votre nom *</label><input type="text" id="calAuteur" maxlength="80" placeholder="Il signe l&#8217;&#233;v&#233;nement aupr&#232;s des autres membres"></span>
+<div id="calErr" style="color:var(--rouge);font-size:.8rem;margin:2px 0 10px"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn vert" style="flex:1;min-width:130px" onclick="calEnregistrer()">Enregistrer</button>
+<button class="btn" id="calBtnSup" style="background:var(--rougebg);color:var(--rouge)" onclick="calVouloirSupprimer()">Supprimer</button>
+<button class="btn" style="background:var(--grisbg);color:var(--texte)" onclick="calFermer()">Annuler</button>
+</div>
+<p style="margin-top:10px"><button class="btn vert" id="calBtnICS" style="width:100%" onclick="telechargerICS(calIdCourant)">Ajouter &#224; mon agenda</button></p>
+</div></div>
+
+<div class="voile" id="voileCALNEW" onclick="if(event.target===this)calNewFermer()">
+<div class="fenetre" style="max-width:440px;max-height:88vh;overflow:auto;text-align:left">
+<h3 style="text-align:center">Nouveaut&#233;s du calendrier</h3>
+<div id="calNewListe"></div>
+<button class="btn vert" style="width:100%;margin-top:10px" onclick="calNewFermer()">Marquer comme vu</button>
 </div></div>
 
 <div class="voile" id="voileTF" onclick="if(event.target===this)fermerTF()">
@@ -643,7 +698,7 @@ function calRendre(){
     var bloc = "<div class='" + cls + "'><span>" + j + "</span>";
     evs.forEach(function(e){
       var lib = e.type === "reunion" ? ("R\u00e9union " + (e.heure || "")) : e.titre.split(" ")[0];
-      var act = e.lien ? "window.open('" + e.lien + "','_blank')" : "telechargerICS(\"" + e.id + "\")";
+      var act = e.lien ? "window.open('" + e.lien + "','_blank')" : (e.distant ? "calOuvrir(\"" + e.id + "\")" : "telechargerICS(\"" + e.id + "\")");
       bloc += "<span class='cal-ev " + e.type + "' title=\"" + e.titre + (e.heure ? " &#224; " + e.heure : "")
         + (e.lieu ? " - " + e.lieu : "") + "\" onclick='" + act + "'>" + lib + "</span>";
     });
@@ -666,6 +721,7 @@ function calListeRendre(){
       + (e.lieu ? " &#183; H&#244;te : " + e.lieu : "") + "</p></div>"
       + "<div class='actions'>"
       + (e.lien ? "<button class='btn violet' onclick='window.open(\"" + e.lien + "\",\"_blank\")'>Rejoindre</button>" : "")
+      + (e.distant ? "<button class='btn' onclick=\"calOuvrir('" + e.id + "')\">Ouvrir</button>" : "")
       + "<button class='btn vert' onclick='telechargerICS(\"" + e.id + "\")'>"
       + "Ajouter &#224; mon agenda</button></div></div>";
   });
@@ -696,6 +752,170 @@ function telechargerICS(id){
 }
 calRendre();
 calListeRendre();
+
+/* ===== Saisies des membres (evenements distants) ===== */
+var calBase = EVENEMENTS.slice();
+var calIdCourant = null;
+var calAccesOK = false, calNomMem = "";
+try{calAccesOK = sessionStorage.getItem("lntCalAcces") === "1";calNomMem = sessionStorage.getItem("lntCalNom") || "";}catch(e){}
+function calRequete(action, extra, ok, ko){
+  var corps = {action: action};
+  if(extra){for(var k in extra){corps[k] = extra[k];}}
+  fetch(DP_URL, {method:"POST", body:JSON.stringify(corps)})
+   .then(function(r){return r.text();})
+   .then(function(t){
+     var j = null;try{j = JSON.parse(t);}catch(e){}
+     if(!j){ko && ko("Le serveur ne r\u00e9pond pas, r\u00e9essayez dans un instant.");return;}
+     if(j.erreur){ko && ko(j.erreur);return;}
+     ok && ok(j);
+   })
+   .catch(function(){ko && ko("Connexion au serveur impossible.");});
+}
+function calFusion(liste){
+  EVENEMENTS = calBase.concat((liste || []).map(function(x){
+    var cat = (x.categorie === "reunion" || x.categorie === "comp" || x.categorie === "echeance") ? x.categorie : "info";
+    return {id:x.id, titre:x.titre, lieu:x.lieu || "", debut:x.date, fin:x.fin || x.date,
+      type:cat, heure:x.heureD ? x.heureD.slice(0,2) + "h" + x.heureD.slice(3,5) : "",
+      distant:true, heureD:x.heureD || "", heureF:x.heureF || "", note:x.note || "",
+      auteur:x.auteur || "", maj:x.maj || ""};
+  }));
+  calRendre();
+  calListeRendre();
+  calBadgeMaj();
+}
+function calCharger(){
+  calRequete("calLister", null, function(j){calFusion(j.evenements);}, function(){});
+}
+function calOuvrir(id){
+  var e = EVENEMENTS.filter(function(x){return x.id === id;})[0];
+  if(!e || !e.distant){return;}
+  calIdCourant = id;
+  document.getElementById("calTitreFen").textContent = "\u00c9v\u00e9nement du calendrier";
+  var info = document.getElementById("calInfo");
+  var d = new Date(e.debut + "T12:00:00");
+  var dateTxt = d.getDate() + " " + MOIS_FR[d.getMonth()] + " " + d.getFullYear() + (e.heure ? " \u00e0 " + e.heure : "") + (e.heureF ? " - " + e.heureF.slice(0,2) + "h" + e.heureF.slice(3,5) : "");
+  info.innerHTML = "Cr\u00e9\u00e9 par <strong>" + e.auteur + "</strong>" + (e.maj ? ", derni\u00e8re mise \u00e0 jour le " + e.maj.slice(0,10) : "") + ".<br>Date : " + dateTxt + (e.note ? "<br>Note : " + e.note : "");
+  info.style.display = "";
+  calRemplir(e);
+  document.getElementById("calBtnSup").style.display = "";
+  document.getElementById("calBtnICS").style.display = "";
+  calVoileOuvrir();
+}
+function calNouveau(){
+  calIdCourant = null;
+  document.getElementById("calTitreFen").textContent = "Nouvel \u00e9v\u00e9nement";
+  document.getElementById("calInfo").style.display = "none";
+  calRemplir(null);
+  document.getElementById("calBtnSup").style.display = "none";
+  document.getElementById("calBtnICS").style.display = "none";
+  calVoileOuvrir();
+}
+function calRemplir(e){
+  document.getElementById("calErr").textContent = "";
+  document.getElementById("calGate").style.display = calAccesOK ? "none" : "";
+  document.getElementById("calCode").value = "";
+  document.getElementById("calTitre").value = e ? e.titre : "";
+  document.getElementById("calDate").value = e ? e.debut : "";
+  document.getElementById("calCat").value = e ? e.type : "info";
+  document.getElementById("calHeureD").value = e ? (e.heureD || "") : "";
+  document.getElementById("calHeureF").value = e ? (e.heureF || "") : "";
+  document.getElementById("calLieu").value = e ? (e.lieu || "") : "";
+  document.getElementById("calNote").value = e ? (e.note || "") : "";
+  document.getElementById("calAuteur").value = e ? (e.auteur || calNomMem) : calNomMem;
+}
+function calVoileOuvrir(){
+  document.getElementById("voileCAL").classList.add("ouvert");
+  setTimeout(function(){document.getElementById(calAccesOK ? "calTitre" : "calCode").focus();}, 60);
+}
+function calFermer(){
+  document.getElementById("voileCAL").classList.remove("ouvert");
+}
+function calEnregistrer(){
+  var err = document.getElementById("calErr");
+  err.textContent = "";
+  if(!calAccesOK){
+    if(document.getElementById("calCode").value !== CODE_CRM){
+      err.textContent = "Code d\u2019acc\u00e8s incorrect.";
+      return;
+    }
+    calAccesOK = true;
+    try{sessionStorage.setItem("lntCalAcces", "1");}catch(e){}
+    document.getElementById("calGate").style.display = "none";
+  }
+  var t = document.getElementById("calTitre").value.trim();
+  var d = document.getElementById("calDate").value;
+  var hd = document.getElementById("calHeureD").value;
+  var hf = document.getElementById("calHeureF").value;
+  var au = document.getElementById("calAuteur").value.trim();
+  if(!t){err.textContent = "Le titre est obligatoire.";return;}
+  if(!d){err.textContent = "La date est obligatoire.";return;}
+  if(!hd){err.textContent = "L\u2019heure de d\u00e9but est obligatoire.";return;}
+  if(hf && hf < hd){err.textContent = "L\u2019heure de fin est ant\u00e9rieure \u00e0 l\u2019heure de d\u00e9but.";return;}
+  if(!au){err.textContent = "Votre nom est obligatoire : il signe l\u2019\u00e9v\u00e9nement aupr\u00e8s des autres membres.";return;}
+  var corps = {titre:t, date:d, heureD:hd, heureF:hf,
+    lieu:document.getElementById("calLieu").value.trim(),
+    note:document.getElementById("calNote").value.trim(),
+    categorie:document.getElementById("calCat").value, auteur:au};
+  try{sessionStorage.setItem("lntCalNom", au);}catch(e){}
+  calNomMem = au;
+  if(calIdCourant){corps.id = calIdCourant;}
+  calRequete(calIdCourant ? "calModifier" : "calAjouter", corps,
+    function(j){calFermer();calCharger();},
+    function(m){err.textContent = m;});
+}
+function calVouloirSupprimer(){
+  if(!calIdCourant){return;}
+  if(!confirm("Supprimer d\u00e9finitivement cet \u00e9v\u00e9nement du calendrier ?")){
+    return;
+  }
+  var au = calNomMem || document.getElementById("calAuteur").value.trim() || "Membre LNT";
+  calRequete("calSupprimer", {id:calIdCourant, auteur:au},
+    function(j){calFermer();calCharger();},
+    function(m){document.getElementById("calErr").textContent = m;});
+}
+/* Badge et pop-up des nouveautes */
+function calVu(){try{return window.localStorage.getItem("lntCalVu");}catch(e){return null;}}
+function calNouveautes(){
+  var vu = calVu();
+  if(vu === null){return [];}
+  var t = new Date(vu).getTime() || 0;
+  return EVENEMENTS.filter(function(e){return e.distant && e.maj && new Date(e.maj).getTime() > t;});
+}
+function calBadgeMaj(){
+  var b = document.getElementById("calBadge");
+  if(!b){return;}
+  var vu = calVu();
+  if(vu === null){
+    try{window.localStorage.setItem("lntCalVu", new Date().toISOString());}catch(e){}
+    b.style.display = "none";
+    return;
+  }
+  var n = calNouveautes().length;
+  if(n > 0){b.textContent = n > 9 ? "9+" : String(n);b.style.display = "";}
+  else{b.style.display = "none";}
+}
+function calNewAfficher(){
+  var items = calNouveautes();
+  if(!items.length){return;}
+  var h = "";
+  items.forEach(function(e){
+    h += "<div style='border-bottom:1px solid var(--bord);padding:8px 2px;font-size:.82rem'>"
+      + "<strong>" + e.titre + "</strong>"
+      + "<div style='color:var(--gris);font-size:.73rem'>Le " + e.debut
+      + (e.heure ? " \u00e0 " + e.heure : "") + " - par " + e.auteur + "</div></div>";
+  });
+  document.getElementById("calNewListe").innerHTML = h;
+  document.getElementById("voileCALNEW").classList.add("ouvert");
+}
+function calNewFermer(){
+  document.getElementById("voileCALNEW").classList.remove("ouvert");
+  try{window.localStorage.setItem("lntCalVu", new Date().toISOString());}catch(e){}
+  calBadgeMaj();
+}
+try{
+  var _bc = document.getElementById("btnNavCal");
+  if(_bc){_bc.addEventListener("click", function(){setTimeout(calNewAfficher, 60);});}
+}catch(e){}
 
 /* ================= CARNET D'ADRESSES ================= */
 var CARNET_OK = false;
@@ -1560,6 +1780,9 @@ try{(function(){
   if(j&&j.partage==='ok'){try{localStorage.setItem('lntCommPartage','1');}catch(e2){}}
  },null);
 })();}catch(e){}
+
+/* Chargement des evenements saisis par les membres (serveur du module de depot). */
+try{calCharger();}catch(e){}
 </script>
 
 </body>
