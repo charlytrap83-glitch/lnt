@@ -221,6 +221,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <button data-onglet="tb-enq">Enqu&#234;tes vers les clubs</button>
 <button data-onglet="tb-fem">Touch f&#233;minin</button>
 <button data-onglet="tb-promo">Promotion du Touch</button>
+<button data-onglet="tb-comm">Communication</button>
 <button data-onglet="tb-gouv">Gouvernance</button>
 <button data-onglet="tb-budget">Budget</button>
 <button data-onglet="tb-social">Social Touch</button>
@@ -294,6 +295,12 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="carte promo"><h2>Promotion du Touch</h2>
 <p>Actions de promotion du Touch aupr&#232;s des clubs, des collectivit&#233;s, des &#233;coles et du grand public.</p>
 <div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx' target='_blank' onclick="dpOuvrir('promo','Promotion du Touch');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbwOhgVucBPPs07klAInlFxW5ZEeU2dV3Hmj5yCoBONp2BsT_ovEAUrFOlSeAyC-mxx7/exec?app=explorer&amp;onglet=promo' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx');return false;">Actualiser</a></p></div></div>
+</section>
+<section class="onglet" id="tb-comm">
+<div class="bloc-titre"><span class="pt vert"></span>Communication</div>
+<div class="carte doc"><h2>Communication</h2>
+<p>Supports de communication du Super Touch et de la ligue : affiches, logos, communiqu&#233;s, lettres d&#8217;information et outils vers les clubs, les partenaires et la presse.</p>
+<div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1UHej4PV3gxzawjm1jJjS79dq1xuYbCMc#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1UHej4PV3gxzawjm1jJjS79dq1xuYbCMc' target='_blank' onclick="dpOuvrir('comm','Communication');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1UHej4PV3gxzawjm1jJjS79dq1xuYbCMc' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1UHej4PV3gxzawjm1jJjS79dq1xuYbCMc');return false;">Actualiser</a></p></div></div>
 </section>
 
 <!-- ======================= GOUVERNANCE ======================= -->
@@ -468,6 +475,7 @@ var BANDEAUX={
  'tb-enq':['img/photo-docs.jpg?v=20261201','Enqu\u00eates vers les clubs'],
  'tb-fem':['img/photo-fem.jpg?v=20261205','D\u00e9veloppement du Touch f\u00e9minin'],
  'tb-promo':['img/photo-promo.jpg?v=20261201','Promotion du Touch'],
+ 'tb-comm':['img/photo-promo.jpg?v=20261201','Communication'],
  'tb-gouv':['img/photo-gouv.jpg?v=20261201','Gouvernance, \u00e9thique et discipline'],
  'tb-budget':['img/photo-cal.jpg?v=20261201','Budget'],
  'tb-social':['img/photo-social.jpg?v=20261201','Social Touch'],
@@ -1021,8 +1029,8 @@ body.lntBureau #lntTache{display:flex}
 </div>
 <script>
 var DP_URL='https://script.google.com/macros/s/AKfycbwOhgVucBPPs07klAInlFxW5ZEeU2dV3Hmj5yCoBONp2BsT_ovEAUrFOlSeAyC-mxx7/exec';
-var DP_DOSSIERS={st28:'1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy',docs:'1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS',fem:'1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq',promo:'1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx',gouv:'1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5',social:'1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO',enq:'13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO',budget:'1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV'};
-var DP_TITRES={st28:'Super Touch 2028',docs:'Documents de r\u00e9union',fem:'D\u00e9veloppement Touch f\u00e9minin',promo:'Promotion du Touch',gouv:'Gouvernance',social:'Social Touch',enq:'Enqu\u00eates vers les clubs',budget:'Budget'};
+var DP_DOSSIERS={st28:'1gGLOMwXziln7Gn3yQQmbQ4j88RCSQ9wy',docs:'1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS',fem:'1nxrymSibXdTG2HkD3qATA9GHEQQSDwyq',promo:'1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx',comm:'1UHej4PV3gxzawjm1jJjS79dq1xuYbCMc',gouv:'1CLtpm_hU-lHl9u7tKdUhMU1fX2BQBre5',social:'1zChDJ2ohUhvj3CBQ40r9PsOUeSY4y3CO',enq:'13pWQXXY42sUtLn6jdL4q4CYY4PsSclMO',budget:'1otcp6bnk28hLtqMmUrHJwlPO5FweA_cV'};
+var DP_TITRES={st28:'Super Touch 2028',docs:'Documents de r\u00e9union',fem:'D\u00e9veloppement Touch f\u00e9minin',promo:'Promotion du Touch',comm:'Communication',gouv:'Gouvernance',social:'Social Touch',enq:'Enqu\u00eates vers les clubs',budget:'Budget'};
 var dpEtat={cle:null,titre:'',dossierId:null,fileAttente:[],nbTotal:0,hist:[],futur:[],chemin:[],grand:false,dossiersListe:[],fichiersListe:[],enCours:null,faits:[],succes:false,driveOuvert:false};
 var dpMsgTimer=null;
 function dpEch(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;}
