@@ -555,7 +555,7 @@ function verifierCode(){
   var c=document.getElementById("codeCRM").value;
   if(c===CODE_CRM){
     fermerCRM();
-    window.open(LIEN_CRM+CIBLE_CRM,"_blank");
+    window.open(LIEN_CRM+"?maj="+Date.now()+CIBLE_CRM,"_blank");
     CIBLE_CRM="";
   }else{
     document.getElementById("erreurCRM").textContent="Code incorrect. V&#233;rifiez aupr&#232;s de la commission LNT.";
