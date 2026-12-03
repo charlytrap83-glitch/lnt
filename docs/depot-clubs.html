@@ -206,9 +206,14 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 /* ===== Page Depot des clubs ===== */
 .dc-liste{background:#fff;border:1px solid var(--bord);border-radius:0 0 10px 10px;max-height:280px;overflow-y:auto;margin-top:6px;box-shadow:0 8px 18px rgba(30,41,59,.12)}
-.dc-liste button{display:block;width:100%;text-align:left;padding:10px 12px;border:none;background:none;font-size:.92rem;font-family:inherit;color:var(--texte);cursor:pointer}
+.dc-liste button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 12px;border:none;background:none;font-size:.92rem;font-family:inherit;color:var(--texte);cursor:pointer}
+.dc-mini{width:22px;height:22px;object-fit:contain;flex:none}
 .dc-liste button:hover,.dc-liste button.sur{background:var(--bleu2)}
 .dc-chip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 14px;border-radius:20px;background:var(--vertbg);color:var(--vert);font-weight:700;font-size:.9rem}
+.dc-chipimg{width:26px;height:26px;object-fit:contain;flex:none;background:#fff;border-radius:6px;padding:1px}
+.dc-rech{position:relative}
+#dcEffacer{position:absolute;right:9px;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;width:24px;height:24px;border:none;border-radius:50%;background:var(--grisbg);color:var(--gris);font-size:.78rem;cursor:pointer;font-family:inherit}
+#dcEffacer:hover{background:var(--rougebg);color:var(--rouge)}
 .dc-chip::before{content:"\2714";font-size:.8rem}
 .dc-zone{border:2px dashed var(--bord);border-radius:12px;padding:26px 14px;text-align:center;background:#fbfcfe;transition:border-color .15s,background .15s}
 .dc-zone.sur{border-color:var(--bleu3);background:var(--bleu2)}
@@ -234,18 +239,21 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <div class="titres"><h1>ESPACE COLLABORATIF LNT</h1>
 <p>Ligue Nationale de Touch &#183; Touch France</p></div>
 </header>
-<div id="bandeau"><div class="bgflou" id="bgFlou" style="display:none"></div><img id="bandeauImg" src="img/photo-st.jpg?v=20261201" alt=""><span class="credit">&#169; Photo : Touch France &#183; SuperTouch</span></div>
+<div id="bandeau"><div class="bgflou" id="bgFlou" style="display:none"></div><img id="bandeauImg" src="img/photo-st.jpg?v=20261201" alt=""><span class="credit" id="bandeauCredit">&#169; Photo : Touch France &#183; SuperTouch</span></div>
 <main>
 <section class="onglet actif" id="depot-clubs">
 <div class="carte">
 <h2 style="font-size:1.15rem;color:var(--bleu);margin-bottom:8px">D&#233;p&#244;t des clubs : Championnat de France Super Touch 2027</h2>
-<p>D&#233;posez ici les pi&#232;ces de votre club : dossier de candidature, formulaires des joueuses, dipl&#244;mes, licences. Vos fichiers arrivent directement dans le dossier r&#233;serv&#233; &#224; votre club sur l&#8217;espace s&#233;curis&#233; de la LNT. Seule la LNT y acc&#232;de : aucun compte &#224; cr&#233;er, aucun code &#224; saisir, et rien d&#8217;autre n&#8217;est visible depuis cette page.</p>
+<p>D&#233;posez ici les pi&#232;ces de votre club. Vos fichiers arrivent directement dans le dossier r&#233;serv&#233; &#224; votre club sur l&#8217;espace s&#233;curis&#233; de la LNT. Seule la LNT y acc&#232;de : aucun compte &#224; cr&#233;er, aucun code &#224; saisir, et rien d&#8217;autre n&#8217;est visible depuis cette page.</p>
 <p class="muted">Trois &#233;tapes : votre club, le type de document, puis le d&#233;p&#244;t. Vous pouvez d&#233;poser en plusieurs fois et revenir quand vous voulez : vos fichiers d&#233;j&#224; transmis s&#8217;affichent en bas de page.</p>
 </div>
 
 <div class="bloc-titre">1. Votre club</div>
 <div class="carte">
+<div class="dc-rech">
 <input type="text" id="dcClub" placeholder="Tapez les premi&#232;res lettres de votre club..." autocomplete="off" spellcheck="false">
+<button type="button" id="dcEffacer" title="Effacer la saisie" aria-label="Effacer la saisie">&#10005;</button>
+</div>
 <div class="dc-liste" id="dcClubListe" style="display:none"></div>
 <div id="dcClubZone"></div>
 <p class="muted" style="margin-top:8px">La liste officielle des clubs se filtre automatiquement. Votre club n&#8217;appara&#238;t pas ? &#201;crivez &#224; <a href="mailto:supertouch@touchfrance.fr?subject=Depot%20des%20clubs%20Super%20Touch%202027">supertouch@touchfrance.fr</a>.</p>
@@ -287,6 +295,7 @@ var DC_CLE='docs';
 var DC_DOSSIER='1u1A1cQwpCwu101Z7UbkFWyWhztXVbPPS';
 var DC_TYPES=['Dossier de candidature','Formulaires des joueuses','Diplomes','Licences','Autre'];
 var CLUBS=["ACADEMIE VICHY RUGBY", "ALPHA OVALARC TOUCH", "ARROWS NANTES TOUCH", "ASBH Touch", "ASMAC Touch", "ASPTT CLERMONT OUISTITOUCH", "ASPTT GRENOBLE – SECTION TOUCH RUGBY (RHCP)", "ASS Too Touch", "ASSOCIATION SPORTIVE BON CONSEIL", "ASSOCIATION SPORTIVE DE STRASBOURG", "ASUL TOUCH RUGBY", "ATLANTIQUE TOUCH ROCHELAIS", "Avenir Salanquais Touch Rugby", "BAIONA TOUCH", "BELETTES TOUCH RUGBY", "BORDEAUX TOUCH", "BRESSE TOUCH CLUB", "BRESSE-BOURGUIGNONNE TOUCH & RIGOLADE", "CANUTOUCH LYON", "CARNUTE TOUCH RUGBY CLUB", "CATALA TOUCH RUGBY", "CHOUETTES DU LEZ", "CHÂTEAUROUX TOUCH RUGBY", "CLUB AURILLAC RUGBY TOUCH", "COLMAR TOUCH RUGBY", "CO’ PIRATES TOUCH", "DOURDAN HORNETS TOUCH", "FREE TOUCH ISSY PARIS", "GAILLARD TOUCH", "HURRICANES PARIS-CHATILLON", "JACOU TOUCH MONTPELLIER", "JUDOKAN 9", "LA  BRUT TOUCH", "LA  PRECEPTION", "LES BARBARIANS DU BERANGE", "LES CANNELIONS", "MARSEILLE TOUCH RUGBY", "MILLY TOUCH VAL’S", "NANTERRE 92 RUGBY LEAGUE", "NOË LAMBERT RUGBY TOUCH", "Paris XO Touch", "PLAISANCE DU TOUCH RUGBY", "PURPLE TOUCH RUGBY", "RACING CLUB DE FRANCE TOUCH", "RACING CLUB SILLANNAIS", "RCVS TOUCH RUGBY", "ROUBAIX TOUCH LES MANCHOTS", "RT TULLINS", "RUGBY CLUB DE VIRIAT", "RUGBY CLUB DINARDAIS", "RUGBY CLUB TRÉLISSAC TOUCH", "RUGBY SEPT PERIGORD", "RUGBY TOUCH VALLESPIR", "SAM TOUCH RUGBY", "SAU’TOUCH", "SETTE IN CARRITELLU", "SEVRES-CHAVILLE RUGBY", "SMH BLUES", "STADE TREILLIERAIN", "TOUCH ASCT", "TOUCH AZUR", "TOUCH BESANCON", "TOUCH FRANCE", "TOUCH GRENOBLE", "TOUCH GRIFFONS MONTAIGU-VENDÉE", "TOUCH LONS BÉARN", "TOUCH LUBY", "TOUCH L’HERMINE", "TOUCH OLYMPIQUE DE NOUMEA", "TOUCH RCCN", "TOUCH ROOSTERS 91", "TOUCH RUGBY VOGLANS", "TOUCH SEVRAN POUDRERIE", "TOUCH TOULON", "TOULOUSE TOUCH", "TPAG – SECTION DU RCMC", "TR ARMOR", "TURONES TOURS TOUCH", "UNION RUGBY CLUB DE DUMBEA", "UNION SPORTIVE ATHLÉTIQUE DE LIMOGES", "Union Sportive Murviel Thézan", "USAR TOUCH (RATAFIA)", "VITESSE TOUCH  RUGBY", "VOLCANIC TOUCH", "W7RANDAN", "XV CREPYNOIS"];
+var DC_LOGOS={"ALPHA OVALARC TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/f371fd4c-0ab2-4d40-b563-8e6174e79625-150x150.png", "ARROWS NANTES TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/7d516788-6568-40bb-b8c2-e5dff526e5a9-1-150x150.png", "ASBH Touch": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/8516222f-6fa5-4f0d-8ca0-73a1a38cc29c-1-150x150.png", "ASMAC Touch": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/bea1dfbc-37c7-4d66-810d-591832e95d5b-1-150x150.png", "ASPTT CLERMONT OUISTITOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/e0c6035a-a637-4452-b72c-f6b76a8bf7b2-1-150x150.png", "ASPTT GRENOBLE – SECTION TOUCH RUGBY (RHCP)": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/2b7be4bd-4b2a-43a0-a390-ebca82fd60b7-1-150x150.png", "ASS Too Touch": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/468b54ea-05dc-425c-adf7-c056792b41d9-1-150x150.png", "ASSOCIATION SPORTIVE DE STRASBOURG": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/34cf9ff0-9321-449f-8438-39c3c428c09c-1-150x150.png", "ASUL TOUCH RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/46a25c03-4126-40fd-927d-e81da48a54ee-1-795x1000.png", "ATLANTIQUE TOUCH ROCHELAIS": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/10c5a310-25e0-45b9-b061-61f176de6acc-1-150x150.png", "Avenir Salanquais Touch Rugby": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/cbc7d14e-53bc-4ca1-a63c-7cde966034f1-1-150x150.png", "BAIONA TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/f1b3572a-c7e0-462c-9e0d-45a494ff617e-1-150x150.png", "BELETTES TOUCH RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/6a6247a6-e713-432b-af01-4149cbaefd38-1-150x150.png", "BORDEAUX TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/37501c8e-e3dd-4875-b45f-eacf99d74ed4-1-150x150.png", "BRESSE TOUCH CLUB": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/aa149d08-7ad0-46b3-96fd-105993b67a3e-1-150x150.png", "BRESSE-BOURGUIGNONNE TOUCH & RIGOLADE": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/ec8b6f32-a304-4e26-9850-26dfa32b4c06-1-150x150.png", "CANUTOUCH LYON": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/14e24fdc-a420-4d23-a1a5-e25c46a1211c-1-150x150.png", "CARNUTE TOUCH RUGBY CLUB": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/39e4a97b-5ab4-489b-ac09-1c2ebd94d50c-1-150x150.png", "CHOUETTES DU LEZ": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/e36322ed-4a6f-46ff-8323-07e9dee31acb-1-150x150.png", "CLUB AURILLAC RUGBY TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/7c92c2ef-3b24-49b6-8239-283c69cabd17-1-150x150.png", "COLMAR TOUCH RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/11cd57b2-9b71-41b9-bd0e-814ded28c5ce-1-150x150.png", "CO’ PIRATES TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/67d1cba5-f22f-4cea-950b-a0491648cc70-1-150x150.png", "DOURDAN HORNETS TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/6087a598-6381-4246-8efb-3bc38b8ca84a-2-150x150.png", "FREE TOUCH ISSY PARIS": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/8bd110e6-98f5-4a09-a58e-3428c495e6a4-2-150x150.png", "GAILLARD TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/41681486-47b1-4ff1-8003-760eb56dbf49-1-150x150.png", "HURRICANES PARIS-CHATILLON": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/9d6a2ece-782a-48d1-8810-92693321b35e-2-150x150.png", "JACOU TOUCH MONTPELLIER": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/f64c6050-a8d5-4bdd-8e25-29da2da67786-1-150x150.png", "JUDOKAN 9": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/e40a0944-ced9-45f8-8445-44a199b0fd57-1-150x150.png", "LES BARBARIANS DU BERANGE": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/937adbc3-02d0-4fbf-b4f7-561960b4886f-1-150x150.png", "LES CANNELIONS": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/021c25c3-4f12-4222-9a66-e6e2c5b320ea-2-150x150.png", "MARSEILLE TOUCH RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/e4458362-576b-470d-8fd3-a2d1d5961c6b-150x150.png", "MILLY TOUCH VAL’S": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/91b49c63-607d-47b2-aa7a-75afd71c7399-2-794x1000.jpg", "NANTERRE 92 RUGBY LEAGUE": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/a4175d3c-ff54-4f6e-b012-bdb5b7b92ea8-150x150.png", "NOË LAMBERT RUGBY TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/45a94a47-d69e-4eeb-8b0c-4dbda5736ac9-2-150x150.png", "PLAISANCE DU TOUCH RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/3439972b-138f-4f56-b495-0bb5be66a859-1-150x150.png", "PURPLE TOUCH RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/cc3411aa-da38-4949-b5b6-3a54111bdc9f-1-150x150.png", "Paris XO Touch": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/0ea57afa-cf96-47bd-9715-b89426c4c779-1-150x150.png", "RACING CLUB DE FRANCE TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/8b0a27bc-d812-4bc1-8024-3652487c171a-2-150x150.png", "RCVS TOUCH RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/347bc855-7f11-4882-b02a-d27d0bd719f2-1-150x150.jpg", "ROUBAIX TOUCH LES MANCHOTS": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/45b284fa-38db-4628-8077-c2411732b96c-1-150x150.png", "RT TULLINS": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/faaf3c70-a565-49f3-97b7-770486628c41-1-150x150.png", "RUGBY CLUB DE VIRIAT": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/12f29c55-c6ea-4263-999f-b709f8b8ed0e-1-150x150.png", "RUGBY CLUB DINARDAIS": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/80e17301-3aa3-48a0-a3e5-c640e1e9b5d3-1-1000x946.png", "RUGBY CLUB TRÉLISSAC TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/d89b68d4-a02c-485a-bf69-dbee6819a308-3-1000x667.png", "SAM TOUCH RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/8ed7fd44-e9a5-4346-96b7-a4bd8ff5d243-1-150x150.png", "SAU’TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/f61596fb-4672-4e40-9a5a-7b5a1247b074-1-150x150.jpg", "SETTE IN CARRITELLU": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/a529c543-a4ed-4b2c-a079-0727ea0c2606-1-150x150.png", "SEVRES-CHAVILLE RUGBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/a3ad68f1-0184-430f-8307-8ebc5022d982-2-150x150.png", "SMH BLUES": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/cf793afe-a796-4f9a-9988-c1ab8fa0ed48-1-150x150.png", "STADE TREILLIERAIN": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/1b44cbd3-b0d4-41e8-8777-8baee4891cf0-1-150x150.png", "TOUCH ASCT": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/375f6d90-dc9e-4161-8eb6-5205e3a6497d-150x150.png", "TOUCH AZUR": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/900802ad-7488-425f-b475-7e34be3a0cc7-1-150x150.png", "TOUCH BESANCON": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/e2e2fb76-1162-4c52-87fd-29602f0265c2-1-150x150.png", "TOUCH FRANCE": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/9b1cee77-5faa-4f78-8083-33ecec00acb1-1-150x150.png", "TOUCH GRENOBLE": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/1238ad49-558b-4a89-ac30-a103aaa8af97-1-150x150.png", "TOUCH LONS BÉARN": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/3df225ba-30d0-4499-97cd-509ce3e17b62-1-150x150.png", "TOUCH LUBY": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/9a521ecd-977e-42e7-8b77-652e1d041fd9-1-150x150.png", "TOUCH L’HERMINE": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/aed11c0e-3f58-40ee-81b2-feee62fd9802-2-150x150.png", "TOUCH RCCN": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/afaff4b0-1b11-4afa-a7ab-c05bc1e6106f-1-150x150.png", "TOUCH ROOSTERS 91": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/7db0222a-2566-4710-be42-313c6fce7908-2-150x150.png", "TOUCH RUGBY VOGLANS": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/9970a5b5-f03e-4229-b3d8-53afbfc0a100-1-150x150.png", "TOUCH SEVRAN POUDRERIE": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/798fe335-d76e-483f-ba2c-78d3d21c90e3-2-150x150.png", "TOUCH TOULON": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/c742971f-3846-475c-b1be-ec9ff6afc718-1-150x150.png", "TOULOUSE TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/4a5fb9fc-f14c-4a08-907c-cb256b4bfa52-1-150x150.png", "TPAG – SECTION DU RCMC": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/3496d47c-e14b-427f-acb5-883b40ca8e48-1-150x150.png", "TR ARMOR": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/d49a3d79-bfc2-479a-b104-9ca0b088e6fc-1-150x150.png", "TURONES TOURS TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/036c1039-0d37-461e-ad24-a5bb15709956-1-150x150.png", "UNION SPORTIVE ATHLÉTIQUE DE LIMOGES": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/e65e319a-69a3-4127-99c8-e94bb1d4c595-1-150x150.png", "USAR TOUCH (RATAFIA)": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/8293a3fc-80dc-412b-bd8b-c9e88de21a3a-1-150x150.png", "Union Sportive Murviel Thézan": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/5b3fe1c0-7971-46d4-9866-5d1dcda8d1b4-1-150x150.png", "VOLCANIC TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/6a2e60f6-7f3f-4ccd-ae93-02482bed7255-1-150x150.png", "W7RANDAN": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/5f4ffc53-f1c2-4d50-959b-d1482d28142c-1-150x150.png", "XV CREPYNOIS": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/e876d151-8b89-4a28-90d1-6252667a4e0d-150x150.jpg", "LA  BRUT TOUCH": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/6812ff7b-5873-41fe-b8ca-cedc1b6e0d67-1-150x150.jpg", "LA  PRECEPTION": "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/6e8f10d9-9182-4a61-8cda-90ab53e5bb01-2-150x150.png"};
 var dcE={club:null,fichiers:[],attente:[],nbTotal:0,faits:[],enCours:null,batchType:'Autre'};
 var dcMsgTimer=null;
 function dcMsg(t,coul){
@@ -319,7 +328,10 @@ function dcSugg(){
  if(!res.length){boite.style.display='none';boite.innerHTML='';return;}
  boite.innerHTML='';
  for(var j=0;j<res.length;j++){
-  var b=document.createElement('button');b.type='button';b.textContent=res[j];
+  var b=document.createElement('button');b.type='button';
+  var lg=DC_LOGOS[res[j]];
+  if(lg){var mi=document.createElement('img');mi.src=lg;mi.alt='';mi.loading='lazy';mi.className='dc-mini';mi.onerror=function(){this.style.display='none';};b.appendChild(mi);}
+  var mt=document.createElement('span');mt.textContent=res[j];b.appendChild(mt);
   b.addEventListener('click',(function(nom){return function(){dcChoisir(nom);};})(res[j]));
   boite.appendChild(b);
  }
@@ -332,8 +344,12 @@ function dcChoisir(nom){
  boite.style.display='none';boite.innerHTML='';
  var z=document.getElementById('dcClubZone');
  z.innerHTML='';
- var chip=document.createElement('span');chip.className='dc-chip';chip.textContent='Votre club : '+nom;
+ var chip=document.createElement('span');chip.className='dc-chip';
+ var lg=DC_LOGOS[nom];
+ if(lg){var li=document.createElement('img');li.src=lg;li.alt='';li.className='dc-chipimg';li.onerror=function(){this.style.display='none';};chip.appendChild(li);}
+ var lt=document.createElement('span');lt.textContent='Votre club : '+nom;chip.appendChild(lt);
  z.appendChild(chip);
+ dcEffacerViser();
  try{window.localStorage.setItem('dcClub',nom);}catch(e){}
  dcCharger();
 }
@@ -341,6 +357,16 @@ function dcRetablir(){
  dcE.club=null;dcE.fichiers=[];
  document.getElementById('dcClubZone').innerHTML='';
  document.getElementById('dcDepots').innerHTML='<p class="muted">Choisissez votre club (\u00e9tape 1) pour voir vos fichiers.</p>';
+}
+function dcEffacerViser(){
+ var b=document.getElementById('dcEffacer');
+ if(b){b.style.display=document.getElementById('dcClub').value?'flex':'none';}
+}
+function dcDevalider(garder){
+ if(dcE.club){dcRetablir();}
+ try{window.localStorage.removeItem('dcClub');}catch(e){}
+ if(!garder){document.getElementById('dcClub').value='';}
+ dcEffacerViser();
 }
 /* --- liste des depots --- */
 function dcTaille(n){
@@ -503,9 +529,35 @@ function dcFini(f,ok,msg){
  dcFileRendu();
  dcSuivant();
 }
+/* --- bandeau : une nouvelle photo toutes les 60 secondes --- */
+var DC_BANDEAUX=[
+ ['img/photo-st.jpg?v=20261201','Super Touch'],
+ ['img/photo-docs.jpg?v=20261201','Documents de r\u00e9union'],
+ ['img/photo-enq.jpg?v=20261203d','Enqu\u00eates vers les clubs'],
+ ['img/photo-fem.jpg?v=20261205','D\u00e9veloppement du Touch f\u00e9minin'],
+ ['img/photo-promo.jpg?v=20261201','Promotion du Touch'],
+ ['img/photo-comm.jpg?v=20261203d','Communication'],
+ ['img/photo-gouv.jpg?v=20261201','Gouvernance, \u00e9thique et discipline'],
+ ['img/photo-budget.jpg?v=20261203d','Budget'],
+ ['img/photo-social.jpg?v=20261201','Social Touch'],
+ ['img/photo-cal.jpg?v=20261201','Calendrier'],
+ ['img/photo-adr.jpg?v=20261201','Carnet d\'adresses']
+];
+var dcBandeauIdx=0;
+function dcBandeauSuiv(){
+ dcBandeauIdx=(dcBandeauIdx+1)%DC_BANDEAUX.length;
+ var b=DC_BANDEAUX[dcBandeauIdx];
+ var im=document.getElementById('bandeauImg');
+ im.style.animation='none';void im.offsetWidth;im.style.animation='bandeauIn .7s ease';
+ im.src=b[0];
+ var c=document.getElementById('bandeauCredit');
+ if(c){c.innerHTML='&#169; Photo : Touch France &#183; '+b[1];}
+}
+setInterval(dcBandeauSuiv,60000);
 /* --- branchement --- */
 var dcIn=document.getElementById('dcClub');
-dcIn.addEventListener('input',dcSugg);
+dcIn.addEventListener('input',function(){dcEffacerViser();if(dcE.club&&dcIn.value.trim()!==dcE.club){dcDevalider(true);}dcSugg();});
+document.getElementById('dcEffacer').addEventListener('click',function(ev){ev.preventDefault();dcDevalider(false);dcSugg();dcIn.focus();});
 dcIn.addEventListener('focus',dcSugg);
 dcIn.addEventListener('blur',function(){setTimeout(function(){var b=document.getElementById('dcClubListe');b.style.display='none';},180);});
 dcIn.addEventListener('keydown',function(ev){
@@ -530,6 +582,7 @@ try{
  var mem=window.localStorage.getItem('dcClub');
  if(mem&&CLUBS.indexOf(mem)>=0){document.getElementById('dcClub').value=mem;dcChoisir(mem);}
 }catch(e){}
+dcEffacerViser();
 </script>
 </body>
 </html>
