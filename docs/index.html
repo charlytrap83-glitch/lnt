@@ -363,7 +363,7 @@ Renseignez le titre, par exemple &#171; R&#233;union LNT &#8211; [sujet] &#187;,
 Vous pr&#233;f&#233;rez que la commission organise et envoie les invitations ? Envoyez la demande avec le sujet, la date souhait&#233;e et les participants, la commission cr&#233;e la r&#233;union et transmet le lien &#224; tous.</p>
 <p style="margin-top:10px"><a class="btn" href="mailto:supertouch@touchfrance.fr?subject=Demande%20de%20r%C3%A9union%20Teams%20LNT&amp;body=Objet%20de%20la%20r%C3%A9union%20%3A%0ADate%20et%20heure%20souhait%C3%A9es%20%3A%0AParticipants%20%3A">Demander une r&#233;union &#224; la commission</a></p>
 <p style="margin-top:14px"><strong>3. Utiliser le carnet d&#8217;adresses.</strong><br>
-L&#8217;onglet &#171; Carnet d&#8217;adresses &#187; contient tous les contacts de la ligue, des organisateurs et des clubs. Cochez les participants puis utilisez &#171; Pr&#233;parer un mail aux s&#233;lectionn&#233;s &#187; : le mail s&#8217;ouvre depuis la bo&#238;te supertouch@touchfrance.fr, avec les adresses pr&#233;-remplies.</p>
+L&#8217;onglet &#171; Carnet d&#8217;adresses &#187; contient tous les contacts de la ligue, des organisateurs et des clubs. Cochez les participants puis utilisez &#171; Pr&#233;parer un mail aux s&#233;lectionn&#233;s &#187; : le mail s&#8217;ouvre dans Outlook, avec les adresses pr&#233;-remplies.</p>
 </div>
 </section>
 
@@ -379,7 +379,7 @@ L&#8217;onglet &#171; Carnet d&#8217;adresses &#187; contient tous les contacts 
 <div id="adrContenu" style="display:none">
 <div class="carte">
 <h2>Contacts</h2>
-<p class="muted" style="margin-bottom:4px">Cochez des contacts pour pr&#233;parer un mail group&#233;. Chaque bouton &#171; &#201;crire &#187; ouvre la bo&#238;te supertouch@touchfrance.fr, l&#8217;adresse d&#233;j&#224; remplie. &#192; la premi&#232;re connexion, saisissez une fois les identifiants de la bo&#238;te : le navigateur garde ensuite la session.</p>
+<p class="muted" style="margin-bottom:4px">Cochez des contacts pour pr&#233;parer un mail group&#233;. Chaque bouton &#171; &#201;crire &#187; ouvre Outlook avec l&#8217;adresse pr&#234;te. Pour que le mail parte de la bo&#238;te supertouch@touchfrance.fr, s&#233;lectionnez-la dans le champ &#171;&#160;De&#160;&#187; de la fen&#234;tre de r&#233;daction.</p>
 <div class="adr-barre">
 <button class="btn violet" onclick="adrMailSelection()">Pr&#233;parer un mail aux s&#233;lectionn&#233;s</button>
 <button class="btn gris" onclick="adrCopierSelection()">Copier les adresses s&#233;lectionn&#233;es</button>
@@ -704,11 +704,10 @@ function adrSelection(){
   });
   return res;
 }
-var ADR_WEBMAIL = "https://mail.ovh.net/roundcube/?_task=mail&_action=compose";
 function adrEcrire(i){
   var c = CONTACTS[i];
-  window.open(ADR_WEBMAIL + "&_to=" + encodeURIComponent(c.mail)
-    + "&_subject=" + encodeURIComponent("[Super Touch 2027] "), "_blank");
+  window.location.href = "mailto:" + encodeURIComponent(c.mail)
+    + "?subject=" + encodeURIComponent("[Super Touch 2027] ");
 }
 function adrCopier(i){
   adrCopierTexte(CONTACTS[i].mail, "Adresse copi\u00e9e : " + CONTACTS[i].mail);
@@ -722,8 +721,8 @@ function adrMailSelection(){
   var sel = adrSelection();
   if(!sel.length){ alert("Cochez d\u2019abord un ou plusieurs contacts dans la liste."); return; }
   var mails = sel.map(function(c){return c.mail;});
-  window.open(ADR_WEBMAIL + "&_bcc=" + encodeURIComponent(mails.join(","))
-    + "&_subject=" + encodeURIComponent("[Super Touch 2027] "), "_blank");
+  window.location.href = "mailto:?bcc=" + encodeURIComponent(mails.join(","))
+    + "&subject=" + encodeURIComponent("[Super Touch 2027] ");
 }
 function adrCopierSelection(){
   var sel = adrSelection();
