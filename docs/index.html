@@ -1270,6 +1270,14 @@ var dpVoile=document.getElementById('dpVoile'),dpFen=document.getElementById('dp
 dpVoile.addEventListener('dragleave',function(e){if(e.target===dpVoile){dpFen.style.outline='';}});
 dpVoile.addEventListener('drop',function(e){e.preventDefault();e.stopPropagation();dpFen.style.outline='';if(e.dataTransfer&&e.dataTransfer.files.length){dpFiles(e.dataTransfer.files);}});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&document.getElementById('dpVoile').style.display!=='none'){dpFermerWin();}});
+
+/* Reparation une fois par navigateur : partage par lien du dossier Communication (action plugin du module de depot). */
+try{(function(){
+ if(localStorage.getItem('lntCommPartage')){return;}
+ dpApi('partagerCommunication',{},function(j){
+  if(j&&j.partage==='ok'){try{localStorage.setItem('lntCommPartage','1');}catch(e2){}}
+ },null);
+})();}catch(e){}
 </script>
 
 </body>
