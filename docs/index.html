@@ -6,7 +6,7 @@
 <title>Espace collaboratif LNT</title>
 <!-- ESPACE LNT : marqueur de controle doGet, ne pas supprimer -->
 <style>
-:root{--bleu:#253b4a;--bleu2:#e8edf2;--orange:#ef7d00;--navy:#404040;--vert:#1e8e5a;--vertbg:#e8f6ef;
+:root{--bleu:#253b4a;--bleu2:#e8edf2;--bleu3:#2f6db5;--navy:#404040;--vert:#1e8e5a;--vertbg:#e8f6ef;
 --ambre:#b07d2b;--ambrebg:#fbf3e3;--rouge:#b03a3a;--rougebg:#fbeaea;
 --gris:#64748b;--grisbg:#f1f5f9;--texte:#1e293b;--violet:#5b21b6;--bord:#e2e8f0;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
@@ -15,17 +15,17 @@ body{background:#efefef;color:var(--texte);font-size:15px;-webkit-text-size-adju
 @keyframes entree{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes zoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 header{position:relative;background:#fff;color:var(--bleu);padding:16px 20px 15px;
-display:flex;align-items:center;justify-content:center;gap:18px;border-top:4px solid var(--orange);box-shadow:0 1px 0 #e3e6ea}
+display:flex;align-items:center;justify-content:center;gap:18px;border-top:4px solid var(--bleu3);box-shadow:0 1px 0 #e3e6ea}
 header>*{position:relative;animation:entree .5s ease both}
 .logo{background:#fff;border-radius:12px;padding:8px 10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;flex:none;
 border:1px solid #e3e6ea;cursor:pointer;transition:box-shadow .15s,transform .15s}
-.lgcap{font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--orange);white-space:nowrap}
-.logo:hover{box-shadow:0 0 0 2px var(--orange);transform:translateY(-1px)}
+.lgcap{font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--bleu3);white-space:nowrap}
+.logo:hover{box-shadow:0 0 0 2px var(--bleu3);transform:translateY(-1px)}
 .logo img{display:block;height:52px;width:auto}
 header .titres h1{font-size:1.42rem;letter-spacing:1.4px;color:var(--bleu)}
 header .titres p{font-size:.8rem;color:#5a6a7a;margin-top:3px;letter-spacing:.4px}
 nav{display:flex;gap:10px;overflow-x:auto;padding:12px 16px;background:var(--navy);
-border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:9;scroll-behavior:smooth;scrollbar-width:thin}
+border-bottom:3px solid var(--bleu3);position:sticky;top:0;z-index:9;scroll-behavior:smooth;scrollbar-width:thin}
 nav::-webkit-scrollbar{height:5px}
 nav::-webkit-scrollbar-thumb{background:#6b6f74;border-radius:4px}
 nav::-webkit-scrollbar-track{background:transparent}
@@ -38,10 +38,10 @@ nav button:hover .nv{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
 nav button .nv{width:96px;height:64px;border-radius:8px;overflow:hidden;background:#eef2f7;
 box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);transition:box-shadow .15s}
 nav button .nv img{width:100%;height:100%;object-fit:cover;display:block}
-nav button.log .nv{background:#fff;box-shadow:inset 0 0 0 1px rgba(239,125,0,.4)}
+nav button.log .nv{background:#fff;box-shadow:inset 0 0 0 1px rgba(47,109,181,.4)}
 nav button.log .nv img{object-fit:contain;padding:2px}
-nav button.actif{background:var(--orange);color:#fff;box-shadow:0 4px 14px rgba(239,125,0,.4)}
-nav button.actif:hover{background:var(--orange);transform:none}
+nav button.actif{background:var(--bleu3);color:#fff;box-shadow:0 4px 14px rgba(47,109,181,.45)}
+nav button.actif:hover{background:var(--bleu3);transform:none}
 nav button.actif .nv{box-shadow:0 0 0 2px #fff}
 nav button.actif:hover .nv{box-shadow:0 0 0 2px #fff}
 @media (max-width:640px){nav button .nv{width:64px;height:44px}nav button{font-size:.66rem;padding:8px 9px 7px}}
@@ -58,7 +58,7 @@ letter-spacing:.05em;text-transform:uppercase;margin:16px 0 8px}
 .sous{display:flex;gap:6px;margin:6px 0 12px;flex-wrap:wrap}
 .sous button{padding:7px 13px;border-radius:8px;border:1px solid var(--bord);background:#fff;
 color:#475569;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit}
-.sous button.actif{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sous button.actif{background:var(--bleu3);color:#fff;border-color:var(--bleu3)}
 .carte{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:13px;margin-bottom:10px;
 transition:box-shadow .2s,transform .2s}
 .carte:hover{box-shadow:0 6px 16px rgba(11,83,148,.10);transform:translateY(-2px)}
@@ -76,11 +76,11 @@ section.onglet.actif .carte:nth-child(5){animation-delay:.2s}
 .carte.social{border-left:5px solid var(--gris)}
 .carte h2{font-size:1rem;margin:0 0 6px;color:var(--bleu);display:flex;align-items:center;gap:8px}
 .carte p{font-size:.85rem;line-height:1.5;color:var(--texte)}
-.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;
+.btn{display:inline-block;background:var(--bleu3);color:#fff;text-decoration:none;
 padding:8px 16px;border-radius:8px;font-size:.85rem;font-weight:600;border:none;cursor:pointer;font-family:inherit;
 transition:transform .15s,box-shadow .15s,background .15s}
-.btn:hover{background:#d96f00}
-.btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(239,125,0,.3)}
+.btn:hover{background:#275f9e}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(47,109,181,.3)}
 .btn:active{transform:translateY(0);box-shadow:none}
 .muted{color:var(--gris);font-size:.8rem}
 label{display:block;font-size:.75rem;margin:10px 0 4px;font-weight:600;color:var(--texte)}
@@ -230,12 +230,12 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <button class="actif log" data-onglet="tb-st" data-sous="st27"><span class="nv"><img src="img/logo-st27.jpg?v=20261202" alt="Super Touch 2027"></span>Super Touch 2027</button>
 <button class="log" data-onglet="tb-st" data-sous="st28"><span class="nv"><img src="img/logo-st28.jpg?v=20261202" alt="Super Touch 2028"></span>Super Touch 2028</button>
 <button data-onglet="tb-docs"><span class="nv"><img src="img/photo-docs.jpg?v=20261201" alt=""></span>Documents de r&#233;union</button>
-<button data-onglet="tb-enq"><span class="nv"><img src="img/photo-docs.jpg?v=20261201" alt=""></span>Enqu&#234;tes vers les clubs</button>
+<button data-onglet="tb-enq"><span class="nv"><img src="img/photo-enq.jpg?v=20261203" alt=""></span>Enqu&#234;tes vers les clubs</button>
 <button data-onglet="tb-fem"><span class="nv"><img src="img/photo-fem.jpg?v=20261205" alt=""></span>Touch f&#233;minin</button>
 <button data-onglet="tb-promo"><span class="nv"><img src="img/photo-promo.jpg?v=20261201" alt=""></span>Promotion du Touch</button>
-<button data-onglet="tb-comm"><span class="nv"><img src="img/photo-promo.jpg?v=20261201" alt=""></span>Communication</button>
+<button data-onglet="tb-comm"><span class="nv"><img src="img/photo-comm.jpg?v=20261203" alt=""></span>Communication</button>
 <button data-onglet="tb-gouv"><span class="nv"><img src="img/photo-gouv.jpg?v=20261201" alt=""></span>Gouvernance</button>
-<button data-onglet="tb-budget"><span class="nv"><img src="img/photo-cal.jpg?v=20261201" alt=""></span>Budget</button>
+<button data-onglet="tb-budget"><span class="nv"><img src="img/photo-budget.jpg?v=20261203" alt=""></span>Budget</button>
 <button data-onglet="tb-social"><span class="nv"><img src="img/photo-social.jpg?v=20261201" alt=""></span>Social Touch</button>
 <button data-onglet="tb-cal"><span class="nv"><img src="img/photo-cal.jpg?v=20261201" alt=""></span>Calendrier</button>
 <button data-onglet="tb-adr"><span class="nv"><img src="img/photo-adr.jpg?v=20261201" alt=""></span>Carnet d&#8217;adresses</button>
@@ -505,12 +505,12 @@ var BANDEAUX={
  'tb-st|st27':['img/logo-st27.jpg?v=20261202','Super Touch 2027','logo'],
  'tb-st|st28':['img/logo-st28.jpg?v=20261202','Super Touch 2028','logo'],
  'tb-docs':['img/photo-docs.jpg?v=20261201','Documents de r\u00e9union'],
- 'tb-enq':['img/photo-docs.jpg?v=20261201','Enqu\u00eates vers les clubs'],
+ 'tb-enq':['img/photo-enq.jpg?v=20261203','Enqu\u00eates vers les clubs'],
  'tb-fem':['img/photo-fem.jpg?v=20261205','D\u00e9veloppement du Touch f\u00e9minin'],
  'tb-promo':['img/photo-promo.jpg?v=20261201','Promotion du Touch'],
- 'tb-comm':['img/photo-promo.jpg?v=20261201','Communication'],
+ 'tb-comm':['img/photo-comm.jpg?v=20261203','Communication'],
  'tb-gouv':['img/photo-gouv.jpg?v=20261201','Gouvernance, \u00e9thique et discipline'],
- 'tb-budget':['img/photo-cal.jpg?v=20261201','Budget'],
+ 'tb-budget':['img/photo-budget.jpg?v=20261203','Budget'],
  'tb-social':['img/photo-social.jpg?v=20261201','Social Touch'],
  'tb-cal':['img/photo-cal.jpg?v=20261201','Calendrier'],
  'tb-adr':['img/photo-adr.jpg?v=20261201',"Carnet d'adresses"]
