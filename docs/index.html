@@ -1021,6 +1021,8 @@ function dpFermer(){
  if((dpEtat.enCours||dpEtat.fileAttente.length)&&!confirm('Un d\u00e9p\u00f4t est en cours. Fermer quand m\u00eame ?')){return;}
  document.getElementById('dpVoile').style.display='none';dpRafraichirVues();
 }
+function dpFermerWin(){dpFermer();}
+function dpReduire(){document.getElementById('dpVoile').style.display='none';dpRafraichirVues();}
 function dpMajSrc(fr){
  var s=String(fr.src).split('#');
  fr.src=s[0]+(s[0].indexOf('?')>0?'&':'?')+'maj='+new Date().getTime()+(s[1]?'#'+s[1]:'');
@@ -1152,6 +1154,7 @@ function dpRafraichir(garder){
  document.getElementById('dpCompte').textContent='';
  document.getElementById('dpContenu').innerHTML='<div style="padding:12px;color:var(--gris);font-size:.85rem">Chargement\u2026</div>';
  dpApi('lister',null,function(r){
+  r.id=r.id||dpEtat.dossierId;r.nom=r.nom||dpEtat.titre;r.chemin=r.chemin||[];r.dossiers=r.dossiers||[];r.fichiers=r.fichiers||[];
   dpEtat.dossierId=r.id;dpEtat.chemin=r.chemin;dpEtat.dossiersListe=r.dossiers;dpEtat.fichiersListe=r.fichiers;
   document.getElementById('dpRetour').disabled=!dpEtat.hist.length;
   document.getElementById('dpAvant').disabled=!dpEtat.futur.length;
@@ -1221,24 +1224,62 @@ function dpCopier(u,elem){
 function dpEnvoyer(f){
  if(f.size>26214400){dpEtat.faits.push({nom:f.name,ok:false,msg:'Trop volumineux (25 Mo maximum).'});dpFileRendu();dpSuivant();return;}
  dpEtat.enCours={nom:f.name,pct:0};dpFileRendu();
- var lecteur=new FileReader();
- lecteur.onload=function(){
-  var parties=String(lecteur.result).split(',');
-  var corps=JSON.stringify({action:'deposer',cle:dpEtat.cle,dossierId:dpEtat.dossierId,nom:dpNomUnique(f.name),mime:f.type||'application/octet-stream',data:parties[1]});
-  var x=new XMLHttpRequest();
-  x.open('POST',DP_URL,true);
-  x.upload.onprogress=function(ev){if(ev.lengthComputable&&dpEtat.enCours){dpEtat.enCours.pct=Math.min(99,Math.round(ev.loaded/ev.total*100));dpFileRendu();}};
-  x.onload=function(){
-   var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
-   if(j&&!j.erreur){dpEtat.enCours.pct=100;dpEtat.faits.push({nom:f.name,ok:true,url:'https://drive.google.com/file/d/'+j.id+'/view'});}
-   else{dpEtat.faits.push({nom:f.name,ok:false,msg:(j&&j.erreur)?j.erreur:'Le module ne r\u00e9pond pas, le fichier n\u2019a pas \u00e9t\u00e9 d\u00e9pos\u00e9.',drive:(j&&j.erreur)?null:dpDriveUrl()});}
-   dpEtat.enCours=null;dpFileRendu();dpSuivant();
-  };
-  x.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'D\u00e9p\u00f4t int\u00e9gr\u00e9 indisponible depuis cet appareil : d\u00e9posez dans le dossier Drive puis Actualiser.',drive:dpDriveUrl()});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
-  x.send(corps);
+ var nom=dpNomUnique(f.name),mime=f.type||'application/octet-stream';
+ if(dpEtat.sessionCapable!==false){
+  dpApi('uploadSession',{nom:nom,mime:mime,taille:f.size},function(r){
+   if(r&&r.session){dpEtat.sessionCapable=true;dpEnvoyerSession(f,r.session);}
+   else{dpEtat.sessionCapable=false;dpEnvoyerAncien(f,nom,mime,0,null);}
+  },function(){dpEtat.sessionCapable=false;dpEnvoyerAncien(f,nom,mime,0,null);});
+  return;
+ }
+ dpEnvoyerAncien(f,nom,mime,0,null);
+}
+function dpEnvoyerSession(f,session){
+ dpEtat.enCours={nom:f.name,pct:0};dpFileRendu();
+ var x=new XMLHttpRequest();
+ x.open('PUT',session,true);
+ x.upload.onprogress=function(ev){if(ev.lengthComputable&&dpEtat.enCours){dpEtat.enCours.pct=Math.min(99,Math.round(ev.loaded/ev.total*100));dpFileRendu();}};
+ x.onload=function(){
+  var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
+  if(x.status>=200&&x.status<300&&j&&j.id){
+   dpEtat.faits.push({nom:f.name,ok:true,url:'https://drive.google.com/file/d/'+j.id+'/view'});
+   try{dpApi('partagerFichier',{fichierId:j.id},null,null);}catch(e1){}
+  }else{
+   dpEtat.faits.push({nom:f.name,ok:false,msg:'D\u00e9p\u00f4t interrompu : r\u00e9essayez, ou d\u00e9posez dans le dossier Drive puis Actualiser.',drive:dpDriveUrl()});
+  }
+  dpEtat.enCours=null;dpFileRendu();dpSuivant();
  };
- lecteur.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'Lecture du fichier impossible.'});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
- lecteur.readAsDataURL(f);
+ x.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'D\u00e9p\u00f4t interrompu : r\u00e9essayez, ou d\u00e9posez dans le dossier Drive puis Actualiser.',drive:dpDriveUrl()});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
+ x.send(new Blob([f],{type:''}));
+}
+function dpEnvoyerAncien(f,nom,mime,tentative,b64){
+ if(b64===null||b64===undefined){
+  var lecteur=new FileReader();
+  lecteur.onload=function(){var parties=String(lecteur.result).split(',');dpEnvoyerTentative(f,nom,mime,parties[1]||'',tentative);};
+  lecteur.onerror=function(){dpEtat.faits.push({nom:f.name,ok:false,msg:'Lecture du fichier impossible.'});dpEtat.enCours=null;dpFileRendu();dpSuivant();};
+  lecteur.readAsDataURL(f);
+  return;
+ }
+ dpEnvoyerTentative(f,nom,mime,b64,tentative);
+}
+function dpEnvoyerTentative(f,nom,mime,b64,tentative){
+ dpEtat.enCours={nom:f.name,pct:0};dpFileRendu();
+ var corps=JSON.stringify({action:'deposer',cle:dpEtat.cle,dossierId:dpEtat.dossierId,nom:nom,mime:mime,data:b64});
+ if(tentative===1){
+  fetch(DP_URL,{method:'POST',body:corps}).then(function(r){return r.text();}).then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}dpEnvoyerFin(f,j);}).catch(function(){dpEnvoyerTentative(f,nom,mime,b64,2);});
+  return;
+ }
+ var x=new XMLHttpRequest();
+ x.open('POST',DP_URL,true);
+ x.upload.onprogress=function(ev){if(ev.lengthComputable&&dpEtat.enCours){dpEtat.enCours.pct=Math.min(99,Math.round(ev.loaded/ev.total*100));dpFileRendu();}};
+ x.onload=function(){var j=null;try{j=JSON.parse(x.responseText);}catch(e){}dpEnvoyerFin(f,j);};
+ x.onerror=function(){if(tentative<2){dpEnvoyerTentative(f,nom,mime,b64,tentative+1);}else{dpEtat.faits.push({nom:f.name,ok:false,msg:'D\u00e9p\u00f4t int\u00e9gr\u00e9 indisponible depuis cet appareil : d\u00e9posez dans le dossier Drive puis Actualiser.',drive:dpDriveUrl()});dpEtat.enCours=null;dpFileRendu();dpSuivant();}};
+ x.send(corps);
+}
+function dpEnvoyerFin(f,j){
+ if(j&&!j.erreur){dpEtat.faits.push({nom:f.name,ok:true,url:'https://drive.google.com/file/d/'+j.id+'/view'});}
+ else{dpEtat.faits.push({nom:f.name,ok:false,msg:(j&&j.erreur)?j.erreur:'Le module ne r\u00e9pond pas, le fichier n\u2019a pas \u00e9t\u00e9 d\u00e9pos\u00e9.',drive:(j&&j.erreur)?null:dpDriveUrl()});}
+ dpEtat.enCours=null;dpFileRendu();dpSuivant();
 }
 function dpSuivant(){
  if(dpEtat.fileAttente.length){dpEnvoyer(dpEtat.fileAttente.shift());}
