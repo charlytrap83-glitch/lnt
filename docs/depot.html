@@ -530,7 +530,7 @@ function dcFini(f,ok,msg){
  dcFileRendu();
  dcSuivant();
 }
-/* --- bandeau : une nouvelle photo toutes les 30 secondes --- */
+/* --- bandeau : une nouvelle photo toutes les 15 secondes --- */
 var DC_BANDEAUX=[
  ['img/photo-st.jpg?v=20261201','Super Touch'],
  ['img/photo-docs.jpg?v=20261201','Documents de r\u00e9union'],
@@ -554,7 +554,7 @@ function dcBandeauSuiv(){
  var c=document.getElementById('bandeauCredit');
  if(c){c.innerHTML='&#169; Photo : Touch France &#183; '+b[1];}
 }
-setInterval(dcBandeauSuiv,30000);
+setInterval(dcBandeauSuiv,15000);
 /* --- branchement --- */
 var dcIn=document.getElementById('dcClub');
 dcIn.addEventListener('input',function(){dcEffacerViser();if(dcE.club&&dcIn.value.trim()!==dcE.club){dcDevalider(true);}dcSugg();});
