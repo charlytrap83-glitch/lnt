@@ -1,0 +1,14 @@
+{
+  "fichiers": [
+    {
+      "id": "1I2ZVvnqcDFxQWXbxK7JLTWzsvV6gRwcs",
+      "chemin": "docs/index.html",
+      "sha256": "88a302094812ba731c7a48dc7d92dc1bac25400c71ccdb236e9305e4ffba7130"
+    },
+    {
+      "id": "1Y1JJrXvmQHKS_rqECg4r-JIpP2VaQec1",
+      "chemin": "docs/img/photo-fem.jpg",
+      "sha256": "56042b6fe0cd93e3347aed46b7d904be6011bc43809be358df1922b6b2aa026e"
+    }
+  ]
+}
