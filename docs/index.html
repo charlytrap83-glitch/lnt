@@ -230,12 +230,12 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <button class="actif log" data-onglet="tb-st" data-sous="st27"><span class="nv"><img src="img/logo-st27.jpg?v=20261202" alt="Super Touch 2027"></span>Super Touch 2027</button>
 <button class="log" data-onglet="tb-st" data-sous="st28"><span class="nv"><img src="img/logo-st28.jpg?v=20261202" alt="Super Touch 2028"></span>Super Touch 2028</button>
 <button data-onglet="tb-docs"><span class="nv"><img src="img/photo-docs.jpg?v=20261201" alt=""></span>Documents de r&#233;union</button>
-<button data-onglet="tb-enq"><span class="nv"><img src="img/photo-enq.jpg?v=20261203c" alt=""></span>Enqu&#234;tes vers les clubs</button>
+<button data-onglet="tb-enq"><span class="nv"><img src="img/photo-enq.jpg?v=20261203d" alt=""></span>Enqu&#234;tes vers les clubs</button>
 <button data-onglet="tb-fem"><span class="nv"><img src="img/photo-fem.jpg?v=20261205" alt=""></span>Touch f&#233;minin</button>
 <button data-onglet="tb-promo"><span class="nv"><img src="img/photo-promo.jpg?v=20261201" alt=""></span>Promotion du Touch</button>
-<button data-onglet="tb-comm"><span class="nv"><img src="img/photo-comm.jpg?v=20261203c" alt=""></span>Communication</button>
+<button data-onglet="tb-comm"><span class="nv"><img src="img/photo-comm.jpg?v=20261203d" alt=""></span>Communication</button>
 <button data-onglet="tb-gouv"><span class="nv"><img src="img/photo-gouv.jpg?v=20261201" alt=""></span>Gouvernance</button>
-<button data-onglet="tb-budget"><span class="nv"><img src="img/photo-budget.jpg?v=20261203c" alt=""></span>Budget</button>
+<button data-onglet="tb-budget"><span class="nv"><img src="img/photo-budget.jpg?v=20261203d" alt=""></span>Budget</button>
 <button data-onglet="tb-social"><span class="nv"><img src="img/photo-social.jpg?v=20261201" alt=""></span>Social Touch</button>
 <button data-onglet="tb-cal"><span class="nv"><img src="img/photo-cal.jpg?v=20261201" alt=""></span>Calendrier</button>
 <button data-onglet="tb-adr"><span class="nv"><img src="img/photo-adr.jpg?v=20261201" alt=""></span>Carnet d&#8217;adresses</button>
@@ -505,12 +505,12 @@ var BANDEAUX={
  'tb-st|st27':['img/logo-st27.jpg?v=20261202','Super Touch 2027','logo'],
  'tb-st|st28':['img/logo-st28.jpg?v=20261202','Super Touch 2028','logo'],
  'tb-docs':['img/photo-docs.jpg?v=20261201','Documents de r\u00e9union'],
- 'tb-enq':['img/photo-enq.jpg?v=20261203c','Enqu\u00eates vers les clubs'],
+ 'tb-enq':['img/photo-enq.jpg?v=20261203d','Enqu\u00eates vers les clubs'],
  'tb-fem':['img/photo-fem.jpg?v=20261205','D\u00e9veloppement du Touch f\u00e9minin'],
  'tb-promo':['img/photo-promo.jpg?v=20261201','Promotion du Touch'],
- 'tb-comm':['img/photo-comm.jpg?v=20261203c','Communication'],
+ 'tb-comm':['img/photo-comm.jpg?v=20261203d','Communication'],
  'tb-gouv':['img/photo-gouv.jpg?v=20261201','Gouvernance, \u00e9thique et discipline'],
- 'tb-budget':['img/photo-budget.jpg?v=20261203c','Budget'],
+ 'tb-budget':['img/photo-budget.jpg?v=20261203d','Budget'],
  'tb-social':['img/photo-social.jpg?v=20261201','Social Touch'],
  'tb-cal':['img/photo-cal.jpg?v=20261201','Calendrier'],
  'tb-adr':['img/photo-adr.jpg?v=20261201',"Carnet d'adresses"]
@@ -1276,6 +1276,16 @@ try{(function(){
  if(localStorage.getItem('lntCommPartage')){return;}
  dpApi('partagerCommunication',{},function(j){
   if(j&&j.partage==='ok'){try{localStorage.setItem('lntCommPartage','1');}catch(e2){}}
+ },null);
+})();}catch(e){}
+
+/* Migration une fois par navigateur : les dossiers Enquetes vers les clubs et
+   Budget, crees autrefois sous un compte personnel, sont recrees sous le
+   compte de l'espace collaboratif avec leur contenu (action plugin du module de depot). */
+try{(function(){
+ if(localStorage.getItem('lntMigEnq')){return;}
+ dpApi('migrerEnqBudget',{},function(j){
+  if(j&&j.ok){try{localStorage.setItem('lntMigEnq','1');}catch(e2){}}
  },null);
 })();}catch(e){}
 </script>
