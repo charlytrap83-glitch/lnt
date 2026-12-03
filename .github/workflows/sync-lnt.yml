@@ -3,7 +3,7 @@ name: Publication espace LNT
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '*/30 * * * *'
 
 permissions:
   contents: write
@@ -17,8 +17,19 @@ jobs:
       - name: Recuperer le manifeste
         run: |
           set -e
-          curl -fsSL "https://drive.usercontent.google.com/download?id=11AS_98v483FX5am7IDDC7vw4Tox19Hau&export=download&confirm=t" -o manifeste.json
-          jq -e '.fichiers' manifeste.json > /dev/null || { echo "Manifeste illisible : verifier que le dossier Drive Publication-GitHub est bien partage en acces : Toute personne disposant du lien (Lecteur)."; exit 1; }
+          OK=0
+          for essai in 1 2 3; do
+            if curl -fsSL "https://drive.usercontent.google.com/download?id=11AS_98v483FX5am7IDDC7vw4Tox19Hau&export=download&confirm=t" -o manifeste.json && jq -e '.fichiers' manifeste.json > /dev/null; then
+              OK=1
+              break
+            fi
+            echo "Manifeste illisible (essai $essai) : nouvelle tentative dans 20 s."
+            sleep 20
+          done
+          if [ "$OK" != "1" ]; then
+            echo "Manifeste illisible : verifier que le dossier Drive Publication-GitHub est bien partage en acces : Toute personne disposant du lien (Lecteur)."
+            exit 1
+          fi
 
       - name: Recuperer et verifier les fichiers
         run: |
@@ -29,13 +40,26 @@ jobs:
             CHEMIN=$(jq -r ".fichiers[$i].chemin" manifeste.json)
             SHA=$(jq -r ".fichiers[$i].sha256" manifeste.json)
             mkdir -p "$(dirname "$CHEMIN")"
-            curl -fsSL "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o "$CHEMIN"
-            CALC=$(sha256sum "$CHEMIN" | cut -d' ' -f1)
-            if [ "$CALC" != "$SHA" ]; then
-              echo "ECHEC integrite sur $CHEMIN : attendu $SHA, obtenu $CALC. Verifier le partage du dossier Drive Publication-GitHub (Toute personne disposant du lien, Lecteur)."
+            OK=0
+            CALC=""
+            for essai in 1 2 3; do
+              if curl -fsSL "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o "$CHEMIN"; then
+                CALC=$(sha256sum "$CHEMIN" | cut -d' ' -f1)
+                if [ "$CALC" = "$SHA" ]; then
+                  OK=1
+                  echo "OK $CHEMIN ($CALC, essai $essai)"
+                  break
+                fi
+                echo "Integrite en attente sur $CHEMIN (essai $essai) : attendu $SHA, obtenu $CALC."
+              else
+                echo "Telechargement impossible sur $CHEMIN (essai $essai)."
+              fi
+              sleep 20
+            done
+            if [ "$OK" != "1" ]; then
+              echo "ECHEC integrite sur $CHEMIN : attendu $SHA, obtenu ${CALC:-inconnu}. Verifier le contenu Drive ou le partage du dossier Publication-GitHub (Toute personne disposant du lien, Lecteur)."
               exit 1
             fi
-            echo "OK $CHEMIN ($CALC)"
           done
 
       - name: Commit si changements
