@@ -29,12 +29,24 @@ box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;transition:box-shadow .15s,
 .logo img{display:block;height:52px;width:auto}
 header .titres h1{font-size:1.5rem;letter-spacing:1.5px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
 header .titres p{font-size:.8rem;opacity:.92;margin-top:3px;letter-spacing:.4px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;background:#fff;
-border-bottom:1px solid var(--bord);position:sticky;top:0;z-index:9}
-nav button{white-space:nowrap;padding:8px 14px;border-radius:8px;border:none;background:none;
-color:#475569;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;
-transition:background .15s,color .15s}
-nav button.actif{background:var(--bleu);color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 9px;background:#fff;
+border-bottom:1px solid var(--bord);position:sticky;top:0;z-index:9;scroll-behavior:smooth;scrollbar-width:thin}
+nav::-webkit-scrollbar{height:5px}
+nav::-webkit-scrollbar-thumb{background:#c9d6e4;border-radius:4px}
+nav::-webkit-scrollbar-track{background:transparent}
+nav button{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;white-space:nowrap;
+padding:7px 9px 6px;border-radius:11px;border:1px solid transparent;background:none;
+color:#41566e;font-size:.68rem;font-weight:600;cursor:pointer;font-family:inherit;line-height:1.2;
+transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s}
+nav button:hover{background:#f2f7fc;transform:translateY(-1px)}
+nav button .nv{width:54px;height:38px;border-radius:8px;overflow:hidden;background:#eef2f7;
+box-shadow:inset 0 0 0 1px rgba(148,163,184,.25);transition:box-shadow .18s}
+nav button .nv img{width:100%;height:100%;object-fit:cover;display:block}
+nav button.log .nv{background:#fff}
+nav button.log .nv img{object-fit:contain;padding:2px}
+nav button.actif{border-color:var(--bleu);background:#edf4fb;color:var(--bleu);box-shadow:0 3px 10px rgba(11,83,148,.10)}
+nav button.actif .nv{box-shadow:0 0 0 2px var(--bleu)}
+@media (max-width:640px){nav button .nv{width:44px;height:32px}nav button{font-size:.62rem;padding:6px 7px 5px}}
 main{max-width:1050px;margin:0 auto;padding:14px}
 section.onglet{display:none}
 section.onglet.actif{display:block;animation:fade .2s}
@@ -152,6 +164,9 @@ header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}}
 #bandeau img.logo+.credit{display:none}
 @keyframes bandeauIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 #bandeau .credit{position:absolute;right:10px;bottom:8px;font-size:.62rem;color:rgba(255,255,255,.85);background:rgba(6,60,110,.45);border-radius:5px;padding:2px 8px}
+.bandeau-sec{display:none;margin:0 12px;height:110px;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.12)}
+.bandeau-sec img{width:100%;height:100%;object-fit:cover;display:block}
+body.lntBureau .bandeau-sec{display:block;margin-top:12px}
 @media (max-width:620px){#bandeau{height:118px}}
 
 /* ===== Barre de recherche (moteur de documents) ===== */
@@ -216,17 +231,18 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 </div>
 
 <nav id="nav">
-<button class="actif" data-onglet="tb-st">Super Touch</button>
-<button data-onglet="tb-docs">Documents de r&#233;union</button>
-<button data-onglet="tb-enq">Enqu&#234;tes vers les clubs</button>
-<button data-onglet="tb-fem">Touch f&#233;minin</button>
-<button data-onglet="tb-promo">Promotion du Touch</button>
-<button data-onglet="tb-comm">Communication</button>
-<button data-onglet="tb-gouv">Gouvernance</button>
-<button data-onglet="tb-budget">Budget</button>
-<button data-onglet="tb-social">Social Touch</button>
-<button data-onglet="tb-cal">Calendrier</button>
-<button data-onglet="tb-adr">Carnet d&#8217;adresses</button>
+<button class="actif log" data-onglet="tb-st" data-sous="st27"><span class="nv"><img src="img/logo-st27.jpg?v=20261202" alt="Super Touch 2027"></span>Super Touch 2027</button>
+<button class="log" data-onglet="tb-st" data-sous="st28"><span class="nv"><img src="img/logo-st28.jpg?v=20261202" alt="Super Touch 2028"></span>Super Touch 2028</button>
+<button data-onglet="tb-docs"><span class="nv"><img src="img/photo-docs.jpg?v=20261201" alt=""></span>Documents de r&#233;union</button>
+<button data-onglet="tb-enq"><span class="nv"><img src="img/photo-docs.jpg?v=20261201" alt=""></span>Enqu&#234;tes vers les clubs</button>
+<button data-onglet="tb-fem"><span class="nv"><img src="img/photo-fem.jpg?v=20261205" alt=""></span>Touch f&#233;minin</button>
+<button data-onglet="tb-promo"><span class="nv"><img src="img/photo-promo.jpg?v=20261201" alt=""></span>Promotion du Touch</button>
+<button data-onglet="tb-comm"><span class="nv"><img src="img/photo-promo.jpg?v=20261201" alt=""></span>Communication</button>
+<button data-onglet="tb-gouv"><span class="nv"><img src="img/photo-gouv.jpg?v=20261201" alt=""></span>Gouvernance</button>
+<button data-onglet="tb-budget"><span class="nv"><img src="img/photo-cal.jpg?v=20261201" alt=""></span>Budget</button>
+<button data-onglet="tb-social"><span class="nv"><img src="img/photo-social.jpg?v=20261201" alt=""></span>Social Touch</button>
+<button data-onglet="tb-cal"><span class="nv"><img src="img/photo-cal.jpg?v=20261201" alt=""></span>Calendrier</button>
+<button data-onglet="tb-adr"><span class="nv"><img src="img/photo-adr.jpg?v=20261201" alt=""></span>Carnet d&#8217;adresses</button>
 </nav>
 
 <main>
@@ -242,6 +258,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 </div>
 
 <div id="st27">
+<div class="bandeau-sec"><img src="img/photo-st27.jpg?v=20261201" alt="Super Touch 2027"></div>
 <div class="bloc-titre"><span class="pt"></span>Super Touch 2027</div>
 
 <div class="carte crm"><h2>Suivi du championnat (CRM)</h2>
@@ -251,6 +268,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 </div>
 
 <div id="st28" style="display:none">
+<div class="bandeau-sec"><img src="img/photo-st28.jpg?v=20261201" alt="Super Touch 2028"></div>
 <div class="bloc-titre"><span class="pt"></span>Super Touch 2028</div>
 <div class="carte crm"><h2>Suivi du championnat 2028</h2>
 <p class="muted">Le suivi du championnat Super Touch 2028 sera ouvert ici le moment venu.</p></div>
@@ -263,6 +281,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <!-- ======================= DOCUMENTS DE REUNION ======================= -->
 <section class="onglet" id="tb-docs">
+<div class="bandeau-sec"><img src="img/photo-docs.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt ambre"></span>Documents de travail, suite des r&#233;unions</div>
 <div class="carte doc"><h2>Documents de r&#233;union</h2>
 <p>Comptes rendus, dossiers et d&#233;cisions issues des r&#233;unions de la LNT. Chaque r&#233;union alimente cette section.</p>
@@ -271,6 +290,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <!-- ======================= ENQUETES VERS LES CLUBS ======================= -->
 <section class="onglet" id="tb-enq">
+<div class="bandeau-sec"><img src="img/photo-docs.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt ambre"></span>Enqu&#234;tes vers les clubs</div>
 <div class="carte doc"><h2>Enqu&#234;tes et bilans des clubs</h2>
 <p>Tous les formulaires d&#8217;enqu&#234;te envoy&#233;s aux clubs, leurs r&#233;ponses et les bilans qui en d&#233;coulent, regroup&#233;s dans un dossier d&#233;di&#233; du Drive de la LNT.</p>
@@ -283,6 +303,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <!-- ======================= TOUCH FEMININ ======================= -->
 <section class="onglet" id="tb-fem">
+<div class="bandeau-sec"><img src="img/photo-fem.jpg?v=20261205" alt=""></div>
 <div class="bloc-titre"><span class="pt violet"></span>D&#233;veloppement Touch f&#233;minin</div>
 <div class="carte fem"><h2>Touch f&#233;minin</h2>
 <p>Actions de d&#233;veloppement du Touch chez les joueuses, les &#233;quipes f&#233;minines et les comp&#233;titions dédi&#233;es.</p>
@@ -291,12 +312,14 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <!-- ======================= PROMOTION DU TOUCH ======================= -->
 <section class="onglet" id="tb-promo">
+<div class="bandeau-sec"><img src="img/photo-promo.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt vert"></span>Promotion du Touch</div>
 <div class="carte promo"><h2>Promotion du Touch</h2>
 <p>Actions de promotion du Touch aupr&#232;s des clubs, des collectivit&#233;s, des &#233;coles et du grand public.</p>
 <div class='carte'><h2>Espace documentaire</h2><p class='muted' style='margin-bottom:8px;line-height:1.5'>Dossier de l&#8217;onglet ci-dessous. D&#233;p&#244;t et cr&#233;ation de dossiers : bouton vert (25 Mo maximum par fichier, sans compte Google).</p><iframe src='https://drive.google.com/embeddedfolderview?id=1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx#list' style='width:100%;height:620px;border:1px solid #e2e8f0;border-radius:12px;background:#fff'></iframe><p style='margin-top:8px'><a class='btn' style='background:#1e8e5a' href='https://drive.google.com/drive/folders/1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx' target='_blank' onclick="dpOuvrir('promo','Promotion du Touch');return false;">D&#233;poser un fichier / cr&#233;er un dossier</a> <a class='btn' style='margin-left:8px' href='https://script.google.com/macros/s/AKfycbwOhgVucBPPs07klAInlFxW5ZEeU2dV3Hmj5yCoBONp2BsT_ovEAUrFOlSeAyC-mxx7/exec?app=explorer&amp;onglet=promo' target='_blank'>Module simple (secours)</a> <a class='btn' style='margin-left:8px' href='https://drive.google.com/drive/folders/1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx' target='_blank'>Ouvrir dans Drive</a> <a class='btn' style='margin-left:8px' href='#' onclick="dpMajVue('1H5uMzXc0DIzdmN7rwAnfkuicmIbO9KJx');return false;">Actualiser</a></p></div></div>
 </section>
 <section class="onglet" id="tb-comm">
+<div class="bandeau-sec"><img src="img/photo-promo.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt vert"></span>Communication</div>
 <div class="carte doc"><h2>Communication</h2>
 <p>Supports de communication du Super Touch et de la ligue : affiches, logos, communiqu&#233;s, lettres d&#8217;information et outils vers les clubs, les partenaires et la presse.</p>
@@ -305,6 +328,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <!-- ======================= GOUVERNANCE ======================= -->
 <section class="onglet" id="tb-gouv">
+<div class="bandeau-sec"><img src="img/photo-gouv.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt" style="background:var(--rouge)"></span>Gouvernance, &#233;thique et discipline</div>
 <div class="carte gouv"><h2>Gouvernance, &#233;thique et discipline</h2>
 <p>R&#232;gles de gouvernance de la ligue, charte d&#8217;&#233;thique et proc&#233;dures disciplinaires applicables aux comp&#233;titions.</p>
@@ -313,6 +337,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <!-- ======================= BUDGET ======================= -->
 <section class="onglet" id="tb-budget">
+<div class="bandeau-sec"><img src="img/photo-cal.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt vert"></span>Budget</div>
 <div class="carte doc"><h2>Budget de la commission LNT</h2>
 <p>Budgets, suivis de d&#233;penses et pi&#232;ces justificatives du Super Touch et des actions de la commission, regroup&#233;s dans un dossier d&#233;di&#233; du Drive de la LNT.</p>
@@ -322,6 +347,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <!-- ======================= SOCIAL TOUCH ======================= -->
 <section class="onglet" id="tb-social">
+<div class="bandeau-sec"><img src="img/photo-social.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt" style="background:var(--gris)"></span>Social Touch</div>
 <div class="carte social"><h2>Social Touch</h2>
 <p>Volet social et solidaire du Touch : actions clubs, inclusion, &#233;v&#233;nements &#224; vocation sociale.</p>
@@ -330,6 +356,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 
 <!-- ======================= CALENDRIER ======================= -->
 <section class="onglet" id="tb-cal">
+<div class="bandeau-sec"><img src="img/photo-cal.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt" style="background:var(--vert)"></span>Calendrier de la ligue</div>
 
 <div class="carte">
@@ -369,6 +396,7 @@ L&#8217;onglet &#171; Carnet d&#8217;adresses &#187; contient tous les contacts 
 
 <!-- ======================= CARNET D'ADRESSES ======================= -->
 <section class="onglet" id="tb-adr">
+<div class="bandeau-sec"><img src="img/photo-adr.jpg?v=20261201" alt=""></div>
 <div class="bloc-titre"><span class="pt violet"></span>Carnet d&#8217;adresses LNT</div>
 <div class="carte fem" id="adrVerrou">
 <h2>Carnet d&#8217;adresses</h2>
@@ -444,12 +472,23 @@ var CODE_CRM = "LNT2027";
 var LIEN_CRM = "https://charlytrap83-glitch.github.io/supertouch2027/";
 document.querySelectorAll("#nav button").forEach(function(b){
   b.addEventListener("click", function(){
-    document.querySelectorAll("#nav button").forEach(function(x){x.classList.remove("actif")});
-    b.classList.add("actif");
+    var og=b.getAttribute("data-onglet");
+    var su=b.getAttribute("data-sous");
+    document.querySelectorAll("#nav button").forEach(function(x){
+      var meme=(x.getAttribute("data-onglet")===og)&&((su&&x.getAttribute("data-sous")===su)||(!su&&!x.getAttribute("data-sous")));
+      x.classList.toggle("actif",meme);
+    });
     document.querySelectorAll("section.onglet").forEach(function(s){s.classList.remove("actif")});
-    document.getElementById(b.getAttribute("data-onglet")).classList.add("actif");
-    majBandeau(b.getAttribute("data-onglet"),sousActif());
-    try{window.localStorage.setItem("lntOnglet",b.getAttribute("data-onglet"));}catch(e){}
+    document.getElementById(og).classList.add("actif");
+    if(su){
+      majBandeau("tb-st",su);
+      var bs=document.querySelector('.sous button[data-sous="'+su+'"]');
+      if(bs){bs.click();}
+      try{window.localStorage.setItem("lntSous",su);}catch(e){}
+    }else{
+      majBandeau(og,sousActif());
+    }
+    try{window.localStorage.setItem("lntOnglet",og);}catch(e){}
   });
 });
 document.querySelectorAll(".sous button").forEach(function(b){
@@ -464,6 +503,10 @@ document.querySelectorAll(".sous button").forEach(function(b){
         (b.getAttribute("data-sous") === id && st.id === "tb-st") ? "" : "none";
     });
     majBandeau("tb-st",b.getAttribute("data-sous"));
+    try{window.localStorage.setItem("lntSous",b.getAttribute("data-sous"));}catch(e){}
+    document.querySelectorAll('#nav button[data-onglet="tb-st"]').forEach(function(x){
+      x.classList.toggle("actif",x.getAttribute("data-sous")===b.getAttribute("data-sous"));
+    });
   });
 });
 function sousActif(){var a=document.querySelector('.sous button.actif');return a?a.getAttribute('data-sous'):'st27';}
@@ -497,10 +540,8 @@ function activerHash(){
  var btnNav=document.querySelector('#nav button[data-onglet="'+h+'"]');
  if(btnNav){btnNav.click();return;}
  if(h==='st27'||h==='st28'){
-  var bn=document.querySelector('#nav button[data-onglet="tb-st"]');
-  if(bn)bn.click();
-  var bs=document.querySelector('.sous button[data-sous="'+h+'"]');
-  if(bs)bs.click();
+  var bn=document.querySelector('#nav button[data-onglet="tb-st"][data-sous="'+h+'"]');
+  if(bn){bn.click();return;}
  }
 }
 function ouvrirCRM(ev){
@@ -750,7 +791,7 @@ function adrExportCSV(){
   document.body.removeChild(a);
 }
 activerHash();
-try{if(!location.hash){var _o=window.localStorage.getItem("lntOnglet");if(_o){var _b=document.querySelector('#nav button[data-onglet="'+_o+'"]');if(_b){_b.click();}}}}catch(e){}
+try{if(!location.hash){var _o=window.localStorage.getItem("lntOnglet");var _s=window.localStorage.getItem("lntSous");if(_o){var _b=null;if(_s==='st27'||_s==='st28'){_b=document.querySelector('#nav button[data-onglet="'+_o+'"][data-sous="'+_s+'"]');}if(!_b){_b=document.querySelector('#nav button[data-onglet="'+_o+'"]');}if(_b){_b.click();}}}}catch(e){}
 </script>
 
 <div class="voile" id="voileRech" onclick="if(event.target===this)rcFermerDetail()">
@@ -1302,7 +1343,7 @@ function winBureauOn(){try{return !!(window.matchMedia&&window.matchMedia('(min-
 function winEch(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;}
 function winTitres(){
  var t=[];
- for(var i=0;i<winBoutons.length;i++){t.push({id:winBoutons[i].getAttribute('data-onglet'),txt:winBoutons[i].textContent});}
+ for(var i=0;i<winBoutons.length;i++){t.push({id:winBoutons[i].getAttribute('data-onglet'),txt:winBoutons[i].textContent,sous:(winBoutons[i].getAttribute('data-sous')||'')});}
  return t;
 }
 function winHorloge(){
@@ -1329,7 +1370,7 @@ function winTacheClick(id){
  if(id==='__depot'){dpRestaurer();return;}
  var s=winElt(id);
  if(s&&s.classList.contains('fenetreOuverte')&&!s.classList.contains('reduite')&&winTBL[id]&&winTBL[id].actif){winReduire(id);return;}
- winOuvrir(id);
+ winOuvrir(id,(winTBL[id]&&winTBL[id].sous)?winTBL[id].sous:'');
 }
 function winFocus(id){
  var s=winElt(id);if(!s||!s.classList.contains('fenetreOuverte')){return;}
@@ -1339,12 +1380,25 @@ function winFocus(id){
  for(var i in winTBL){if(winTBL[i]){winTBL[i].actif=(i===id);}}
  winTacheRendu();
 }
-function winOuvrir(id){
- var b=null;
- for(var i=0;i<winBoutons.length;i++){if(winBoutons[i].getAttribute('data-onglet')===id){b=winBoutons[i];break;}}
+function winOuvrir(id,sous){
+ sous=(sous==='st27'||sous==='st28')?sous:'';
+ var b=null,bR=null;
+ for(var i=0;i<winBoutons.length;i++){
+  if(winBoutons[i].getAttribute('data-onglet')!==id){continue;}
+  if(!bR){bR=winBoutons[i];}
+  var si=winBoutons[i].getAttribute('data-sous')||'';
+  if(sous&&si===sous){b=winBoutons[i];break;}
+  if(!sous&&!si){b=winBoutons[i];break;}
+ }
+ if(!b){b=bR;}
  if(!b){return;}
  winNavBloque=true;try{b.click();}catch(e){}winNavBloque=false;
  var s=winElt(id);if(!s){return;}
+ var sousEff=b.getAttribute('data-sous')||'';
+ var tt=null;
+ for(var q=0;q<s.children.length;q++){var wt=s.children[q];if(wt.hasClass&&wt.hasClass('winTitre')){for(var r=0;r<wt.children.length;r++){if(wt.children[r].hasClass&&wt.children[r].hasClass('winTitreTxt')){tt=wt.children[r];}}}}
+ if(tt&&sousEff&&tt.textContent!==b.textContent){tt.textContent=b.textContent;}
+ if(winTBL[id]){winTBL[id].txt=b.textContent;winTBL[id].sous=sousEff;winTacheRendu();}
  if(!s.classList.contains('fenetreOuverte')){
   var n=winNbOuvertes%7;
   var L=26+n*34,T=58+n*30;
@@ -1354,7 +1408,7 @@ function winOuvrir(id){
   s.style.left=L+'px';s.style.top=T+'px';s.style.width=W+'px';s.style.height=H+'px';
   s.classList.add('fenetreOuverte');s.classList.remove('maxi','reduite');
   winNbOuvertes=winNbOuvertes+1;
-  winTBL[id]={txt:b.textContent,actif:false};
+  winTBL[id]={txt:b.textContent,actif:false,sous:sousEff};
  }
  s.classList.remove('reduite');
  winFocus(id);
@@ -1431,6 +1485,12 @@ function winInitialId(){
  try{var o=window.localStorage.getItem('lntOnglet');if(o&&winElt(o)){return o;}}catch(e){}
  return 'tb-st';
 }
+function winInitialSous(){
+ var h='';try{h=String(window.location.hash||'').replace('#','');}catch(e){}
+ if(h==='st27'||h==='st28'){return h;}
+ try{var su=window.localStorage.getItem('lntSous');if(su==='st27'||su==='st28'){return su;}}catch(e){}
+ return '';
+}
 function bureauMAJ(){
  var on=winBureauOn();
  document.body.classList.toggle('lntBureau',on);
@@ -1447,7 +1507,7 @@ function bureauMAJ(){
   winTBL={};winNbOuvertes=0;winTacheRendu();
  }else{
   winFond();
-  if(!winNbOuvertes){winOuvrir(winInitialId());}
+  if(!winNbOuvertes){winOuvrir(winInitialId(),winInitialSous());}
  }
 }
 function winInit(){
@@ -1457,7 +1517,7 @@ function winInit(){
  for(var i=0;i<bs.length;i++){winBoutons.push(bs[i]);}
  for(var nb=0;nb<winBoutons.length;nb++){
   (function(bb){var id0=bb.getAttribute('data-onglet');
-   bb.addEventListener('click',function(ev){if(!winBureauOn()||winNavBloque){return;}if(ev.preventDefault){ev.preventDefault();}if(ev.stopPropagation){ev.stopPropagation();}winOuvrir(id0);},false);
+   bb.addEventListener('click',function(ev){if(!winBureauOn()||winNavBloque){return;}if(ev.preventDefault){ev.preventDefault();}if(ev.stopPropagation){ev.stopPropagation();}winOuvrir(id0,bb.getAttribute('data-sous'));},false);
   })(winBoutons[nb]);
  }
  var ss=document.querySelectorAll('section.onglet');
@@ -1476,7 +1536,7 @@ function winInit(){
    var d=document.createElement('span');d.className='dos';d.setAttribute('aria-hidden','true');
    var l=document.createElement('span');l.textContent=t.txt;
    ic.appendChild(d);ic.appendChild(l);
-   ic.onclick=function(){winOuvrir(t.id);};
+   ic.onclick=function(){winOuvrir(t.id,t.sous);};
    bc.appendChild(ic);
   })(titres[k]);
  }
@@ -1502,7 +1562,7 @@ function winInit(){
    var s1=document.createElement('span');s1.innerHTML='&#128193;';
    var s2=document.createElement('span');s2.textContent=t.txt;
    it.appendChild(s1);it.appendChild(s2);
-   it.onclick=function(){winMenuToggle();winOuvrir(t.id);};
+   it.onclick=function(){winMenuToggle();winOuvrir(t.id,t.sous);};
    me.appendChild(it);
   })(titres[m]);
  }
@@ -1587,5 +1647,6 @@ function dpFermerWin(){
 }
 winInit();
 </script>
+
 </body>
 </html>
