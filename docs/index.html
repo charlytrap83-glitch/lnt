@@ -182,6 +182,7 @@ header .titres h1{font-size:1.15rem}header .credit{display:none}nav{top:0}
 .crb{border-left:none;padding:6px 0 0;align-items:center;text-align:center}}
 #bandeau{position:relative;height:172px;border-radius:14px;overflow:hidden;margin:0 0 16px;box-shadow:0 3px 12px rgba(15,23,42,.18)}
 #bandeau img{width:100%;height:100%;object-fit:cover;display:block;animation:bandeauIn .7s ease}
+#bandeau img[src*="photo-fem"]{object-position:50% 29%}
 #bandeau img.logo{position:relative;z-index:2;object-fit:contain;height:100%;width:100%;background:none;padding:0}
 #bandeau .bgflou{position:absolute;inset:0;z-index:1;background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(28px) saturate(1.08);transform:scale(1.14)}
 #bandeau .bgflou::after{content:'';position:absolute;inset:0;background:rgba(6,30,70,.18)}
@@ -257,7 +258,7 @@ padding:9px 18px;border-radius:9px;font-size:.82rem;opacity:0;pointer-events:non
 <button class="log" data-onglet="tb-st" data-sous="st28"><span class="nv"><img src="img/logo-st28.jpg?v=20261202" alt="Super Touch 2028"></span>Super Touch 2028</button>
 <button data-onglet="tb-docs"><span class="nv"><img src="img/photo-docs.jpg?v=20261201" alt=""></span>Documents de r&#233;union</button>
 <button data-onglet="tb-enq"><span class="nv"><img src="img/photo-enq.jpg?v=20261203d" alt=""></span>Enqu&#234;tes vers les clubs</button>
-<button data-onglet="tb-fem"><span class="nv"><img src="img/photo-fem.jpg?v=20261206" alt=""></span>Touch f&#233;minin</button>
+<button data-onglet="tb-fem"><span class="nv"><img src="img/photo-fem.jpg?v=20261207" alt=""></span>Touch f&#233;minin</button>
 <button data-onglet="tb-promo"><span class="nv"><img src="img/photo-promo.jpg?v=20261201" alt=""></span>Promotion du Touch</button>
 <button data-onglet="tb-comm"><span class="nv"><img src="img/photo-comm.jpg?v=20261203d" alt=""></span>Communication</button>
 <button data-onglet="tb-gouv"><span class="nv"><img src="img/photo-gouv.jpg?v=20261201" alt=""></span>Gouvernance</button>
@@ -573,12 +574,17 @@ style="color:var(--gris);font-size:.75rem">Annuler</a></p>
 <div class="fenetre"><div id="tfbx" style="text-align:center;padding:4px 2px 2px"></div></div></div>
 
 <div class="voile" id="voileDEP" style="z-index:9100" onclick="if(event.target===this)dpDepFermer()">
-<div class="fenetre" style="max-width:460px;max-height:86vh;overflow:auto;text-align:left">
+<div class="fenetre" style="max-width:680px;max-height:86vh;overflow:auto;text-align:left">
 <h3 style="text-align:center" id="depTitre">D&#233;placer</h3>
-<p style="text-align:center;font-size:.8rem;color:var(--gris);margin:0 0 10px">Ouvrez les dossiers pour naviguer, puis validez avec &#171; D&#233;placer ici &#187;.</p>
+<p style="text-align:center;font-size:.8rem;color:var(--gris);margin:0 0 10px">Choisissez le dossier de destination, puis validez avec &#171; D&#233;placer ici &#187;.</p>
+<div style="display:flex;gap:10px;min-height:0">
+<div id="depArbre" style="width:210px;flex:none;max-height:52vh;overflow:auto;border:1px solid var(--bord);border-radius:8px;background:#fff"></div>
+<div style="flex:1;min-width:0">
 <div id="depChemin" style="font-size:.78rem;color:var(--gris);margin:0 0 8px;line-height:1.6;word-break:break-all"></div>
 <div id="depListe" style="border:1px solid var(--bord);border-radius:8px;max-height:38vh;overflow:auto"></div>
 <div id="depMsg" style="font-size:.8rem;color:var(--ambre);margin:8px 0 0;min-height:16px"></div>
+</div>
+</div>
 <div style="display:flex;gap:8px;margin-top:12px">
 <button class="btn" id="depIci" style="flex:2" onclick="dpDepValider()">D&#233;placer ici</button>
 <button class="btn" style="flex:1;background:var(--grisbg);color:var(--texte)" onclick="dpDepFermer()">Annuler</button>
@@ -722,7 +728,7 @@ var BANDEAUX={
  'tb-st|st28':['img/logo-st28.jpg?v=20261202','Super Touch 2028','logo'],
  'tb-docs':['img/photo-docs.jpg?v=20261201','Documents de r\u00e9union'],
  'tb-enq':['img/photo-enq.jpg?v=20261203d','Enqu\u00eates vers les clubs'],
- 'tb-fem':['img/photo-fem.jpg?v=20261206','D\u00e9veloppement du Touch f\u00e9minin'],
+ 'tb-fem':['img/photo-fem.jpg?v=20261207','D\u00e9veloppement du Touch f\u00e9minin'],
  'tb-promo':['img/photo-promo.jpg?v=20261201','Promotion du Touch'],
  'tb-comm':['img/photo-comm.jpg?v=20261203d','Communication'],
  'tb-gouv':['img/photo-gouv.jpg?v=20261201','Gouvernance, \u00e9thique et discipline'],
@@ -1883,15 +1889,82 @@ function dpDepAction(){
  if(!dpEtat.cle){return;}
  var sel=dpEtat.selection;
  if(!sel){dpMsg('Cliquez d\u2019abord sur un dossier ou un fichier pour le s\u00e9lectionner.','var(--ambre)');return;}
- dpEtat.deplacement={id:sel.id,nom:sel.nom,estFichier:sel.estFichier,dest:null};
+ dpEtat.deplacement={id:sel.id,nom:sel.nom,estFichier:sel.estFichier,dest:null,arbre:{ouverts:{},donnees:{},enAttente:{}}};
  document.getElementById('depTitre').innerHTML='D\u00e9placer \u00ab '+dpEch(sel.nom)+' \u00bb';
  document.getElementById('depMsg').textContent='';
  document.getElementById('voileDEP').classList.add('ouvert');
+ dpDepArbreRendu();
  dpDepAller(dpEtat.dossierId);
 }
 function dpDepFermer(){
  dpEtat.deplacement=null;
  document.getElementById('voileDEP').classList.remove('ouvert');
+}
+function dpDepArbreCharge(id){
+ var d=dpEtat.deplacement;
+ if(!d||!id||d.arbre.enAttente[id]){return;}
+ d.arbre.enAttente[id]=true;
+ dpApi('lister',{dossierId:id},function(r){
+  if(!dpEtat.deplacement){return;}
+  delete d.arbre.enAttente[id];
+  d.arbre.donnees[id]={dossiers:(r.dossiers||[])};
+  dpDepArbreRendu();
+ },function(e){if(dpEtat.deplacement){delete d.arbre.enAttente[id];}});
+}
+function dpDepArbreBasculer(id){
+ var d=dpEtat.deplacement;
+ if(!d||!id){return;}
+ if(d.arbre.ouverts[id]){delete d.arbre.ouverts[id];}
+ else{d.arbre.ouverts[id]=true;}
+ dpDepArbreRendu();
+}
+function dpDepArbreOuvrirChemin(chemin){
+ var d=dpEtat.deplacement;
+ if(!d||!chemin){return;}
+ for(var i=1;i<chemin.length;i++){if(chemin[i].id){d.arbre.ouverts[chemin[i].id]=true;}}
+}
+function dpDepArbreHtml(){
+ var d=dpEtat.deplacement;
+ if(!d){return '';}
+ var dest=d.dest?d.dest.id:null;
+ var h='';
+ function ligneDossier(id,nom,prof){
+  if(id===d.id){return;}
+  h+="<div class='dpLigne"+(id===dest?' dpSel':'')+"' data-id='"+id+"' style='padding-left:"+(10+prof*18)+"px'><span class='dpExp' data-x='"+id+"'>"+(d.arbre.ouverts[id]?'\u25BE':'\u25B8')+"</span><span>&#128193;</span><span style='flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>"+dpEch(nom)+"</span></div>";
+ }
+ function sousArbre(id,prof){
+  if(!d.arbre.ouverts[id]){return;}
+  var dd=d.arbre.donnees[id];
+  if(!dd){h+="<div class='dpChar'>chargement\u2026</div>";dpDepArbreCharge(id);return;}
+  var nd=0;
+  for(var k=0;k<dd.dossiers.length;k++){var sf=dd.dossiers[k];
+   if(sf.id===d.id){continue;}
+   ligneDossier(sf.id,sf.nom,prof+1);
+   sousArbre(sf.id,prof+1);
+   nd++;
+  }
+  if(!nd){h+="<div class='dpChar'>vide</div>";}
+ }
+ for(var cle in DP_DOSSIERS){
+  ligneDossier(DP_DOSSIERS[cle],DP_TITRES[cle],0);
+  sousArbre(DP_DOSSIERS[cle],0);
+ }
+ return h;
+}
+function dpDepArbreRendu(){
+ var el=document.getElementById('depArbre');
+ if(!el||!dpEtat.deplacement){return;}
+ el.innerHTML='<div style="padding:8px 10px 2px;font-size:.72rem;color:var(--gris)">Dossiers des onglets</div>'+dpDepArbreHtml();
+ var rows=el.querySelectorAll('.dpLigne');
+ for(var i=0;i<rows.length;i++){
+  rows[i].onclick=function(ev){ev.stopPropagation();dpDepAller(this.getAttribute('data-id'));};
+  rows[i].ondblclick=function(ev){ev.stopPropagation();};
+ }
+ var exs=el.querySelectorAll('.dpExp');
+ for(var j=0;j<exs.length;j++){
+  exs[j].onclick=function(ev){ev.stopPropagation();dpDepArbreBasculer(this.getAttribute('data-x'));};
+  exs[j].ondblclick=function(ev){ev.stopPropagation();};
+ }
 }
 function dpDepAller(id){
  var d=dpEtat.deplacement;
@@ -1924,6 +1997,8 @@ function dpDepAller(id){
   document.getElementById('depListe').innerHTML=l;
   var ds=document.getElementById('depListe').querySelectorAll('.dpDepDos');
   for(var m=0;m<ds.length;m++){ds[m].onclick=function(){dpDepAller(this.getAttribute('data-id'));};}
+  dpDepArbreOuvrirChemin(r.chemin);
+  dpDepArbreRendu();
   var rac=(r.chemin.length===1);
   var b=document.getElementById('depIci');
   b.disabled=rac;
