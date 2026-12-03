@@ -1,0 +1,51 @@
+name: Publication espace LNT
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperer le manifeste
+        run: |
+          set -e
+          curl -fsSL "https://drive.usercontent.google.com/download?id=11AS_98v483FX5am7IDDC7vw4Tox19Hau&export=download&confirm=t" -o manifeste.json
+          jq -e '.fichiers' manifeste.json > /dev/null || { echo "Manifeste illisible : verifier que le dossier Drive Publication-GitHub est bien partage en acces : Toute personne disposant du lien (Lecteur)."; exit 1; }
+
+      - name: Recuperer et verifier les fichiers
+        run: |
+          set -e
+          NB=$(jq '.fichiers | length' manifeste.json)
+          for i in $(seq 0 $((NB - 1))); do
+            ID=$(jq -r ".fichiers[$i].id" manifeste.json)
+            CHEMIN=$(jq -r ".fichiers[$i].chemin" manifeste.json)
+            SHA=$(jq -r ".fichiers[$i].sha256" manifeste.json)
+            mkdir -p "$(dirname "$CHEMIN")"
+            curl -fsSL "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o "$CHEMIN"
+            CALC=$(sha256sum "$CHEMIN" | cut -d' ' -f1)
+            if [ "$CALC" != "$SHA" ]; then
+              echo "ECHEC integrite sur $CHEMIN : attendu $SHA, obtenu $CALC. Verifier le partage du dossier Drive Publication-GitHub (Toute personne disposant du lien, Lecteur)."
+              exit 1
+            fi
+            echo "OK $CHEMIN ($CALC)"
+          done
+
+      - name: Commit si changements
+        run: |
+          git config user.name "Agent publication LNT"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Rien a publier : contenu deja a jour."
+          else
+            git commit -m "Publication automatique : espace LNT (page, photo) depuis Drive"
+            git push
+          fi
