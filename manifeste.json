@@ -9,6 +9,11 @@
       "id": "1Y1JJrXvmQHKS_rqECg4r-JIpP2VaQec1",
       "chemin": "docs/img/photo-fem.jpg",
       "sha256": "4d87cd63af190decf8bb265ed431a3047c3bc9f3be3b722085263d790c85e511"
+    },
+    {
+      "id": "1APZI_6tKBmq-53NqCuSo1ThTZSGxQfhC",
+      "chemin": "docs/crm.html",
+      "sha256": "c13280fdcd6398f8188c1c4342bc305634d415aad174d292c3bcdbafdd372c56"
     }
   ]
 }
