@@ -59,6 +59,13 @@ nav.onglets .cnt{background:var(--rouge);color:#fff;border-radius:9px;font-size:
 #popupbx table tr.clo td{background:var(--orangef)}#popupbx table tr.clo td:first-child{box-shadow:inset 4px 0 0 var(--orange)}
 #popupbx table tr.clo2 td{background:#f5effd}#popupbx table tr.clo2 td:first-child{box-shadow:inset 4px 0 0 #6a3fb5}
 #popupbx table tr.clg td{background:#eef0f4}#popupbx table tr.clg td:first-child{box-shadow:inset 4px 0 0 var(--gris)}
+.clCadre{padding:0}
+.clBar{margin:0}
+.pop.pmax{padding:14px}
+.pop.pmax .bx{max-width:none;width:100%;height:calc(100vh - 28px);padding:0}
+.pmax .clCadre{padding:16px 26px 18px}
+.pmax .clBar{position:sticky;top:0;z-index:3;background:#fff;margin:0 -26px;padding:10px 26px 8px;border-bottom:1px solid var(--ligne);box-shadow:0 3px 10px rgba(24,48,120,.06)}
+.pmax .clScroll{max-height:none !important;overflow:visible !important}
 .b-or{background:var(--orf);color:var(--or)}
 .nv{background:var(--rouge);color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:6px;font-weight:800;letter-spacing:.4px}
 section.onglet{display:none;animation:appar .18s ease}
@@ -432,7 +439,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-07T14:45";
+var VERSION="2026-12-07T15:45";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -730,6 +737,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"7 déc. 16h45",t:"SYS",n:106,txt:"Fenêtre plein écran de la tuile Croisement à la demande de Charles : à l'ouverture, la fenêtre occupe désormais presque tout l'écran au lieu de la petite fenêtre centrée d'avant, pour une lisibilité nettement meilleure des tableaux ; le bandeau de filtres et la légende restent visibles en haut pendant le défilement et le bouton Fermer reste en bas de fenêtre. Toutes les autres fenêtres du CRM restent inchangées."},
 {d:"7 déc. 15h45",t:"SYS",n:105,txt:"Vérification des mails de Marseille Touch Rugby à la demande de Charles : un seul message du club reçu à ce jour (9 sept., Damien président), demande d'informations mentionnant deux catégories, le Mixte Open en priorité et le Men Open. Intention déclarée mais pas encore de candidature formelle : le club reste sans candidature déposée dans la tuile Croisement, dont la ligne du recoupement précise désormais les deux catégories demandées et la division d'accueil si inscription. Aucune réponse envoyée au club à ce jour sur le Super Touch 2027."},
 {d:"7 déc. 15h30",t:"SYS",n:104,txt:"Tuile renommée à la demande de Charles : la tuile des classements de la saison passée devient Croisement nouvelles candidatures et renouvellements, sur le tableau de bord et dans la fenêtre, pour refléter le suivi en direct des nouvelles équipes candidates et du renouvellement des équipes classées la saison passée. Le contenu et le fonctionnement restent inchangés : code couleur, filtres, dates de candidature et export CSV."},
 {d:"7 déc. 13h40",t:"SYS",n:103,txt:"Suivi des candidatures au fil de l'eau dans la tuile Classements, à la demande de Charles : code couleur des lignes (vertes pour les équipes classées dont le club a candidaté, bleues pour les classées sans candidature reçue, orange pour les clubs disparus, violet pour les nouvelles équipes demandées, gris pour les places non attribuées), bandeau de filtres cliquables avec compteurs par statut, légende, date de réception de chaque candidature affichée sous le badge et reprise dans l'export CSV. Le statut candidat se met à jour tout seul à chaque nouvelle candidature intégrée par la veille, sans maintenance manuelle."},
@@ -1612,7 +1620,7 @@ function stSite(){
  b.innerHTML='<div style="text-align:center;padding:4px 2px 2px"><img src="'+LOGO.st+'" alt="Super Touch" style="max-width:220px;max-height:160px;width:auto;background:#fff;border:1px solid var(--ligne);border-radius:13px;padding:14px 18px;box-shadow:0 4px 16px rgba(24,48,120,.12)"><h2 style="margin:14px 0 2px">SuperTouch</h2><div style="font-size:13px;color:var(--gris2)">Le Championnat de France des clubs de touch rugby</div><div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn btn-p" style="text-decoration:none" href="https://www.touchfrance.fr/supertouch-2027/" target="_blank" rel="noopener">Visiter la page SuperTouch du site Touch France</a><button class="btn" onclick="fermerPopup()">Fermer</button></div></div>';
  p.classList.add("on");
 }
-function fermerPopup(){var p=document.getElementById("popup");if(p)p.classList.remove("on")}
+function fermerPopup(){var p=document.getElementById("popup");if(p){p.classList.remove("on");p.classList.remove("pmax")}}
 /* ===== Mails de candidature reçus (fenêtre dédiée) ===== */
 var MCVU_MEM=0;
 function mcVu(){var v=0;try{v=+localStorage.getItem(PFX+"mc_vu")||0}catch(e){}return Math.max(v,MCVU_MEM)}
@@ -2258,12 +2266,12 @@ function clOuvrir(garder){
  else if(clFILTRE==="disp")LF=L.filter(function(l){return l.disp===1;});
  var nbCand=L.filter(function(l){return l.cand===1;}).length,nbDisp=L.filter(function(l){return l.disp===1;}).length,nbNc=L.length-nbCand-nbDisp;
  var bte=function(f,lbl,nb){return '<button class="btn'+(clFILTRE===f?' btn-p':'')+'" style="font-size:12px;padding:4px 10px" onclick="clFiltre(\''+f+'\')">'+lbl+' ('+nb+')</button>';};
- var lastCat="",lastDiv="",h='<h2>Croisement nouvelles candidatures et renouvellements</h2>'
+ var lastCat="",lastDiv="",h='<div class="clCadre"><h2>Croisement nouvelles candidatures et renouvellements</h2>'
  +'<div style="font-size:12.5px;color:var(--gris2);margin:0 0 10px">Équipes classées par catégorie et division à l\'issue de la saison passée, d\'après les brassages du règlement ST2027 (annexes XI.2 à XI.4). Base des divisions pour la saison 2027, recoupée avec les candidatures reçues. Le statut candidat suit automatiquement les candidatures intégrées au CRM.</div>'
- +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+bte("tout","Toutes",L.length)+bte("cand","Candidats 2027",nbCand)+bte("nc","Sans candidature",nbNc)+bte("disp","Disparues",nbDisp)+'</div>'
- +'<div class="clleg"><span><span class="clp p-v"></span>classée et candidate 2027</span><span><span class="clp p-b"></span>classée, pas encore candidate</span><span><span class="clp p-o"></span>club disparu</span><span><span class="clp p-n"></span>nouvelle équipe demandée</span><span><span class="clp p-g"></span>place non attribuée au brassage</span></div>'
+ +'<div class="clBar"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+bte("tout","Toutes",L.length)+bte("cand","Candidats 2027",nbCand)+bte("nc","Sans candidature",nbNc)+bte("disp","Disparues",nbDisp)+'</div>'
+ +'<div class="clleg"><span><span class="clp p-v"></span>classée et candidate 2027</span><span><span class="clp p-b"></span>classée, pas encore candidate</span><span><span class="clp p-o"></span>club disparu</span><span><span class="clp p-n"></span>nouvelle équipe demandée</span><span><span class="clp p-g"></span>place non attribuée au brassage</span></div></div>'
  +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><button class="btn btn-p" onclick="clExport()">⬇ Feuille de calcul (CSV)</button><span style="font-size:12px;color:var(--gris2)">Fichier ouvrable dans Excel ou Google Sheets</span></div>'
- +'<div style="max-height:54vh;overflow:auto">';
+ +'<div class="clScroll" style="max-height:54vh;overflow:auto">';
  LF.forEach(function(l){
   if(l.cat!==lastCat){if(lastDiv)h+='</tbody></table>';if(lastCat)h+='</div>';lastCat=l.cat;lastDiv="";
    h+='<div class="carte" style="margin-bottom:10px"><h3 style="margin-bottom:4px">Catégorie '+l.cat+'</h3><div style="font-size:12.5px;color:var(--gris2);margin-bottom:6px">'+esc(CL_NOTES[l.cat]||"")+'</div>';}
@@ -2281,7 +2289,7 @@ function clOuvrir(garder){
   h+='<tr class="'+(c2?"clo2":"clo")+'"><td>'+esc(n.q)+(c2?'<div style="font-size:11px;color:var(--vert)">candidature reçue</div>':'<div style="font-size:11px;color:var(--orange)">pas encore de candidature</div>')+'</td><td>'+esc(n.c)+'</td><td>'+esc(n.d)+'</td></tr>';});
  h+='</tbody></table></div>'
  +'<div style="margin-top:12px;text-align:right"><button class="btn btn-p" onclick="fermerPopup()">Fermer</button></div>';
- b.innerHTML=h;p.classList.add("on");}
+ h+='</div>';b.innerHTML=h;p.classList.add("on");p.classList.add("pmax");}
 function clCSV(){var out=["\ufeffCatégorie;Division;Rang;Équipe;Candidature 2027;Remarque"];
  clLignes().forEach(function(l){out.push(l.cat+";"+l.div+";"+l.r+";"+(l.nom==="?"?"":l.nom)+";"+(l.cand?"candidat (reçue le "+l.cdate+")":"")+";"+(l.disp?"disparue entre 2024 et 2025":(l.nom==="?"?"place non attribuée au brassage":"")));});
  out.push(";;;;;");
