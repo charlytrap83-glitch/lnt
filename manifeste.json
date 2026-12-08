@@ -13,7 +13,12 @@
     {
       "id": "1APZI_6tKBmq-53NqCuSo1ThTZSGxQfhC",
       "chemin": "docs/crm.html",
-      "sha256": "11f3f8e4ff01bb6ccefb83ef456f463b190f6778ddfcf3ae764721e2d0ba32f9"
+      "sha256": "e08dbf217b8a0717a8e200364a0be5b114851045b26d764d3ea4e23a2a77df76"
+    },
+    {
+      "id": "1y0Y7zOPL0xoZwbqWE0C8hzPoBgmdh04B",
+      "chemin": "docs/depot.html",
+      "sha256": "70eda3b38f74a807cd1c41004ec8165fbafaffb86a7d6b289ed5d962a5ed0166"
     }
   ]
 }
