@@ -1,0 +1,91 @@
+name: Recuperation logos clubs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fetch-logos.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-logos
+  cancel-in-progress: false
+
+jobs:
+  telecharger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Telecharger les logos officiels et produire logos-b64.json
+        run: |
+          python3 - <<'PY'
+          import base64, json, ssl, urllib.request
+
+          # 19 logos manquants du CRM, sources officielles touchfrance.fr
+          # (18 clubs classes sans logo + le vrai logo Baiona Touch)
+          LOGOS = {
+            "smh-blues": ("SMH Blues", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/cf793afe-a796-4f9a-9988-c1ab8fa0ed48-1-150x150.png"),
+            "voglans": ("Touch Rugby Voglans", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/9970a5b5-f03e-4229-b3d8-53afbfc0a100-1-150x150.png"),
+            "tr91": ("Touch Roosters 91", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/7db0222a-2566-4710-be42-313c6fce7908-2-150x150.png"),
+            "rt-tullins": ("RT Tullins", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/faaf3c70-a565-49f3-97b7-770486628c41-1-150x150.png"),
+            "touch-grenoble": ("ASPTT Grenoble Touch Rugby", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/2b7be4bd-4b2a-43a0-a390-ebca82fd60b7-1-150x150.png"),
+            "free-touch": ("Free Touch Issy Paris", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/8bd110e6-98f5-4a09-a58e-3428c495e6a4-2-150x150.png"),
+            "belettes": ("Belettes Touch Rugby", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/6a6247a6-e713-432b-af01-4149cbaefd38-1-150x150.png"),
+            "volcanic": ("Volcanic Touch", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/6a2e60f6-7f3f-4ccd-ae93-02482bed7255-1-150x150.png"),
+            "bresse": ("Bresse Touch Club", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/aa149d08-7ad0-46b3-96fd-105993b67a3e-1-150x150.png"),
+            "racing-cf": ("Racing Club de France Touch", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/8b0a27bc-d812-4bc1-8024-3652487c171a-2-150x150.png"),
+            "touch-luby": ("Touch Luby", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/9a521ecd-977e-42e7-8b77-652e1d041fd9-1-150x150.png"),
+            "canutouch": ("CanuTouch Lyon", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/14e24fdc-a420-4d23-a1a5-e25c46a1211c-1-150x150.png"),
+            "colmar": ("Colmar Touch Rugby", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/11cd57b2-9b71-41b9-bd0e-814ded28c5ce-1-150x150.png"),
+            "arrows-nantes": ("Arrows Nantes Touch", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/7d516788-6568-40bb-b8c2-e5dff526e5a9-1-150x150.png"),
+            "turones": ("Turones Tours Touch", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/036c1039-0d37-461e-ad24-a5bb15709956-1-150x150.png"),
+            "touch-azur": ("Touch Azur", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/900802ad-7488-425f-b475-7e34be3a0cc7-1-150x150.png"),
+            "paris-xo": ("Paris XO Touch", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/0ea57afa-cf96-47bd-9715-b89426c4c779-1-150x150.png"),
+            "la-preception": ("La Preception", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/6e8f10d9-9182-4a61-8cda-90ab53e5bb01-2-150x150.png"),
+            "baiona": ("Baiona Touch", "https://www.touchfrance.fr/wp-content/uploads/sites/2654/2026/09/f1b3572a-c7e0-462c-9e0d-45a494ff617e-1-150x150.png"),
+          }
+
+          ctx = ssl.create_default_context()
+          res, echecs = {}, []
+          for slug, (club, url) in LOGOS.items():
+              try:
+                  req = urllib.request.Request(url, headers={
+                      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+                      "Accept": "image/png,image/jpeg,image/*,*/*;q=0.8",
+                  })
+                  with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
+                      data = r.read()
+                  if ((data[:8] == b"\x89PNG\r\n\x1a\n") or (data[:3] == b"\xff\xd8\xff")) and len(data) >= 500:
+                      res[slug] = {"club": club, "url": url, "statut": "ok", "octets": len(data),
+                                   "b64": base64.b64encode(data).decode("ascii")}
+                  else:
+                      echecs.append(slug + " (format inattendu, " + str(len(data)) + " octets)")
+                      res[slug] = {"club": club, "url": url, "statut": "echec", "erreur": "format inattendu"}
+              except Exception as e:
+                  echecs.append(slug + " (" + str(e)[:90] + ")")
+                  res[slug] = {"club": club, "url": url, "statut": "echec", "erreur": str(e)[:200]}
+
+          with open("logos-b64.json", "w", encoding="utf-8") as f:
+              json.dump(res, f, indent=1, ensure_ascii=False)
+
+          nb_ok = sum(1 for v in res.values() if v["statut"] == "ok")
+          print("Logos recuperes :", nb_ok, "/", len(LOGOS))
+          for e in echecs:
+              print("ECHEC " + e)
+          PY
+
+      - name: Deposer le resultat dans le depot
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logos-b64.json
+          if git diff --cached --quiet; then
+            echo "logos-b64.json inchange, rien a deposer"
+          else
+            git commit -m "logos: mise a jour de logos-b64.json"
+            git push
+          fi
