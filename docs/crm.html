@@ -439,7 +439,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-11T18:20";
+var VERSION="2026-12-11T22:30";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -696,7 +696,15 @@ action:"Brouillon de réponse déposé le 7 déc. dans la tâche dédiée (confi
 {club:"Turones Tours Touch",logoId:"turones",date:"10 déc. 2026",contact:"Pierre-Henri (club)",tel:"non communiqué",mail:"turones.tours.touch@gmail.com",dif:["turones.tours.touch@gmail.com", "payet.annabelle2@gmail.com"],
 equipes:"équipes à confirmer (relance du 10 déc.)",st:"En cours de traitement",actEtat:"att",
 detail:"Relance reçue le 10 déc. à 20h59 par la LNT et transférée par Cyril Faignot le 11 déc. à 15h32 : le Turones Tours Touch (classé 14e en Mixte Nationale au brassage, place réservée jusqu'au 31 décembre) demande la confirmation de l'inscription de ses équipes. Cyril a répondu au club le 11 déc. à 15h33 avoir transmis à Charles, l'équipe reviendra dans les meilleurs délais.",
-action:"Réponse au club faite par Charles (mail envoyé). La candidature reste à traiter : le classement final 25/26 publié sur le site de Touch France (onglet Super Touch) liste 3 descentes en Nationale mixte, dont Salanque ; le Turones (14e) doit-il être considéré comme en descente ou maintenu ? Question listée par Charles, à trancher par la LNT ; la confirmation des inscriptions du club suivra cette décision."}
+action:"Réponse au club faite par Charles (mail envoyé). La candidature reste à traiter : le classement final 25/26 publié sur le site de Touch France (onglet Super Touch) liste 3 descentes en Nationale mixte, dont Salanque ; le Turones (14e) doit-il être considéré comme en descente ou maintenu ? Question listée par Charles, à trancher par la LNT ; la confirmation des inscriptions du club suivra cette décision."},
+{club:"RT Tullins",logoId:"rttullins",date:"11 déc. 2026",contact:"Chloé Vanheule (secrétaire)",tel:"06 43 49 97 57",mail:"rugbytouchtullins@gmail.com",
+equipes:"Mixte Elite (réinscription)",st:"En cours de traitement",actEtat:"att",
+detail:"Confirmation reçue le 11 déc. à 18h57 (Chloé Vanheule, secrétaire) : le Rugby Touch Tullins confirme sa participation au Super Touch 2027 dans la catégorie Élite Mixte. L'équipe, classée 7e en Mixte Elite au brassage XI.2, a sa place réservée jusqu'au 31 décembre. Premier mail du club sur le Super Touch 2027, reçu hors de tout fil existant.",
+action:"Accusé de réception automatique prévu (premier contact du club, candidature claire) : la messagerie sortante étant injoignable au moment du relevé, le texte type est déposé dans la tâche dédiée, à envoyer dès que possible depuis supertouch@touchfrance.fr, la LNT en copie."},
+{club:"Touch Grenoble",logoId:"grenoble",date:"11 déc. 2026",contact:"Touch Grenoble (club)",tel:"non communiqué",mail:"touch.grenoble38@gmail.com",
+equipes:"Mixed Open (MXO), Men’s Open (MO) et Women’s Open (WO)",st:"En cours de traitement",actEtat:"att",
+detail:"Confirmation reçue le 11 déc. à 20h52 en réponse au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le Touch Grenoble souhaite inscrire trois équipes, une MXO, une MO et une WO, et demande la confirmation que les trois inscriptions sont bien enregistrées. Le formulaire d'inscription des joueuses est joint au mail pour l'équipe WO. Les trois équipes sont déjà classées au brassage (8e en Mixte Elite, 8e en Hommes Elite, 11e en Femmes Elite), places réservées jusqu'au 31 décembre.",
+action:"Brouillon de réponse déposé dans la tâche dédiée (confirmation des trois inscriptions, réception du formulaire des joueuses) : à relire par Charles, envoi depuis supertouch@touchfrance.fr uniquement après son accord."},
 ];
 
 /* ===== Mails de candidature reçus (boîte supertouch@touchfrance.fr, le plus récent en premier) ===== */
@@ -705,6 +713,8 @@ var DEPOTS_INFO={racine:{id:"1RR745M4VVwQ6OUueN-GW3yZSG78yb8cG",nom:"Depots club
 var DEPOTS=[{club:"ASUL TOUCH RUGBY",dossierId:"1ZNHuZZBtQEXijSy4SwgrwHWE8-RPvBVx",fichiers:[{nom:"Formulaire inscription joueuses ASUL Touch Rugby.xlsx",type:"Formulaires des joueuses",taille:11897,date:"8 déc. 07h08"}],vu:false}];
 
 var MAILCAND=[
+{d:"11 déc. 20h52",club:"Touch Grenoble",logoId:"grenoble",contact:"Touch Grenoble (club)",mail:"touch.grenoble38@gmail.com",objet:"Re: [liste-des-presidents] Championnat de France Super Touch 2027 - candidatures de participation",x:"Réponse du club au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le Touch Grenoble souhaite inscrire trois équipes au Super Touch 2027, une MXO, une MO et une WO, le formulaire d'inscription des joueuses étant joint en pièce jointe pour l'équipe WO ; le club demande la confirmation que les trois inscriptions sont bien enregistrées.",st:"Hors accusé automatique : réponse dans le fil du mail de relance aux présidents du 3 déc. (Re:, In-Reply-To), la condition C2 de la grille de détection n'est pas remplie : aucun envoi automatique.",suite:"Suite attendue : brouillon de confirmation des trois inscriptions (équipes déjà classées, places réservées, formulaire des joueuses bien reçu) à présenter à Charles par la tâche dédiée ; envoi uniquement après son accord explicite."},
+{d:"11 déc. 18h57",club:"RT Tullins",logoId:"rttullins",contact:"Chloé Vanheule (secrétaire)",mail:"rugbytouchtullins@gmail.com",objet:"Super Touch",x:"Confirmation du club (premier mail reçu du Rugby Touch Tullins sur le Super Touch 2027, hors de tout fil existant) : le club confirme sa participation au Super Touch dans la catégorie Élite Mixte, l'équipe classée 7e au brassage XI.2 ayant sa place réservée jusqu'au 31 décembre.",st:"Accusé automatique prévu mais non encore envoyé : la messagerie sortante OVH était injoignable au moment du relevé. Les cinq conditions de la grille de détection sont réunies (club, premier contact, aucune réponse antérieure sur les trois sources, engagement clair).",suite:"Suite attendue : accusé de réception automatique (texte type) à envoyer depuis supertouch@touchfrance.fr, la LNT en copie, dès que la messagerie est joignable ; brouillon déposé dans la tâche dédiée."},
 {d:"11 déc. 15h32",club:"Turones Tours Touch",logoId:"turones",contact:"Pierre-Henri (club)",mail:"turones.tours.touch@gmail.com",objet:"Fwd: Relance - Confirmation d'inscription de nos équipes",x:"Relance du club du 10 déc. à 20h59 transférée par Cyril Faignot (LNT) le 11 déc. à 15h32 : le Turones Tours Touch (classé 14e en Mixte Nationale au brassage) demande la confirmation de l'inscription de ses équipes. Cyril a répondu le 11 déc. à 15h33 avoir transmis à Charles, l'équipe reviendra vers le club dans les meilleurs délais.",st:"Hors accusé automatique : échange reçu et traité par la LNT (transfert), la réponse repart de la commission après relecture de Charles.",suite:"Suite attendue : confirmation d'inscription à préparer (équipes concernées, place réservée jusqu'au 31 décembre pour l'équipe Mixte classée 14e en Nationale), brouillon déposé dans la tâche dédiée, envoi uniquement après accord de Charles."},
 {d:"7 déc. 19h51",club:"ASUL Touch Rugby",logoId:"asul",contact:"Solène Chaffaix (présidente)",mail:"touchrugbylyon@gmail.com",objet:"Re: [liste-des-presidents] Championnat de France Super Touch 2027 - candidatures de participation",x:"Réponse du club au mail de relance envoyé aux présidents le 3 déc. à 8h36 : l'ASUL Touch Rugby transmet en pièce jointe son formulaire d'inscription pour les joueuses, soit au total 19 joueuses avec le statut compétition et 6 joueuses avec le statut loisir.",st:"Hors accusé automatique : réponse dans le fil du mail de relance aux présidents du 3 déc. (Re:, In-Reply-To), la condition C2 de la grille de détection n'est pas remplie : aucun envoi automatique.",suite:"Suite attendue : le brouillon de réponse à la relance du 3 déc. (confirmation de réception, documents à fournir, démarche d'inscription) reste à présenter à Charles ; envoi uniquement après son accord explicite."},
 {d:"7 déc. 10h03",club:"Baiona Touch",logoId:"baiona",contact:"Baiona Touch (club)",mail:"baionatouch@gmail.com",objet:"Re: [liste-des-presidents] Championnat de France Super Touch 2027 - candidatures de participation",x:"Réponse du club au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le Baiona Touch souhaite inscrire trois équipes au Super Touch 2027, une équipe Mixte, une équipe Hommes et une équipe Femmes, cette dernière en entente avec Bordeaux Touch, sous réserve de confirmation de l'entente.",st:"Hors accusé automatique : réponse dans le fil du mail de relance aux présidents du 3 déc. (Re:, In-Reply-To), la condition C2 de la grille de détection n'est pas remplie : aucun envoi automatique.",suite:"Suite attendue : brouillon de réponse (confirmation des trois engagements, validation de l'entente Femmes avec Bordeaux Touch, démarche d'inscription) à présenter à Charles par la tâche du 7 déc. ; envoi uniquement après son accord explicite."},
@@ -735,6 +745,8 @@ var MAILORGA=[
 
 /* ===== Alertes ===== */
 var ALERTES=[
+{cat:"FOND",txt:"Confirmation reçue le 11 déc. à 20h52 : Touch Grenoble, trois équipes (MXO, MO, WO) déjà classées au brassage, formulaire des joueuses joint pour la WO. Hors accusé automatique (réponse dans le fil de la relance aux présidents) : brouillon de confirmation dans la tâche dédiée, à soumettre à Charles avant tout envoi."},
+{cat:"FOND",txt:"Confirmation reçue le 11 déc. à 18h57 : RT Tullins réinscrit son équipe en Mixte Elite (7e au brassage, place réservée). Accusé de réception automatique dû (premier mail du club) mais la messagerie sortante était injoignable : à envoyer dès que possible, brouillon dans la tâche dédiée."},
 {cat:"FOND",txt:"Relance reçue le 10 déc. à 20h59 (transfert LNT du 11 déc. à 15h32) : Turones Tours Touch, classé 14e en Mixte Nationale, demande la confirmation de l'inscription de ses équipes. Brouillon de réponse déposé dans la tâche dédiée : à relire par Charles avant tout envoi depuis supertouch@touchfrance.fr, la LNT en copie."},
 {cat:"FOND",txt:"Candidature reçue le 7 déc. à 10h03 : Baiona Touch, inscription de trois équipes (Mixte, Hommes, Femmes en entente avec Bordeaux Touch, sous réserve de confirmation de l'entente). Hors accusé automatique (réponse dans le fil de la relance aux présidents) : brouillon de réponse dans la tâche du 7 déc., à soumettre à Charles avant tout envoi."},
 {cat:"FOND",txt:"Frais d'inscription au SuperTouch 2027 : question remontée par Titouan Marsan le 3 déc. à 12h24 (demande de Charline Montagnat), absente du règlement officiel (vérifié dans le texte embarqué). Arbitrage LNT et Charles attendu (frais ou non, information des clubs le cas échéant). Aucune réponse sans accord explicite."},
@@ -756,7 +768,9 @@ var TACHES=[
 {d:"4 déc. 2h50",s:"Répondre à Jacou Touch Montpellier",t:"Mail direct du club le 3 déc. à 19h21 : inscription d'une équipe mixte et d'une équipe homme au Super Touch 2027, demande de confirmation sur le formulaire du courrier (inscription des joueuses), prix et RIB attendus depuis le 24 nov. Brouillon ci-dessous : à relire, ajuster si besoin, puis l'ouvrir dans votre messagerie (lien Outlook) ou le télécharger en PDF ou Word ; l'envoi se fait uniquement de votre boîte supertouch@touchfrance.fr, la LNT en copie.",dest:"jacoutouchmontpellier@gmail.com",cc:"lnt@touchfrance.fr",mail:{objet:"Re: Inscription ST 2027",corps:"Bonjour,\n\nMerci pour votre message : nous avons bien noté l'inscription d'une équipe mixte et d'une équipe homme au Super Touch 2027 pour Jacou Touch Montpellier.\n\nLe formulaire joint au courrier du 3 décembre concerne l'inscription des joueuses : il est à compléter pour les joueuses de vos équipes. Nous revenons vers vous très rapidement avec la marche à suivre pour finaliser votre inscription.\n\nSportivement,\n\nLa commission Super Touch\nLigue Nationale de Touch - Touch France"}},
 {d:"7 déc. 11h05",s:"Répondre à Baiona Touch",t:"Candidature du club reçue le 7 déc. à 10h03, en réponse au mail de relance envoyé aux présidents le 3 déc. à 8h36 : inscription de trois équipes au Super Touch 2027 (Mixte, Hommes, Femmes en entente avec Bordeaux Touch, sous réserve de confirmation de l'entente). Brouillon ci-dessous : à relire, ajuster si besoin, puis l'ouvrir dans votre messagerie (lien Outlook) ou le télécharger en PDF ou Word ; l'envoi se fait uniquement de votre boîte supertouch@touchfrance.fr, la LNT en copie.",dest:"baionatouch@gmail.com",cc:"lnt@touchfrance.fr",mail:{objet:"Re: [liste-des-presidents] Championnat de France Super Touch 2027 - candidatures de participation",corps:"Bonjour,\\n\\nMerci pour votre message : nous avons bien noté la candidature du Baiona Touch au Super Touch 2027 pour une équipe Mixte, une équipe Hommes et une équipe Femmes en entente avec Bordeaux Touch.\\n\\nLa Ligue Nationale de Touch va étudier votre candidature avec attention et reviendra rapidement vers vous pour la marche à suivre et la validation de l'entente.\\n\\nSportivement,\\n\\nLa commission Super Touch\\nLigue Nationale de Touch - Touch France"}},
 {d:"4 janv. 18h00",s:"Visio orga Bordeaux (Teams)",t:"Réunion Teams fixée par Titouan Marsan (mails des 10-11 déc.) : absent de Bordeaux le 11 janvier, il propose de lancer l'organisation de la date en visio avec Maxime Boulade le lundi 4 janvier à 18h00 (lien Teams reçu par mail le 11 déc. à 8h26). À convenir pendant la visio : calendrier de l'étape, suite du dossier administratif de la mairie et points à arbitrer au fil de la discussion."},
-{d:"11 déc. 15h50",s:"Répondre à Turones Tours Touch",t:"Relance du club du 10 déc. à 20h59 (transfert de Cyril Faignot, LNT, le 11 déc. à 15h32) : le Turones Tours Touch, classé 14e en Mixte Nationale, demande la confirmation de l'inscription de ses équipes ; Cyril a annoncé au club un retour rapide. Brouillon ci-dessous : à relire, ajuster si besoin, puis l'ouvrir dans votre messagerie (lien Outlook) ou le télécharger en PDF ou Word ; l'envoi se fait uniquement de votre boîte supertouch@touchfrance.fr, la LNT en copie.",dest:"turones.tours.touch@gmail.com",cc:"lnt@touchfrance.fr",mail:{objet:"Re: Relance - Confirmation d'inscription de nos équipes",corps:"Bonjour,\n\nMerci pour votre message et désolé pour le délai de réponse. Nous avons bien noté votre demande de confirmation d'inscription pour vos équipes au Super Touch 2027.\n\nNous revenons vers vous très rapidement avec la confirmation détaillée et la marche à suivre pour finaliser vos inscriptions (places réservées jusqu'au 31 décembre pour les équipes classées au brassage).\n\nSportivement,\n\nLa commission Super Touch\nLigue Nationale de Touch - Touch France"}}
+{d:"11 déc. 15h50",s:"Répondre à Turones Tours Touch",t:"Relance du club du 10 déc. à 20h59 (transfert de Cyril Faignot, LNT, le 11 déc. à 15h32) : le Turones Tours Touch, classé 14e en Mixte Nationale, demande la confirmation de l'inscription de ses équipes ; Cyril a annoncé au club un retour rapide. Brouillon ci-dessous : à relire, ajuster si besoin, puis l'ouvrir dans votre messagerie (lien Outlook) ou le télécharger en PDF ou Word ; l'envoi se fait uniquement de votre boîte supertouch@touchfrance.fr, la LNT en copie.",dest:"turones.tours.touch@gmail.com",cc:"lnt@touchfrance.fr",mail:{objet:"Re: Relance - Confirmation d'inscription de nos équipes",corps:"Bonjour,\n\nMerci pour votre message et désolé pour le délai de réponse. Nous avons bien noté votre demande de confirmation d'inscription pour vos équipes au Super Touch 2027.\n\nNous revenons vers vous très rapidement avec la confirmation détaillée et la marche à suivre pour finaliser vos inscriptions (places réservées jusqu'au 31 décembre pour les équipes classées au brassage).\n\nSportivement,\n\nLa commission Super Touch\nLigue Nationale de Touch - Touch France"}},
+{d:"11 déc. 22h20",s:"Accusé de réception à RT Tullins",t:"Confirmation du club reçue le 11 déc. à 18h57 (Chloé Vanheule, secrétaire) : participation en Mixte Elite, équipe classée 7e au brassage (place réservée). Premier mail du club : l'accusé automatique n'a pas pu partir, la messagerie sortante étant injoignable au moment du relevé. Texte type ci-dessous : à envoyer dès que possible depuis votre boîte supertouch@touchfrance.fr, la LNT en copie.",dest:"rugbytouchtullins@gmail.com",cc:"lnt@touchfrance.fr",mail:{objet:"Re: Super Touch",corps:"Bonjour,\n\nMerci pour votre message et votre candidature.\n\nLa LNT va l'étudier avec attention et reviendra rapidement vers vous.\n\nA très vite.\n\nSportivement"}},
+{d:"11 déc. 22h25",s:"Répondre à Touch Grenoble",t:"Confirmation du club reçue le 11 déc. à 20h52, en réponse au mail de relance envoyé aux présidents le 3 déc. : trois équipes (MXO, MO, WO) déjà classées au brassage, formulaire d'inscription des joueuses joint pour la WO, demande de confirmation des trois inscriptions. Brouillon ci-dessous : à relire, ajuster si besoin, puis l'ouvrir dans votre messagerie (lien Outlook) ou le télécharger en PDF ou Word ; l'envoi se fait uniquement de votre boîte supertouch@touchfrance.fr, la LNT en copie.",dest:"touch.grenoble38@gmail.com",cc:"lnt@touchfrance.fr",mail:{objet:"Re: [liste-des-presidents] Championnat de France Super Touch 2027 - candidatures de participation",corps:"Bonjour,\n\nMerci pour votre message : nous avons bien noté la confirmation du Touch Grenoble pour vos trois équipes au Super Touch 2027, en Mixed Open (MXO), Men’s Open (MO) et Women’s Open (WO).\n\nVos trois équipes étant classées au brassage, leurs places sont réservées jusqu'au 31 décembre 2026. Le formulaire d'inscription de vos joueuses a bien été reçu pour l'équipe WO.\n\nNous reviendrons vers vous très rapidement pour la marche à suivre et la finalisation de vos inscriptions.\n\nSportivement,\n\nLa commission Super Touch\nLigue Nationale de Touch - Touch France"}}
 ];
 
 
@@ -767,6 +781,8 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"11 déc. 20h52",t:"PART",n:134,txt:"Confirmation de Touch Grenoble reçue à 20h52 en réponse au mail de relance aux présidents du 3 déc. : le club inscrit trois équipes (MXO, MO, WO), toutes trois déjà classées au brassage (8e en Mixte Elite, 8e en Hommes Elite, 11e en Femmes Elite, places réservées), avec le formulaire d'inscription des joueuses joint pour la WO et une demande de confirmation des trois inscriptions. Mail tracé, fiche créée, badges candidat 2027 sur les trois lignes du croisement. Hors accusé automatique (réponse dans le fil de la relance) : brouillon de confirmation déposé dans la tâche dédiée, envoi après relecture de Charles."},
+{d:"11 déc. 18h57",t:"PART",n:133,txt:"Confirmation de RT Tullins reçue à 18h57 (Chloé Vanheule, secrétaire) : le club confirme sa participation en Mixte Elite, équipe classée 7e au brassage (place réservée jusqu'au 31 décembre). Premier mail du club, reçu hors de tout fil : l'accusé de réception automatique est dû mais la messagerie sortante était injoignable au moment du relevé, le texte type est déposé dans la tâche dédiée pour envoi dès que possible. Mail tracé, fiche créée, badge candidat 2027 sur la ligne Mixte Elite 7e du croisement."},
 {d:"11 déc. 18h15",t:"PART",n:132,txt:"Lecture du classement final 25/26 publié sur le site de Touch France (onglet Super Touch) : 3 descentes en Nationale mixte, dont Salanque, ce qui éclaire l'absence du Salanque au brassage XI.2 et les deux places non attribuées. À la demande de Charles, la relance du Turones Tours Touch (14e du brassage, place réservée jusqu'au 31 décembre) devient une candidature à traiter : la réponse au club a été faite par mail, la question descente ou maintenu est listée par Charles et reste à trancher par la LNT. La candidature Mixte de l'USAR Touch (avant-dernier du classement final, descente sportive) est à traiter de la sorte : le club demande son maintien en National avec une équipe annoncée plus compétitive ; le cas est ajouté au croisement à côté de ceux déjà listés."},
 {d:"11 déc. 17h35",t:"SYS",n:131,txt:"À la demande de Charles, les mails des listes de diffusion SuperTouch 2026 (dossier ORGA 25/26 de Titouan) sont intégrés aux fiches clubs de l’onglet Candidatures : chaque fiche du club concerné affiche une ligne Mails diffusion 25/26 avec les adresses des deux contacts du club (trois pour Milly Touch Val’s), en liens cliquables ; neuf fiches sur dix sont concernées, le Marseille Touch Rugby, nouveau club non engagé la saison passée, ne figure pas dans les listes de diffusion. Aucune autre information de fiche ne change."},
 {d:"11 déc. 17h25",t:"SYS",n:130,txt:"À la demande de Charles, les deux équipes Femmes marquées disparues au brassage (Belettes Touch Rugby, place 8, et Volcanic Touch, place 16) sont retirées des listes du croisement. La catégorie Femmes affiche désormais 14 équipes classées (rangs du brassage conservés, places 8 et 16 vides) plus la nouvelle équipe demandée des Braillards, soit 15 lignes ; le filtre Disparues et le code couleur club disparu disparaissent de la fenêtre, l’export CSV ne comporte plus les lignes disparues, les logos des deux clubs restent dans la bibliothèque pour leurs équipes Mixtes et Hommes. Les annexes du règlement restent inchangées."},
@@ -2411,164 +2427,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.readyState!=="loading")init();
 else if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",init);
-/* ===== Module exports mail PDF/Word/Outlook (sans envoi automatique de mail par le CRM) ===== */
-var HELVW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,556,556,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,222,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,556,556,556,222,556,333,1000,556,556,333,1000,667,333,1000,556,611,556,556,222,222,333,333,350,556,1000,333,1000,500,333,944,556,500,667,556,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,556,722,778,778,778,778,778,584,778,722,722,722,722,667,556,556,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,556],HELVBW=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,584,584,584,584,584,584,584,584,584,584,584,584,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,278,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,584,584,584,278,556,500,1000,556,556,333,1000,667,333,1000,584,611,584,584,278,278,500,500,350,556,1000,333,1000,556,333,944,584,500,667,584,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,584,722,778,778,778,778,778,584,778,722,722,722,722,667,584,584,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,584];
-var WAV={};
-(function(){var i;for(i=32;i<127;i++)WAV[String.fromCharCode(i)]=i;
- var A={"\u00e0":224,"\u00e1":225,"\u00e2":226,"\u00e3":227,"\u00e4":228,"\u00e5":229,"\u00e6":230,"\u00e7":231,
- "\u00e8":232,"\u00e9":233,"\u00ea":234,"\u00eb":235,"\u00ec":236,"\u00ed":237,"\u00ee":238,"\u00ef":239,
- "\u00f0":240,"\u00f1":241,"\u00f2":242,"\u00f3":243,"\u00f4":244,"\u00f5":245,"\u00f6":246,
- "\u00f9":249,"\u00fa":250,"\u00fb":251,"\u00fc":252,"\u00ff":255,
- "\u00c0":192,"\u00c1":193,"\u00c2":194,"\u00c3":195,"\u00c4":196,"\u00c5":197,"\u00c6":198,"\u00c7":199,
- "\u00c8":200,"\u00c9":201,"\u00ca":202,"\u00cb":203,"\u00cc":204,"\u00cd":205,"\u00ce":206,"\u00cf":207,
- "\u00d2":210,"\u00d3":211,"\u00d4":212,"\u00d5":213,"\u00d6":214,
- "\u00d9":217,"\u00da":218,"\u00db":219,"\u00dc":220,"\u00df":223,
- "\u0152":156,"\u0153":158,"\u00ab":171,"\u00bb":187,"\u00a9":169,"\u00ae":174,"\u00b0":176,"\u20ac":128,"\u00a1":161,"\u00bf":191,"\u00a4":164};
- var k;for(k in A)WAV[k]=A[k];
-})();
-function waText(s){s=String(s==null?"":s);
- s=s.replace(/\u2019|\u2018/g,"'").replace(/\u201c|\u201d/g,"").replace(/\u2013|\u2014/g,"-").replace(/\u00b7/g,"").replace(/\u00d7/g,"x").replace(/[\u202f\u2009\u00a0]/g," ");
- return s;}
-function waW(s,bold){s=waText(s);var w=0,i,b;for(i=0;i<s.length;i++){b=WAV[s.charAt(i)];if(b===undefined)b=63;w+=(bold?HELVBW:HELVW)[b-32];}return w;}
-function waWrap(s,size,bold,maxw){s=waText(s);var out=[],cur="",curw=0,i;
- var spw=waW(" ",bold)/1000*size,words=s.split(" ");
- for(i=0;i<words.length;i++){var w=words[i],ww=waW(w,bold)/1000*size;
-  if(cur===""||(curw+spw+ww)<=maxw){if(cur!==""){cur+=" ";curw+=spw;}cur+=w;curw+=ww;}
-  else{out.push(cur);cur=w;curw=ww;}}
- if(cur!==""||out.length===0)out.push(cur);
- return out;}
-function waEnc(arr,txt){txt=waText(txt);arr.push(40);var i,b;
- for(i=0;i<txt.length;i++){b=WAV[txt.charAt(i)];if(b===undefined)b=63;if(b===40||b===41||b===92)arr.push(92);arr.push(b);}
- arr.push(41);}
-function b64d(s){var T="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
- s=String(s).replace(/[^A-Za-z0-9+\/]/g,"");
- var o=[],i,n=s.length;
- function v(c){return T.indexOf(c);}
- for(i=0;i+4<=n;i+=4){var a=v(s.charAt(i)),b=v(s.charAt(i+1)),c=v(s.charAt(i+2)),d=v(s.charAt(i+3));
-  o.push((a<<2)|(b>>4));o.push(((b&15)<<4)|(c>>2));o.push(((c&3)<<6)|d);}
- if(i+2<=n){var a=v(s.charAt(i)),b=v(s.charAt(i+1)),c=i+2<n?v(s.charAt(i+2)):0;
-  o.push((a<<2)|(b>>4));if(c!==0)o.push(((b&15)<<4)|(c>>2));}
- return o;}
-function dlBlob(data,mime,nom){try{
- var bb=new Blob([data],{type:mime});
- var url=URL.createObjectURL(bb);
- var a=document.createElement("a");a.href=url;a.download=nom;a.style.display="none";document.body.appendChild(a);a.click();
- setTimeout(function(){try{document.body.removeChild(a)}catch(e){}try{URL.revokeObjectURL(url)}catch(e2){}},1000);
- return true;}catch(e){boAlert("Export impossible dans ce contexte : copie le texte depuis cette fen\u00eatre.");return false;}}
-function mtNom(objet){return (String(objet||"").replace(/[^A-Za-z0-9 .()\u00c0-\u017f-]/g," ").replace(/ +/g," ").trim().substring(0,80))||"mail";}
-/* Generateur PDF sobre (A4 : objet, destinataires, corps, pagination) */
-function mtPDFDoc(dest,cc,objet,corps){
- var PGW=595.25,PGH=842,X0=71,XR=524.5,BW=XR-X0,LIM=741,TOP1=76,TOPN=70;
- function n2(v){return Math.round(v*100)/100;}
- var pages=[],cur=null,top=0;
- function put(s){var i;for(i=0;i<s.length;i++)cur.push(s.charCodeAt(i)&255);}
- function txt(x,base,s,size,bold,colr){put("BT /"+(bold?"F2":"F1")+" "+size+" Tf "+colr+" rg "+n2(x)+" "+n2(PGH-base)+" Td ");waEnc(cur,s);put(" Tj ET\n");}
- function rect(x,pt,w,h,colr){var p=colr.split(" ");put(p[0]+" "+p[1]+" "+p[2]+" rg "+n2(x)+" "+n2(PGH-pt-h)+" "+n2(w)+" "+n2(h)+" re f\n");}
- var LNTC="0.15 0.15 0.15",CORPSC="0.133 0.133 0.133";
- function furniture(){txt(291.2,795,String(pages.length),9,false,"0.302 0.302 0.302");}
- function newPage(){cur=[];pages.push(cur);top=pages.length===1?TOP1:TOPN;furniture();}
- function para(s,size,bold,colr,pitch){var lines=waWrap(s,size,bold,BW),i;
-  for(i=0;i<lines.length;i++){if(top>LIM)newPage();txt(X0,top,lines[i],size,bold,colr);top+=pitch;}}
- newPage();
- if(objet)para("Objet : "+objet,11.5,true,LNTC,15);
- if(dest)para("\u00c0 : "+dest,9.5,false,CORPSC,13);
- if(cc)para("Copie \u00e0 : "+cc,9.5,false,CORPSC,13);
- top+=5;rect(X0,top,BW,0.8,LNTC);top+=19;
- var paras=waText(corps).split(/\r?\n/),p;
- for(p=0;p<paras.length;p++){
-  if(paras[p]!==""){para(paras[p],10.5,false,CORPSC,15);}
-  else{if(top>LIM)newPage();top+=15;}}
- if(top>LIM-105)newPage();
- top+=14;
- put("q 195 0 0 85.1 "+n2((595.25-195)/2)+" "+n2(PGH-top-85.1)+" cm /Im1 Do Q\n");
-
- var buf=[],offs={};
- function pushb(s){var j;for(j=0;j<s.length;j++)buf.push(s.charCodeAt(j)&255);}
- function pusha(a){var j;for(j=0;j<a.length;j++)buf.push(a[j]);}
- function objb(id,body){offs[id]=buf.length;pushb(id+" 0 obj\n"+body+"\nendobj\n");} pushb("%PDF-1.4\n");
- var kids=[],i;
- for(i=0;i<pages.length;i++)kids.push((5+2*i)+" 0 R");
- objb(1,"<< /Type /Catalog /Pages 2 0 R >>");
- objb(2,"<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+pages.length+" >>");
- objb(3,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
- objb(4,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
- var sigid=7+2*(pages.length-1);
- for(i=0;i<pages.length;i++){
-  objb(5+2*i,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.25 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> "+(i===pages.length-1?"/XObject << /Im1 "+sigid+" 0 R >>":"")+" >> /Contents "+(6+2*i)+" 0 R >>");
-  var c=pages[i];
-  offs[6+2*i]=buf.length;pushb((6+2*i)+" 0 obj\n<< /Length "+c.length+" >>\nstream\n");pusha(c);pushb("\nendstream\nendobj\n");}
- offs[sigid]=buf.length;
- pushb(sigid+" 0 obj\n<< /Type /XObject /Subtype /Image /Width 314 /Height 137 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length "+(SIGJHEX.length+1)+" >>\nstream\n");pushb(SIGJHEX);pushb(">\nendstream\nendobj\n");
- var maxid=sigid,xr=buf.length;
- pushb("xref\n0 "+(maxid+1)+"\n0000000000 65535 f \n");
- for(i=1;i<=maxid;i++){var sn=String(offs[i]);while(sn.length<10)sn="0"+sn;pushb(sn+" 00000 n \n");}
- pushb("trailer\n<< /Size "+(maxid+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF\n");
- return buf;}
-function mtExportPDF(i){
- var t=TACHES[i];if(!t||!t.mail)return;
- var dest=document.getElementById("mtDest"),cc=document.getElementById("mtCc"),objet=document.getElementById("mtObjet"),corps=document.getElementById("mtCorps");
- if(!objet||!corps){boAlert("Fen\u00eatre invalide : r\u00e9ouvre la t\u00e2che.");return}
- var vdest=String(dest?dest.value:"").trim(),vcc=String(cc?cc.value:""),vobj=String(objet.value||"").trim(),vcorps=String(corps.value||"").trim();
- if(!vobj){boAlert("L'objet du mail est vide.");return}
- if(!vcorps){boAlert("Le corps du mail est vide.");return}
- mtSauver(i,{dest:vdest,cc:vcc,objet:vobj,corps:vcorps});
- dlBlob(new Uint8Array(mtPDFDoc(vdest,vcc,vobj,vcorps)),"application/pdf",mtNom(vobj)+".pdf");
- ouvrirMailTache(i);}
-function mtU8(s){var r=[],i;s=unescape(encodeURIComponent(String(s)));for(i=0;i<s.length;i++)r.push(s.charCodeAt(i)&255);return r;}
-function mtB64D(s){var T="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",o=[],i,v,b=0,n=0;for(i=0;i<s.length;i++){v=T.indexOf(s.charAt(i));if(v<0)continue;b=(b<<6)|v;n+=6;if(n>=8){n-=8;o.push((b>>n)&255);}}return o;}
-function mtCRC(b){var t=[],n,c,m,i,cr;for(n=0;n<256;n++){c=n;for(m=0;m<8;m++)c=((c&1)?(3988292384^(c>>>1)):(c>>>1))>>>0;t.push(c);}cr=4294967295;for(i=0;i<b.length;i++)cr=(t[(cr^b[i])&255]^(cr>>>8))>>>0;return (cr^4294967295)>>>0;}
-function mtZip(files){var out=[],cd=[],i,j,DT=[0,152,51,93];
- function u16(v){return [v&255,(v>>8)&255];}
- function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
- for(i=0;i<files.length;i++){var e=files[i],crc=mtCRC(e.d),o0=out.length,hd=[80,75,3,4].concat(u16(20),u16(0),u16(0),DT,u32(crc),u32(e.d.length),u32(e.d.length),u16(e.n.length),u16(0));
-  for(j=0;j<hd.length;j++)out.push(hd[j]&255);for(j=0;j<e.n.length;j++)out.push(e.n.charCodeAt(j)&255);for(j=0;j<e.d.length;j++)out.push(e.d[j]&255);
-  cd=cd.concat([80,75,1,2]).concat(u16(20),u16(20),u16(0),u16(0),DT,u32(crc),u32(e.d.length),u32(e.d.length),u16(e.n.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(o0));
-  for(j=0;j<e.n.length;j++)cd.push(e.n.charCodeAt(j)&255);}
- var cdo=out.length;for(j=0;j<cd.length;j++)out.push(cd[j]&255);
- var end=[80,75,5,6].concat(u16(0),u16(0),u16(files.length),u16(files.length),u32(cd.length),u32(cdo),u16(0));
- for(j=0;j<end.length;j++)out.push(end[j]&255);return out;}
-function mtXEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function mtExportWord(i){
- var t=TACHES[i];if(!t||!t.mail)return;
- var dest=document.getElementById("mtDest"),cc=document.getElementById("mtCc"),objet=document.getElementById("mtObjet"),corps=document.getElementById("mtCorps");
- if(!objet||!corps){boAlert("Fen\u00eatre invalide : r\u00e9ouvre la t\u00e2che.");return}
- var vdest=String(dest?dest.value:"").trim(),vcc=String(cc?cc.value:""),vobj=String(objet.value||"").trim(),vcorps=String(corps.value||"").trim();
- if(!vobj){boAlert("L'objet du mail est vide.");return}
- if(!vcorps){boAlert("Le corps du mail est vide.");return}
- mtSauver(i,{dest:vdest,cc:vcc,objet:vobj,corps:vcorps});
- var CX=231*9525,CY=101*9525;
- var NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14 wp14"';
- var pL=function(txt,sz,bd){return '<w:p><w:r><w:rPr>'+(bd?'<w:b/>':'')+'<w:sz w:val="'+sz+'"/><w:color w:val="222222"/></w:rPr><w:t xml:space="preserve">'+mtXEsc(txt)+'</w:t></w:r></w:p>';};
- var xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document '+NS+'><w:body>';
- xml+=pL("Objet : "+vobj,24,true);
- if(vdest)xml+=pL("\u00c0 : "+vdest,19,false);
- if(vcc)xml+=pL("Copie \u00e0 : "+vcc,19,false);
- xml+='<w:p/>';
- var paras=vcorps.replace(/\r/g,"").split("\n"),pi;
- for(pi=0;pi<paras.length;pi++){if(paras[pi]!=="")xml+='<w:p><w:r><w:rPr><w:sz w:val="22"/><w:color w:val="222222"/></w:rPr><w:t xml:space="preserve">'+mtXEsc(paras[pi])+'</w:t></w:r></w:p>';else xml+='<w:p/>';}
- xml+='<w:p/>';
- xml+='<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+CX+'" cy="'+CY+'"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="1" name="Signature L\'équipe Super Touch"/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="signature-tf-equipe.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+CX+'" cy="'+CY+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
- xml+='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
- var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
- var r0='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
- var r1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/></Relationships>';
- var bytes=mtZip([{n:"[Content_Types].xml",d:mtU8(ct)},{n:"_rels/.rels",d:mtU8(r0)},{n:"word/_rels/document.xml.rels",d:mtU8(r1)},{n:"word/document.xml",d:mtU8(xml)},{n:"word/media/image1.png",d:mtB64D(String(SIGB64))}]);
- dlBlob(new Uint8Array(bytes),"application/vnd.openxmlformats-officedocument.wordprocessingml.document",mtNom(vobj)+".docx");
- ouvrirMailTache(i);
-}
-function mtOutlook(i){
- var t=TACHES[i];if(!t||!t.mail)return;
- var dest=document.getElementById("mtDest"),cc=document.getElementById("mtCc"),objet=document.getElementById("mtObjet"),corps=document.getElementById("mtCorps");
- if(!dest||!objet||!corps){boAlert("Fen\u00eatre invalide : r\u00e9ouvre la t\u00e2che.");return}
- var vdest=String(dest.value||"").trim(),vcc=String(cc?cc.value:""),vobj=String(objet.value||"").trim(),vcorps=String(corps.value||"").trim();
- if(!vdest||vdest.indexOf("@")<0){boAlert("Renseigne un destinataire valide.");return}
- if(!vobj){boAlert("L'objet du mail est vide.");return}
- if(!vcorps){boAlert("Le corps du mail est vide.");return}
- mtSauver(i,{dest:vdest,cc:vcc,objet:vobj,corps:vcorps});
- var vmention=vcorps+"\r\n\r\n-- \r\nL'équipe Super Touch\r\nTouch France";
- var url='mailto:'+encodeURIComponent(vdest)+'?subject='+encodeURIComponent(vobj)+(vcc?'&cc='+encodeURIComponent(vcc):'')+'&body='+encodeURIComponent(vmention.replace(/\r?\n/g,"\r\n"));
- var a=document.createElement("a");a.href=url;a.style.display="none";document.body.appendChild(a);a.click();
- ouvrirMailTache(i);}
 </script>
 </body>
 </html>

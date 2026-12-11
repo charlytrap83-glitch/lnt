@@ -13,12 +13,207 @@
     {
       "id": "1APZI_6tKBmq-53NqCuSo1ThTZSGxQfhC",
       "chemin": "docs/crm.html",
-      "sha256": "cb26800dd9eca7e3bd9efec678bd8cebd57a7bac2471c385224cb21fd9bbe7b3"
+      "sha256": "ad45e7625851e10da8d352d844e2bf5a9f3cd1364c975fac88667eaaa5b09b3d"
     },
     {
       "id": "1y0Y7zOPL0xoZwbqWE0C8hzPoBgmdh04B",
       "chemin": "docs/depot.html",
       "sha256": "70eda3b38f74a807cd1c41004ec8165fbafaffb86a7d6b289ed5d962a5ed0166"
+    },
+    {
+      "id": "1hISp_wCyEa3YLvenzfpHokxgyG0Ju6nm",
+      "chemin": "veille/.dockerignore",
+      "sha256": "1b7aaf06ae3bffd5b50d068f587bfe15b7461e4539bb38a78ded15721b6ad276"
+    },
+    {
+      "id": "1oaOwRSlQCCI2f4gjlWVPfiI-KYXhbNam",
+      "chemin": "veille/.python-version",
+      "sha256": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135"
+    },
+    {
+      "id": "1wNYZaN5zsXJajldQEbOqA9x_MjzGnVqJ",
+      "chemin": "veille/mistral.json",
+      "sha256": "3507b8b45c1dd32f8aa7a896631143c02bf3118a77a23ac946ad473447bbe6c2"
+    },
+    {
+      "id": "1GKLGLJAI1KE6PsEMyh_KiU7jQKjpU9Pp",
+      "chemin": "veille/pyproject.toml",
+      "sha256": "51f5b3a7d8c79511b037a5cae8d9142a8cf143e626504500a0a847c53722e2ec"
+    },
+    {
+      "id": "1R9EEiD2nbwCTmWtdui2ZPZv9I5Kael3l",
+      "chemin": "veille/README.md",
+      "sha256": "24245b751b8c487d83d12ef3da522c86e3459c3565157c394b68d7547b4a1c85"
+    },
+    {
+      "id": "1Izq8XDuMsvl7uf82amsNDJH9rW9g9og4",
+      "chemin": "veille/deploy/docker/Dockerfile.worker",
+      "sha256": "6b7b64e34cd240849ad4afa87789161f7bfabc174218782dad64a6a4dfca7b44"
+    },
+    {
+      "id": "1R0gMGOoC4dvFbCtgpJeqT-JaI7ZrPvBK",
+      "chemin": "veille/deploy/docker/worker-packages/install.sh",
+      "sha256": "bcb26f2a60522d9821eb0f15f633a290b0f80ad6423341a8c6ad67d0c55a7b37"
+    },
+    {
+      "id": "1VTKfo8kDQAAQxuYTb7VicKUrk2HsL4kf",
+      "chemin": "veille/tools/uv.sh",
+      "sha256": "043f3f09283f65e97e126646702f596b4f3aee221b37465db2f19fddc098471f"
+    },
+    {
+      "id": "1vo8lQQ6jN_fz_bLOwc_fXpBCQpTVMbjG",
+      "chemin": "veille/apps/worker/pyproject.toml",
+      "sha256": "37503cab8ac62d6de8c5f9271cd5a98ec9d91d708039ce337c3efada3f8ef16b"
+    },
+    {
+      "id": "1mWV6hDsrM4m0BvEHzJbGSu1i0Va2YwY1",
+      "chemin": "veille/apps/worker/project.json",
+      "sha256": "ed22884b8cedc7cacfa70bb795cfa621ac8e88a74e1d85de42b2449ffc8b0e34"
+    },
+    {
+      "id": "1d7jfwwwiGysquv0EYALiHmmIysXRbX_P",
+      "chemin": "veille/apps/worker/src/worker/__init__.py",
+      "sha256": "2e04f4e50d07434e1f84621268d04df653d38f452d9ffc6668c8fb3ae4fe3142"
+    },
+    {
+      "id": "1Kxry5Y4LLenJnJOSigt8hW6QPlCN0tLp",
+      "chemin": "veille/apps/worker/src/worker/entrypoints/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "1oMoK9Mq-mSG5RDgLhSv57G-7NisV3j3E",
+      "chemin": "veille/apps/worker/src/worker/entrypoints/dev.py",
+      "sha256": "cd8730e4809a208065da5362e4ebc78312f8016552dd29b54bc6890bbff9e270"
+    },
+    {
+      "id": "1T0DodIuTZY9JdJtPdnyuKl919mz6U6hL",
+      "chemin": "veille/apps/worker/src/worker/entrypoints/worker.py",
+      "sha256": "b2081c5c6f083883d612967fdd7b4cdec6dba9e28b1a16a7b35598179382d3f0"
+    },
+    {
+      "id": "1yuHwOiKQG0KiLOqzMtU87ObliuFCrwPV",
+      "chemin": "veille/apps/worker/src/worker/workflows/__init__.py",
+      "sha256": "1a2e8af42f3dd679267094a8836c578a5136a662272de3f549c0999ed4bb2340"
+    },
+    {
+      "id": "1VaK5DTQcE36KpQdLHo5XgAUD59YfQw3k",
+      "chemin": "veille/apps/worker/src/worker/workflows/fetch_logos.py",
+      "sha256": "70b85ca7c061397a72daa4ebfef00f4bb81e70bd18cffa78ea85dffec5f9b428"
+    },
+    {
+      "id": "15HidXoBNqqh6AHpQo0kBK1p20lUZliiT",
+      "chemin": "veille/apps/worker/src/worker/workflows/veille_imap.py",
+      "sha256": "42ba410aea33f537c15187126449e064162d961ed6b3c7740b594fc58e200b1b"
+    },
+    {
+      "id": "19lc8fqBHFKWd_uKXQRnEgRH3kyjhXl0J",
+      "chemin": "veille/packages/py/cli/pyproject.toml",
+      "sha256": "f6944acbfed83f2ff952d5a61b56b5b2cfdf5bafc9bec5ebcd8681e06381c608"
+    },
+    {
+      "id": "1jRRgmEYDslpwc0ogGsc_VJXgHLJjuaeJ",
+      "chemin": "veille/packages/py/cli/src/cli/__init__.py",
+      "sha256": "2927cc940a2821b3e86740cac36ec72f13ff9ba28944f47459d554175b16dbba"
+    },
+    {
+      "id": "1LwD6aVcHsXo2pkH0F09zIu1BDmRYhfHU",
+      "chemin": "veille/packages/py/cli/src/cli/__main__.py",
+      "sha256": "66cbc5faac41bafe42b593c8f5640f343374d91a813e49cdbf8267b75738d2bc"
+    },
+    {
+      "id": "1kWM2ZJkBchMUaFm1zRpeJrgCr-mFpVK0",
+      "chemin": "veille/packages/py/cli/src/cli/main.py",
+      "sha256": "c94e3f1a5850add9b8ae54c7017a7d942cd0f2924199715bff1d385639e44d50"
+    },
+    {
+      "id": "1-Gjv5B2TiuBdrptLXjCkFMoIhPPXZETK",
+      "chemin": "veille/packages/py/cli/src/cli/commands/__init__.py",
+      "sha256": "3b2514c9c2be902576adcdb1a4632717c71fa171885535b94dac9618a6c3a60a"
+    },
+    {
+      "id": "1G81uRhNAfFqFSW-A1pR0MSXgqPQb8SRy",
+      "chemin": "veille/packages/py/env/pyproject.toml",
+      "sha256": "2cd5c813bf8e241cee3a8eef4fba7625d45b4e1cb9f28cf157769feb4beec501"
+    },
+    {
+      "id": "18d3ikexPyWOQ8sbD11PRg1s-DSX2ZA2l",
+      "chemin": "veille/packages/py/env/src/env/__init__.py",
+      "sha256": "abb3dee19cbe5cc94ed138ebbf596cd71314603810a96af9ba28c7b425aae38b"
+    },
+    {
+      "id": "15pT8CZ3X79PWlGCxO8CQ3jF8K4Ybzqjs",
+      "chemin": "veille/packages/py/env/src/env/_base.py",
+      "sha256": "b89964f67cf64c7806e3acc1d38986c18251613045d427e23c1557458d6a370c"
+    },
+    {
+      "id": "1Li9n9MB-mEzIxEHUphoLnGwdUBD1h61T",
+      "chemin": "veille/packages/py/env/src/env/_mistral_secrets.py",
+      "sha256": "99a579646bd660407a89054ab30fbf19bc80bdcb3dd32e3edc4f597feb03c3dd"
+    },
+    {
+      "id": "1LN0YQIuhXLLfhkA0OnNaPBYPZpTwHaq-",
+      "chemin": "veille/packages/py/env/src/env/app.py",
+      "sha256": "4579ed8e87fe69b01839ed5a97e64ccfefd94f2ae754053ef40e1717c7bf2736"
+    },
+    {
+      "id": "1eyJDidAdYIetMAyI0qj-YIFRw9AGB3Gx",
+      "chemin": "veille/packages/py/env/src/env/gateway.py",
+      "sha256": "fabc791fb8105eca25baecaeb7b019e1446ae7214a79eef55a3104726b197afe"
+    },
+    {
+      "id": "17V06_7XWidzGMs2lRKxwwuE0pV3eQgmA",
+      "chemin": "veille/packages/py/env/src/env/logging.py",
+      "sha256": "99e1c457898f97791c7d7e245c73d39a6f077416412a0aa4990156daf54bce80"
+    },
+    {
+      "id": "16aqNRv57XtfIXgRCyPwg7YIMCvf_SIM5",
+      "chemin": "veille/packages/py/env/src/env/mistral.py",
+      "sha256": "21e8b5aae86ac6a1ae871d7fc232d2d6f741b40f769d9578136ad051537b6b99"
+    },
+    {
+      "id": "1oFjDIdIv9pFnUfmlxKnyJmtjtM89hF-G",
+      "chemin": "veille/packages/py/env/src/env/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "1t3ohfquwHxDZSevEnaSW8DWGQBkyuzpb",
+      "chemin": "veille/packages/py/env/src/env/telemetry.py",
+      "sha256": "f99833601f70ee8c36fe26df7ad4c450cea41df0e77f49081736ca8022310bbe"
+    },
+    {
+      "id": "1y4Zy9dLU_88UUwJNfjB1TwpPPelxgJpL",
+      "chemin": "veille/packages/py/env/src/env/workflows.py",
+      "sha256": "bf8c55abe16dcdbaca298c40b6fd9dfa9ebb0c50b7f7401cb9d8a92ef50b0818"
+    },
+    {
+      "id": "1oxvngogzcAmIKzEoK-bfW74VCXTfD2aR",
+      "chemin": "veille/packages/py/utils/pyproject.toml",
+      "sha256": "3a3bb5b7ab7d462ebe3f9106b368af0498093ab592ce2c1deeb2eec8168acb63"
+    },
+    {
+      "id": "1X5GQVmrygQ0iBJLAEU7wBlAILQFd99Js",
+      "chemin": "veille/packages/py/utils/src/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "1CQNlluAGAHH_fAbe3IVs4LmWkrlrOfCH",
+      "chemin": "veille/packages/py/utils/src/utils/logging.py",
+      "sha256": "a255e812e3945a1c63d0ccda695ef81e764393b4900cd2c13477e30b26296ead"
+    },
+    {
+      "id": "1bF85r0N2DCjf9NhrcuzZIDGRnLtHH9ce",
+      "chemin": "veille/packages/py/utils/src/utils/mistral.py",
+      "sha256": "907da78c566e31f0b1e981f3c80b063aff0b3ba5672741a5ac529472689ec1db"
+    },
+    {
+      "id": "1PyhOBJBIeNYdxgoWHHD5QCap1HZjroRW",
+      "chemin": "veille/packages/py/utils/src/utils/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "1FC9rP-7_Rlm7n3Lx9hzXVIvIfBTHBS_J",
+      "chemin": "veille/packages/py/utils/src/utils/telemetry.py",
+      "sha256": "4c88a95eb6df2c33798ec2e44d761cd27bec00111637672ad305a578c765929d"
     }
   ]
 }
