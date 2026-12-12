@@ -290,6 +290,18 @@ header.top .lgo.stb:hover{box-shadow:0 0 0 2px var(--bleu2);transform:translateY
 .cand .ent img{height:44px;width:44px;object-fit:contain;background:#fff;border-radius:9px;padding:3px;border:1px solid var(--ligne)}
 .cand .ent .nm{font-size:15.5px;font-weight:800;color:var(--bleu)}
 .cand .ent .dr{margin-left:auto}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:14px}
+.ctuile{border:1px solid var(--ligne);border-radius:12px;padding:12px 13px;background:var(--carte);cursor:pointer;transition:box-shadow .15s ease,transform .15s ease}
+.ctuile:hover{box-shadow:0 2px 10px rgba(15,36,62,.10);transform:translateY(-1px)}
+.ctuile.ouverte{border-color:var(--bleu2);box-shadow:0 2px 10px rgba(15,36,62,.10)}
+.ctuile.ctu-att{box-shadow:inset 3px 0 0 var(--orange)}
+.ctuile .tent{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ctuile .tent img{height:38px;width:38px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;border:1px solid var(--ligne);flex:none}
+.ctuile .tnm{font-size:14px;font-weight:800;color:var(--bleu);line-height:1.25}
+.ctuile .tin{font-size:12px;color:var(--gris)}
+.ctuile .tchips,.ctuile .tnots{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.ctuile .tgo{font-size:12px;color:var(--gris);margin-top:2px}
+.candplein{grid-column:1/-1}
 .cand .ctc{background:var(--bleu3);border-radius:9px;padding:9px 12px;font-size:13px;margin:8px 0;display:flex;gap:20px;flex-wrap:wrap}
 .cand .ctc .k{font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.4px}
 .cand .ctc b{display:block;font-size:13.5px;color:var(--texte)}
@@ -491,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-12T12:15";
+var VERSION="2026-12-12T13:45";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -709,51 +721,51 @@ journal:[
 
 /* ===== Candidatures de participation des équipes (sujet distinct de l'organisation) ===== */
 var PART=[
-{club:"Marseille Touch Rugby",logoId:"mrs",date:"9 sept. 2026",contact:"Damien (président)",tel:"06 83 53 56 60",mail:"marseilletouchrugby@gmail.com",
+{club:"Marseille Touch Rugby",logoId:"mrs",date:"9 sept. 2026",cats:["MXO","MO"],not:["Nouveau club"],contact:"Damien (président)",tel:"06 83 53 56 60",mail:"marseilletouchrugby@gmail.com",
 equipes:"Mixte Open (priorité) et Men Open",st:"En cours de traitement",actEtat:"att",
 detail:"Candidature reçue par mail : le club se positionne sur deux catégories en priorisant le Mixte Open, la seconde étant le Men Open. Le club se dit prêt à passer un cap et souhaite participer si une ouverture à de nouveaux participants est créée ; il demande des informations sur le futur format du Super Touch, les conditions d'éligibilité et les éléments à fournir à la LNT pour créer un dossier. Le statut vis-à-vis du Super Touch est dimensionnant pour la gestion de leur saison sportive : le club demande un délai de retour. Disponible par écrit ou par téléphone.",
 action:"Répondre : confirmer la réception de la candidature (Mixte Open prioritaire, Men Open), donner les informations sur le format, les conditions d'éligibilité et la démarche de dossier ; indiquer au club quand il peut attendre un retour."},
-{club:"Cartouch Aurillac",logoId:"aur",date:"2 oct. 2026",contact:"Julien Vedreine",tel:"",mail:"cartouchaurillac@gmail.com",dif:["cartouchaurillac@gmail.com", "jvedreine@hotmail.com"],
+{club:"Cartouch Aurillac",logoId:"aur",date:"2 oct. 2026",cats:["Mixte"],not:["Classée en Men","Nouvelle équipe en Mixte"],contact:"Julien Vedreine",tel:"",mail:"cartouchaurillac@gmail.com",dif:["cartouchaurillac@gmail.com", "jvedreine@hotmail.com"],
 equipes:"Mixte (en plus de l'équipe Men déjà engagée en Nationale 2)",st:"En cours de traitement",actEtat:"ok",
 detail:"Beaucoup de nouvelles licenciées cette saison : le club souhaite développer une équipe mixte et demande la possibilité de l'inscrire au Super Touch 2027. Si les divisions sont saturées fin décembre, suggère la création d'une nouvelle division, comme cela s'est produit l'année dernière en Men avec la Nationale 2.",
 action:"Accusé de réception envoyé automatiquement le 6 nov. 10h00 (texte type LNT, signature Touch France, LNT en copie). La LNT reviendra vers le club pour la suite (inscription de l'équipe mixte, division ou création)."},
-{club:"Les Braillards (BRUT TOUCH 075002)",logoId:"brl",date:"5 nov. 2026",contact:"Claire Sergent",tel:"",mail:"claire.sergent01@gmail.com",dif:["barbariansrut@gmail.com", "antoinemaisons@gmail.com"],
+{club:"Les Braillards (BRUT TOUCH 075002)",logoId:"brl",date:"5 nov. 2026",cats:["Mixte","Men","Women"],not:["Classées en Mixte et Men","Nouvelle équipe en Women"],contact:"Claire Sergent",tel:"",mail:"claire.sergent01@gmail.com",dif:["barbariansrut@gmail.com", "antoinemaisons@gmail.com"],
 equipes:"Mixte, Men et Women",st:"En cours de traitement",actEtat:"ok",
 detail:"L'équipe des Braillards, affiliée au club BRUT TOUCH, a déjà participé au Super Touch 2026 avec une équipe mixte et une équipe Men. Elle souhaite s'inscrire au Super Touch 2027 avec trois équipes (Mixte, Men, Women) et demande la démarche à suivre pour remplir le dossier d'inscription.",
 action:"Accusé de réception envoyé automatiquement le 6 nov. 10h00 (texte type LNT, signature Touch France, LNT en copie). La LNT reviendra vers le club avec la démarche d'inscription pour les trois équipes."},
-{club:"Jacou Touch Montpellier",logoId:"jacou",date:"3 déc. 2026",contact:"Jacou Touch Montpellier (club)",tel:"non communiqué",mail:"jacoutouchmontpellier@gmail.com",dif:["jacoutouchmontpellier@gmail.com", "jbrebion@gmail.com"],
+{club:"Jacou Touch Montpellier",logoId:"jacou",date:"3 déc. 2026",cats:["Mixte","Hommes"],not:["Classée en Mixte","Nouvelle équipe en Hommes"],contact:"Jacou Touch Montpellier (club)",tel:"non communiqué",mail:"jacoutouchmontpellier@gmail.com",dif:["jacoutouchmontpellier@gmail.com", "jbrebion@gmail.com"],
 equipes:"Mixte et Homme",st:"En cours de traitement",actEtat:"att",
 detail:"Candidature du 24 nov. (relayée par Cyril Faignot, LNT : une équipe au SuperTouch mixte 2026-2027, prix et RIB demandés), complétée le 3 déc. à 19h21 par un mail direct du club : inscription d'une équipe mixte et d'une équipe homme au Super Touch 2027, avec demande de confirmation que le formulaire joint au courrier du 3 déc. ne concerne que l'inscription des joueuses.",
 action:"Brouillon de réponse déposé le 4 déc. dans la tâche dédiée (confirmation des deux inscriptions, réponse sur le formulaire des joueuses, suite pour le prix et le RIB) : à relire par Charles, envoi depuis supertouch@touchfrance.fr uniquement après son accord."},
-{club:"ASUL Touch Rugby",logoId:"asul",date:"25 nov. 2026",contact:"Solène Chaffaix (présidente)",tel:"07 84 75 98 95",mail:"touchrugbylyon@gmail.com",dif:["axelle.singeot@live.fr", "touchrugbylyon@gmail.com"],
+{club:"ASUL Touch Rugby",logoId:"asul",date:"25 nov. 2026",cats:["Mixte","Hommes","Femmes"],not:["Classées"],contact:"Solène Chaffaix (présidente)",tel:"07 84 75 98 95",mail:"touchrugbylyon@gmail.com",dif:["axelle.singeot@live.fr", "touchrugbylyon@gmail.com"],
 equipes:"Mixte, Hommes et Femmes",st:"En cours de traitement",actEtat:"att",
 detail:"Candidature du 25 nov. à 17h14, relayée pour info par Cyril Faignot (LNT) à 17h15 : l'ASUL Touch Rugby (anciennement RC Lyon Touch) souhaite inscrire 3 équipes au SuperTouch pour la saison 2026-2027 (1 Mixte, 1 Hommes, 1 Femmes) et demande s'il y a des documents particuliers à fournir pour l'inscription. Relance reçue le 3 déc. à 13h27 : le club demande confirmation de bonne réception de sa demande d'inscription. Formulaire d'inscription des joueuses reçu le 7 déc. à 19h51 : 19 joueuses avec le statut compétition et 6 joueuses avec le statut loisir. Le même formulaire a également été déposé le 8 déc. sur la page publique de dépôt de l'Espace LNT (dossier Depots clubs ST 2027, sous-dossier Formulaires des joueuses).",
 action:"Réponse adaptée à préparer en priorité (confirmation de réception, documents à fournir, démarche d'inscription, prise en compte du formulaire des joueuses) et à soumettre à Charles avant tout envoi : candidature arrivée via la LNT, accusé automatique non applicable, le club a relancé le 3 déc. à 13h27 puis transmis son formulaire le 7 déc. à 19h51."},
-{club:"USAR Touch (Ratafia)",logoId:"usar",date:"29 nov. 2026",contact:"Ludovic Beziel",tel:"non communiqué",mail:"ludovic.beziel@acignerugby.fr",dif:["jlenezet@gmail.com", "contact@acignerugby.fr"],
+{club:"USAR Touch (Ratafia)",logoId:"usar",date:"29 nov. 2026",cats:["Hommes élite","Mixte National"],not:["Classée en Hommes élite","Mixte : maintien à trancher"],contact:"Ludovic Beziel",tel:"non communiqué",mail:"ludovic.beziel@acignerugby.fr",dif:["jlenezet@gmail.com", "contact@acignerugby.fr"],
 equipes:"Hommes (élite) et Mixte (National)",st:"Candidat à la participation",actEtat:"att",
 detail:"Candidature directe du club reçue le 29 nov. à 23h42, en réponse au communiqué dates et lieux envoyé par Cyril Faignot (LNT) aux présidents le 4 nov. : l'USAR (Acigné, Ille-et-Vilaine) confirme son intérêt pour le Super Touch et demande la prise en compte de l'inscription de son équipe Hommes en élite et de sa participation en National avec son équipe Mixte, malgré l'avant-dernière place de la saison dernière, le club estimant pouvoir présenter une équipe plus compétitive cette année.",
 action:"Décision du directeur (2 déc., transmise par Charles) : pas de réponse individuelle au club, le mail de relance à tous les présidents (tâche « Relance des présidents de clubs », liste-des-presidents@touchfrance.fr, LNT en copie) fera office de réponse. L'USAR est listé comme candidat à la participation (Hommes en élite, Mixte en National), prise en compte confirmée par la LNT dans le fil le 2 déc. à 16h46. Le mail de relance a été envoyé par Charles le 3 déc. à 8h36 à tous les présidents (liste-des-presidents@touchfrance.fr, LNT et Titouan Marsan en copie, courrier officiel des candidatures en pièce jointe) : il fait office de réponse à la candidature, conformément à la décision du directeur. Point du 11 déc. : le classement final 25/26 publié sur le site de Touch France (onglet Super Touch) confirme l'avant-dernière place de l'équipe Mixte, en zone de descente (3 descentes en Nationale mixte, dont Salanque) ; le club demande son maintien en National avec une équipe annoncée plus compétitive : candidature à traiter au même titre que celle du Turones, maintien ou descente à trancher par la LNT."},
-{club:"Milly Touch Val's",logoId:"milly",date:"3 déc. 2026",contact:"Matteo Cantarel (secrétaire)",tel:"non communiqué",mail:"millytouchvals@gmail.com",dif:["millytouchvals@gmail.com", "olivier.viezzi@gmail.com", "matteo.cantarel@gmail.com"],
+{club:"Milly Touch Val's",logoId:"milly",date:"3 déc. 2026",cats:["MO","MXO"],not:["Classée en Men","Nouvelle équipe en MXO"],contact:"Matteo Cantarel (secrétaire)",tel:"non communiqué",mail:"millytouchvals@gmail.com",dif:["millytouchvals@gmail.com", "olivier.viezzi@gmail.com", "matteo.cantarel@gmail.com"],
 equipes:"Men’s Open (MO) et Mixed Open (MXO)",st:"En cours de traitement",actEtat:"att",
 detail:"Candidature reçue le 3 déc. à 11h30 en réponse au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le club, déjà participant au Super Touch, confirme sa participation de nouveau en Men’s Open (MO) et souhaite inscrire une équipe supplémentaire en Mixed Open (MXO). Il demande s'il faut renvoyer l'intégralité des diplômes entraîneur et arbitre et si les licences des joueurs sont nécessaires.",
 action:"Réponse adaptée à préparer (confirmation des deux engagements, diplômes entraîneur et arbitre à renvoyer ou non, licences des joueurs) et à soumettre à Charles avant tout envoi : pas d'accusé automatique, le mail est une réponse dans le fil de la relance aux présidents."},
-{club:"Hurricanes Paris-Châtillon",logoId:"hurricanes",date:"3 déc. 2026",contact:"Anne-Blanche Bourcier",tel:"06 59 51 02 16",mail:"ab.bourcier@gmail.com",dif:["cdr.touch.staff@gmail.com", "ab.bourcier@gmail.com"],
+{club:"Hurricanes Paris-Châtillon",logoId:"hurricanes",date:"3 déc. 2026",cats:["Mixte élite","Mixte National","WO élite","MO élite"],not:["Classées"],contact:"Anne-Blanche Bourcier",tel:"06 59 51 02 16",mail:"ab.bourcier@gmail.com",dif:["cdr.touch.staff@gmail.com", "ab.bourcier@gmail.com"],
 equipes:"Mixte élite, Mixte National, Women Open élite (WO) et Men’s Open élite (MO)",st:"En cours de traitement",actEtat:"att",
 detail:"Candidature reçue le 3 déc. à 11h51 d'Anne-Blanche Bourcier, en réponse au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le club Hurricanes (Paris-Châtillon, déjà participant au Super Touch) confirme son inscription pour les mêmes équipes que la saison précédente, soit quatre équipes : Mixte élite, Mixte National, Women Open élite (WO) et Men’s Open élite (MO). Il demande la confirmation des inscriptions de chaque équipe afin de procéder au paiement.",
 action:"Réponse adaptée à préparer (confirmation des inscriptions des quatre équipes et démarche de paiement) et à soumettre à Charles avant tout envoi : pas d'accusé automatique, le mail est une réponse dans le fil de la relance aux présidents."},
-{club:"Baiona Touch",logoId:"baiona",date:"7 déc. 2026",contact:"Baiona Touch (club)",tel:"non communiqué",mail:"baionatouch@gmail.com",dif:["baionatouch@gmail.com", "clempecast64@gmail.com"],
+{club:"Baiona Touch",logoId:"baiona",date:"7 déc. 2026",cats:["Mixte","Hommes","Femmes"],not:["Classées en Mixte et Hommes","Nouvelle équipe en Femmes"],contact:"Baiona Touch (club)",tel:"non communiqué",mail:"baionatouch@gmail.com",dif:["baionatouch@gmail.com", "clempecast64@gmail.com"],
 equipes:"Mixte, Hommes et Femmes (entente avec Bordeaux Touch, sous réserve)",st:"En cours de traitement",actEtat:"att",
 detail:"Candidature reçue le 7 déc. à 10h03 en réponse au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le Baiona Touch souhaite inscrire trois équipes au Super Touch 2027, une équipe Mixte, une équipe Hommes et une équipe Femmes, cette dernière en entente avec Bordeaux Touch, sous réserve de confirmation de l'entente.",
 action:"Brouillon de réponse déposé le 7 déc. dans la tâche dédiée (confirmation des trois engagements, validation de l'entente Femmes avec Bordeaux Touch, marche à suivre) : à relire par Charles, envoi depuis supertouch@touchfrance.fr uniquement après son accord."},
-{club:"Turones Tours Touch",logoId:"turones",date:"10 déc. 2026",contact:"Pierre-Henri (club)",tel:"non communiqué",mail:"turones.tours.touch@gmail.com",dif:["turones.tours.touch@gmail.com", "payet.annabelle2@gmail.com"],
+{club:"Turones Tours Touch",logoId:"turones",date:"10 déc. 2026",cats:["À confirmer"],not:["Classée"],contact:"Pierre-Henri (club)",tel:"non communiqué",mail:"turones.tours.touch@gmail.com",dif:["turones.tours.touch@gmail.com", "payet.annabelle2@gmail.com"],
 equipes:"équipes à confirmer (relance du 10 déc.)",st:"En cours de traitement",actEtat:"att",
 detail:"Relance reçue le 10 déc. à 20h59 par la LNT et transférée par Cyril Faignot le 11 déc. à 15h32 : le Turones Tours Touch (classé 14e en Mixte Nationale au brassage, place réservée jusqu'au 31 décembre) demande la confirmation de l'inscription de ses équipes. Cyril a répondu au club le 11 déc. à 15h33 avoir transmis à Charles, l'équipe reviendra dans les meilleurs délais.",
 action:"Réponse au club faite par Charles (mail envoyé). La candidature reste à traiter : le classement final 25/26 publié sur le site de Touch France (onglet Super Touch) liste 3 descentes en Nationale mixte, dont Salanque ; le Turones (14e) doit-il être considéré comme en descente ou maintenu ? Question listée par Charles, à trancher par la LNT ; la confirmation des inscriptions du club suivra cette décision."},
-{club:"RT Tullins",logoId:"rttullins",date:"11 déc. 2026",contact:"Chloé Vanheule (secrétaire)",tel:"06 43 49 97 57",mail:"rugbytouchtullins@gmail.com",
+{club:"RT Tullins",logoId:"rttullins",date:"11 déc. 2026",cats:["Mixte Elite"],not:["Classée"],contact:"Chloé Vanheule (secrétaire)",tel:"06 43 49 97 57",mail:"rugbytouchtullins@gmail.com",
 equipes:"Mixte Elite (réinscription)",st:"En cours de traitement",actEtat:"ok",
 detail:"Confirmation reçue le 11 déc. à 18h57 (Chloé Vanheule, secrétaire) : le Rugby Touch Tullins confirme sa participation au Super Touch 2027 dans la catégorie Élite Mixte. L'équipe, classée 7e en Mixte Elite au brassage XI.2, a sa place réservée jusqu'au 31 décembre. Premier mail du club sur le Super Touch 2027, reçu hors de tout fil existant.",
 action:"Accusé de réception envoyé automatiquement le 12 déc. à 00h06 (texte type LNT, signature Touch France, LNT en copie) : le canal d'envoi de la messagerie, rétabli par la nouvelle version du workflow de veille, a permis l'envoi de l'accusé dû depuis le relevé du 11 déc. La LNT reviendra vers le club avec la démarche d'inscription pour l'équipe Mixte Elite (place réservée jusqu'au 31 décembre)."},
-{club:"Touch Grenoble",logoId:"grenoble",date:"11 déc. 2026",contact:"Touch Grenoble (club)",tel:"non communiqué",mail:"touch.grenoble38@gmail.com",
+{club:"Touch Grenoble",logoId:"grenoble",date:"11 déc. 2026",cats:["MXO","MO","WO"],not:["Classées"],contact:"Touch Grenoble (club)",tel:"non communiqué",mail:"touch.grenoble38@gmail.com",
 equipes:"Mixed Open (MXO), Men’s Open (MO) et Women’s Open (WO)",st:"En cours de traitement",actEtat:"att",
 detail:"Confirmation reçue le 11 déc. à 20h52 en réponse au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le Touch Grenoble souhaite inscrire trois équipes, une MXO, une MO et une WO, et demande la confirmation que les trois inscriptions sont bien enregistrées. Le formulaire d'inscription des joueuses est joint au mail pour l'équipe WO. Les trois équipes sont déjà classées au brassage (8e en Mixte Elite, 8e en Hommes Elite, 11e en Femmes Elite), places réservées jusqu'au 31 décembre. Le formulaire d'inscription des joueuses a de plus été déposé le 12 déc. sur la page publique de dépôt de l'Espace LNT (dossier Depots clubs ST 2027, sous-dossier Formulaires des joueuses) : 21 joueuses, toutes avec le statut Compétition.",
 action:"Brouillon de réponse déposé dans la tâche dédiée (confirmation des trois inscriptions, réception du formulaire des joueuses) : à relire par Charles, envoi depuis supertouch@touchfrance.fr uniquement après son accord."},
@@ -834,6 +846,8 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"12 déc. 13h45",t:"SYS",n:145,txt:"Notions des tuiles de candidatures corrigées sur l'historique réel des classements (brassages XI.2 à XI.4 embarqués), à la demande de Charles : ASUL (Mixte 10e National, Hommes 4e National, Femmes 14e Elite), Baiona (Mixte 15e et Hommes 15e Elite, Femmes nouvelle) et Jacou (classé 12e en Mixte Elite, nouvelle équipe en Hommes) ne sont pas de nouveaux clubs ; Cartouch, Braillards et Milly sont classés sur leurs équipes existantes (Men 12e, Mixte 9e et Men 13e, Men 6e) et portent une nouvelle équipe sur la catégorie visée ; l'USAR est classé en Hommes Elite (7e), son équipe Mixte demande son maintien après descente ; seul Marseille Touch Rugby reste nouveau club (aucune équipe au brassage). Les tuiles affichent désormais une notion par situation réelle, aucune interprétation."},
+{d:"12 déc. 13h15",t:"SYS",n:144,txt:"Onglet Candidatures équipes refondu à la demande de Charles : première vue simplifiée en grille de tuiles (logo du club, date de candidature, catégories visées en pastilles courtes, notions Classées, Nouvelle équipe, Nouveau club, pastille action et statut), les candidatures à traiter en tête puis par date. Le clic sur une tuile déplie la fiche de détail et de suivi (interlocuteur, action attendue, historique, dépôts du club), le bouton Replier la referme. Les 12 fiches existantes et leurs suivis sont inchangés."},
 {d:"12 déc. 12h15",t:"SYS",n:143,txt:"Dépôts des clubs affichés en temps réel dans le CRM à la demande de Charles : le module de dépôt de l’Espace LNT répond à une nouvelle action clubsVue (liste en lecture seule de l’arbre Depots clubs ST 2027, ajoutée au fichier d’extensions du module, aucun dossier créé) et le CRM l’interroge à l’ouverture puis toutes les minutes. Les fichiers déposés par les clubs apparaissent immédiatement dans l’onglet Dépôts des clubs et l’Espace administrateur, avec un badge Reçu, à intégrer tant que la veille ne les a pas intégrés (fiche du club, entrée au journal, alerte) ; un bouton Rafraîchir force une vérification immédiate. Un dépôt effectué le matin même est ainsi visible sans attendre le prochain relevé."},
 {d:"12 déc. 11h45",t:"PART",n:142,txt:"Formulaire d’inscription des joueuses du Touch Grenoble déposé le 12 déc. sur la page publique de dépôt de l’Espace LNT (dossier Depots clubs ST 2027, sous-dossier Formulaires des joueuses) : 21 joueuses, toutes avec le statut Compétition, conforme au modèle officiel diffusé aux présidents. Copie ajoutée au dossier Drive Candidatures Féminines 2027, l’original restant dans le dossier de dépôt du club. Le brouillon de réponse au club reste en attente de relecture de Charles."},
 {d:"12 déc. 11h15",t:"SYS",n:141,txt:"Dossier Drive Candidatures Féminines 2027 créé à la demande de Charles : les formulaires d’inscription des joueuses remplis reçus pour les candidatures Féminines y sont regroupés, et la tuile Croisement du tableau de bord gagne un bouton Formulaires Féminines vers ce dossier. Le formulaire ASUL Touch Rugby (reçu le 7 déc. par mail, déposé aussi par le club sur la page publique) y est copié depuis le dossier de dépôt du club, l’original restant en place ; le formulaire du Touch Grenoble, pièce jointe du mail du 11 déc. 20h52, y sera déposé dès son téléchargement depuis la messagerie."},
@@ -1555,30 +1569,58 @@ function rendDepotsTuiles(){
  });
  return h;
 }
+/* ===== Onglet Candidatures : premiere vue en grille de tuiles (demande de Charles du 12 dec. 2026), fiche de detail et suivi depliablee au clic sur une tuile ===== */
+var CAND_OUVRE=-1;
+function candDate(d){var MO={"janv.":1,"févr.":2,"mars":3,"avr.":4,"mai":5,"juin":6,"juil.":7,"août":8,"sept.":9,"oct.":10,"nov.":11,"déc.":12};var m=String(d||"").match(/(\d+)\s+([^ ]+)\s+(\d{4})/);if(!m)return 0;return (+m[3])*10000+(MO[m[2]]||0)*100+(+m[1]);}
+function candTri(){var tr=PART.map(function(p,i){return{i:i,p:p};});tr.sort(function(a,b){var aa=a.p.actEtat==="ok"?1:0,bb=b.p.actEtat==="ok"?1:0;if(aa!==bb)return aa-bb;return candDate(b.p.date)-candDate(a.p.date);});return tr;}
+function candOuvrir(i){CAND_OUVRE=(CAND_OUVRE===i?-1:i);var el=document.getElementById("og-part");if(el)el.innerHTML=rendPart();}
+function candFermer(){CAND_OUVRE=-1;var el=document.getElementById("og-part");if(el)el.innerHTML=rendPart();}
+function candNotCls(n){return n.indexOf("Classée")===0?"b-vert":(n==="Nouvelle équipe"?"b-or":"b-bleu");}
+function partCarte(p,i){
+ var pk="part."+p.logoId;
+ var st2=edGet(pk+".st")||p.st;
+ var cls={"Reçue":"b-orange","En cours de traitement":"b-bleu","En attente d'éléments":"b-or","Traitée":"b-vert","Inscription validée":"b-vert","Refusée":"b-rouge"}[st2]||"b-bleu";
+ var h='<div class="cand"><div class="ent"><img src="'+LOGO[p.logoId]+'" alt="">';
+ h+='<div><div class="nm">'+esc(p.club)+'</div><div class="in">Reçu le '+esc(p.date)+'</div></div>';
+ h+='<div class="dr"><span class="badge '+cls+'">'+edSt(pk+".st",p.st,p.club+" : statut")+'</span><button class="btn b-sec" onclick="candFermer()" title="Replier la fiche">✕ Replier</button></div></div>';
+ h+='<div class="ctc">';
+ if(p.contact)h+='<div><span class="k">Interlocuteur</span><b>'+esc(p.contact)+'</b></div>';
+ if(p.tel)h+='<div><span class="k">Téléphone</span><b><a href="'+telHref(p.tel)+'">'+esc(p.tel)+'</a></b></div>';
+ if(p.mail)h+='<div><span class="k">Mail</span><b><a href="mailto:'+esc(p.mail)+'">'+esc(p.mail)+'</a></b></div>';
+ if(p.dif)h+='<div><span class="k">Mails diffusion 25/26</span><b>'+p.dif.map(function(m){return '<a href="mailto:'+esc(m)+'">'+esc(m)+'</a>';}).join(', ')+'</b></div>';
+ if(p.equipes)h+='<div><span class="k">Équipes</span><b>'+edSpan(pk+".eq",p.equipes,p.club+" : équipes")+'</b></div>';
+ h+='</div><div style="font-size:13.5px;margin-top:6px">'+edSpan(pk+".det",p.detail,p.club+" : détail")+'</div>';
+ var faite=(p.actEtat==="ok");
+ h+='<div class="act'+(faite?' ok':'')+'"><b>'+(faite?'Action réalisée :':'Action attendue :')+'</b> '+edSpan(pk+".act",p.action,p.club+" : "+(faite?"action réalisée":"action attendue"))+'</div>';
+ var dpc=depPour(p.club);
+ if(dpc){h+='<div class="note" style="margin-top:8px">Dép\u00f4ts du club : '+((dpc.fichiers||[]).length)+' fichier'+(((dpc.fichiers||[]).length)>1?'s':'')+' d\u00e9pos\u00e9'+((((dpc.fichiers||[]).length)>1?'s':''))+' sur l\u2019espace de d\u00e9p\u00f4t'+(dpc.vu?' (dernier relev\u00e9 '+esc(dpc.vu)+')':'')+'. <a href="'+ddos(dpc.dossierId)+'" target="_blank" rel="noopener">Ouvrir le dossier du club</a></div>';}
+ return h+'</div>';
+}
 function rendPart(){
- var h='<div style="margin-bottom:10px"><button class="btn b-sec" onclick="retourDash()">← Tableau de bord</button></div><div class="note" style="margin-bottom:12px">Candidatures de participation des équipes, distinctes de l&#39;organisation des week-ends. Suivi des actions : <b style="color:var(--orange)">action attendue</b> (réponse à envoyer), <b style="color:var(--vert)">action réalisée</b> (réponse envoyée). '+mcBouton()+'</div>';
+ var h='<div style="margin-bottom:10px"><button class="btn b-sec" onclick="retourDash()">← Tableau de bord</button></div><div class="note" style="margin-bottom:12px">Candidatures de participation des équipes, distinctes de l&#39;organisation des week-ends. Première vue : les candidatures en tuiles, action attendue en tête puis date ; cliquez sur une tuile pour le détail et le suivi. Suivi des actions : <b style="color:var(--orange)">action attendue</b> (réponse à envoyer), <b style="color:var(--vert)">action réalisée</b> (réponse envoyée). '+mcBouton()+'</div>';
  /* Procedure d'accession : la fiche de candidature et la grille de notation 2027, validees par Charles le 8 dec. 2026, sont publiees dans le dossier Drive Documents de travail et liees ici (12 dec.). */
  h+='<div class="regl"><span class="rico"><svg viewBox="0 0 24 24"><path d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span><span class="rtx"><b>Procédure d\'accession des nouveaux clubs et deuxième équipe</b><span>Documents 2027 validés le 8 déc. 2026. Fiche à remplir par le club candidat et à retourner à supertouch@touchfrance.fr (copie lnt@touchfrance.fr). Grille de notation utilisée par la LNT pour évaluer le dossier.</span></span><span class="rac"><a class="btn b-sec" href="'+dlien('1l6cEAf92bi5MheQB56h7TL28yWTYlRJz')+'" target="_blank" rel="noopener" title="Fiche de candidature d\'accession (Drive)">Fiche de candidature</a><a class="btn b-sec" href="'+dlien('1Z02Wk8DSPqu1LvvR4cHm53OZ3-7h89nq')+'" target="_blank" rel="noopener" title="Grille de notation des nouveaux clubs (Drive)">Grille de notation</a></span></div>';
- PART.forEach(function(p){
+ var tr=candTri();
+ h+='<div class="cgrid">';
+ tr.forEach(function(o){
+  var p=o.p,i=o.i;
   var pk="part."+p.logoId;
   var st2=edGet(pk+".st")||p.st;
   var cls={"Reçue":"b-orange","En cours de traitement":"b-bleu","En attente d'éléments":"b-or","Traitée":"b-vert","Inscription validée":"b-vert","Refusée":"b-rouge"}[st2]||"b-bleu";
-  h+='<div class="cand"><div class="ent"><img src="'+LOGO[p.logoId]+'" alt="">';
-  h+='<div><div class="nm">'+esc(p.club)+'</div><div class="in">Reçu le '+esc(p.date)+'</div></div>';
-  h+='<div class="dr"><span class="badge '+cls+'">'+edSt(pk+".st",p.st,p.club+" : statut")+'</span></div></div>';
-  h+='<div class="ctc">';
-  if(p.contact)h+='<div><span class="k">Interlocuteur</span><b>'+esc(p.contact)+'</b></div>';
-  if(p.tel)h+='<div><span class="k">Téléphone</span><b><a href="'+telHref(p.tel)+'">'+esc(p.tel)+'</a></b></div>';
-  if(p.mail)h+='<div><span class="k">Mail</span><b><a href="mailto:'+esc(p.mail)+'">'+esc(p.mail)+'</a></b></div>';
-  if(p.dif)h+='<div><span class="k">Mails diffusion 25/26</span><b>'+p.dif.map(function(m){return '<a href="mailto:'+esc(m)+'">'+esc(m)+'</a>';}).join(', ')+'</b></div>';
-  if(p.equipes)h+='<div><span class="k">Équipes</span><b>'+edSpan(pk+".eq",p.equipes,p.club+" : équipes")+'</b></div>';
-  h+='</div><div style="font-size:13.5px;margin-top:6px">'+edSpan(pk+".det",p.detail,p.club+" : détail")+'</div>';
   var faite=(p.actEtat==="ok");
-  h+='<div class="act'+(faite?' ok':'')+'"><b>'+(faite?'Action réalisée :':'Action attendue :')+'</b> '+edSpan(pk+".act",p.action,p.club+" : "+(faite?"action réalisée":"action attendue"))+'</div>';
-  var dpc=depPour(p.club);
-  if(dpc){h+='<div class="note" style="margin-top:8px">Dép\u00f4ts du club : '+((dpc.fichiers||[]).length)+' fichier'+(((dpc.fichiers||[]).length)>1?'s':'')+' d\u00e9pos\u00e9'+((((dpc.fichiers||[]).length)>1?'s':''))+' sur l\u2019espace de d\u00e9p\u00f4t'+(dpc.vu?' (dernier relev\u00e9 '+esc(dpc.vu)+')':'')+'. <a href="'+ddos(dpc.dossierId)+'" target="_blank" rel="noopener">Ouvrir le dossier du club</a></div>';}
+  h+='<div class="ctuile'+(CAND_OUVRE===i?' ouverte':'')+(faite?'':' ctu-att')+'" onclick="candOuvrir('+i+')" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')candOuvrir('+i+')">';
+  h+='<div class="tent"><img src="'+LOGO[p.logoId]+'" alt="">';
+  h+='<div><div class="tnm">'+esc(p.club)+'</div><div class="tin">Reçu le '+esc(p.date)+'</div></div></div>';
+  var cats=p.cats||[];
+  if(cats.length)h+='<div class="tchips">'+cats.map(function(c){return '<span class="badge b-bleu">'+esc(c)+'</span>';}).join("")+'</div>';
+  var nots=p.not||[];
+  if(nots.length)h+='<div class="tnots">'+nots.map(function(n){return '<span class="badge '+candNotCls(n)+'">'+esc(n)+'</span>';}).join("")+'</div>';
+  h+='<div class="tnots"><span class="badge '+(faite?'b-vert':'b-orange')+'">'+(faite?'Action réalisée':'Action attendue')+'</span><span class="badge '+cls+'">'+esc(st2)+'</span></div>';
+  h+='<div class="tgo">'+(CAND_OUVRE===i?'✕ Replier la fiche':'Détail et suivi ▾')+'</div>';
   h+='</div>';
+  if(CAND_OUVRE===i)h+='<div class="candplein">'+partCarte(p,i)+'</div>';
  });
+ h+='</div>';
  return h;
 }
 var FILTRE="TOUT";
