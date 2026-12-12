@@ -66,6 +66,58 @@ nav.onglets .cnt{background:var(--rouge);color:#fff;border-radius:9px;font-size:
 .pmax .clCadre{padding:16px 26px 18px}
 .pmax .clBar{position:sticky;top:0;z-index:3;background:#fff;margin:0 -26px;padding:10px 26px 8px;border-bottom:1px solid var(--ligne);box-shadow:0 3px 10px rgba(24,48,120,.06)}
 .pmax .clScroll{max-height:none !important;overflow:visible !important}
+.cltabs{display:flex;gap:6px;flex-wrap:wrap}
+.cltab{font-family:"Poppins",sans-serif;font-size:13px;font-weight:600;color:var(--gris);background:#eef1f8;border:1px solid var(--ligne);border-bottom:none;padding:9px 16px 8px;border-radius:10px 10px 0 0;cursor:pointer}
+.cltab:hover{background:#e4e9f5}
+.cltab-on{background:var(--carte);color:var(--bleu);border-bottom:2px solid var(--bleu);padding-bottom:6px;box-shadow:0 -2px 10px rgba(18,48,120,.07)}
+.clhead{font-size:13px;font-weight:700;color:var(--bleu);margin:12px 0 6px;padding:7px 12px;background:var(--bleu3);border-radius:8px}
+.clScroll td{padding:8px 10px}
+/* ===== Dossier croisement : rendu mobile (app Android) ===== */
+@media(max-width:720px){
+.pop.pmax{padding:8px}
+.pop.pmax .bx{height:calc(100vh - 16px);height:calc(100dvh - 16px)}
+.pmax .clCadre{padding:12px 10px 14px}
+.pmax .clBar{margin:0 -10px;padding:8px 10px 8px}
+.cltabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cltabs::-webkit-scrollbar{display:none}
+.cltab{flex:0 0 auto;white-space:nowrap;font-size:13px;padding:9px 13px;border:1px solid var(--ligne);border-radius:20px}
+.cltab-on{border:2px solid var(--bleu);padding:8px 12px;box-shadow:none}
+#popupbx .clBar>div[style]{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}
+#popupbx .clBar>div[style]::-webkit-scrollbar{display:none}
+#popupbx .clBar .btn{font-size:12.5px !important;padding:7px 11px !important;min-height:0 !important;white-space:nowrap}
+#popupbx .clBar .btn+span{display:none}
+#popupbx .clBar .clleg{flex-wrap:nowrap;overflow-x:auto;font-size:11.5px;gap:4px 12px;margin:0 0 6px;scrollbar-width:none}
+#popupbx .clBar .clleg::-webkit-scrollbar{display:none}
+#popupbx .clCadre h2+div{font-size:14px !important}
+#popupbx .clScroll .carte{padding:12px 12px;border-radius:11px}
+#popupbx .clScroll .carte h3{font-size:16px}
+#popupbx .clScroll .carte>div{font-size:14px !important}
+#popupbx .clScroll .clhead{font-size:13.5px;padding:9px 12px;margin:12px 0 8px}
+#popupbx .clScroll table{display:block;overflow:visible}
+#popupbx .clScroll thead{display:none}
+#popupbx .clScroll tbody{display:block}
+#popupbx .clScroll tr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:9px 11px;margin:0 0 7px;border-radius:9px}
+#popupbx .clScroll td{display:block;background:transparent !important;box-shadow:none !important;padding:0;font-size:15px}
+#popupbx .clScroll td:empty{display:none}
+#popupbx .clScroll td div[style]{font-size:13px !important}
+#popupbx .clScroll .badge{font-size:12px}
+#popupbx .clScroll tr.clv{background:var(--vertf);box-shadow:inset 4px 0 0 var(--vert)}
+#popupbx .clScroll tr.clb{background:var(--bleu3);box-shadow:inset 4px 0 0 var(--bleu)}
+#popupbx .clScroll tr.clo{background:var(--orangef);box-shadow:inset 4px 0 0 var(--orange)}
+#popupbx .clScroll tr.clo2{background:#f5effd;box-shadow:inset 4px 0 0 #6a3fb5}
+#popupbx .clScroll tr.clg{background:#eef0f4;box-shadow:inset 4px 0 0 var(--gris)}
+#popupbx .clScroll tr>td:first-child{flex:0 0 auto;min-width:22px;text-align:center;font-weight:700}
+#popupbx .clScroll tr>td:nth-child(2){flex:0 0 auto}
+#popupbx .clScroll tr>td:nth-child(3){flex:1 1 120px;min-width:0;font-weight:600}
+#popupbx .clScroll tr>td:nth-child(4){flex:1 1 100%;margin-top:2px}
+#popupbx .clScroll table.clnouv tr{flex-direction:column;align-items:stretch;gap:3px}
+#popupbx .clScroll table.clnouv td{flex:0 0 auto;text-align:left}
+#popupbx .clScroll table.clnouv td:first-child{min-width:0}
+#popupbx .clScroll table.clnouv td:nth-child(2)::before{content:"Base de classement : ";font-weight:400;color:var(--gris2);font-size:13px}
+#popupbx .clScroll table.clnouv td:nth-child(3)::before{content:"Division d'accueil pressentie : ";font-weight:400;color:var(--gris2);font-size:13px}
+#popupbx .clScroll+div{margin-top:10px !important}
+#popupbx .clScroll+div .btn{width:100%}
+}
 .b-or{background:var(--orf);color:var(--or)}
 .nv{background:var(--rouge);color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:6px;font-weight:800;letter-spacing:.4px}
 section.onglet{display:none;animation:appar .18s ease}
@@ -439,7 +491,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-12T00:45";
+var VERSION="2026-12-12T12:15";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -703,14 +755,15 @@ detail:"Confirmation reçue le 11 déc. à 18h57 (Chloé Vanheule, secrétaire) 
 action:"Accusé de réception envoyé automatiquement le 12 déc. à 00h06 (texte type LNT, signature Touch France, LNT en copie) : le canal d'envoi de la messagerie, rétabli par la nouvelle version du workflow de veille, a permis l'envoi de l'accusé dû depuis le relevé du 11 déc. La LNT reviendra vers le club avec la démarche d'inscription pour l'équipe Mixte Elite (place réservée jusqu'au 31 décembre)."},
 {club:"Touch Grenoble",logoId:"grenoble",date:"11 déc. 2026",contact:"Touch Grenoble (club)",tel:"non communiqué",mail:"touch.grenoble38@gmail.com",
 equipes:"Mixed Open (MXO), Men’s Open (MO) et Women’s Open (WO)",st:"En cours de traitement",actEtat:"att",
-detail:"Confirmation reçue le 11 déc. à 20h52 en réponse au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le Touch Grenoble souhaite inscrire trois équipes, une MXO, une MO et une WO, et demande la confirmation que les trois inscriptions sont bien enregistrées. Le formulaire d'inscription des joueuses est joint au mail pour l'équipe WO. Les trois équipes sont déjà classées au brassage (8e en Mixte Elite, 8e en Hommes Elite, 11e en Femmes Elite), places réservées jusqu'au 31 décembre.",
+detail:"Confirmation reçue le 11 déc. à 20h52 en réponse au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le Touch Grenoble souhaite inscrire trois équipes, une MXO, une MO et une WO, et demande la confirmation que les trois inscriptions sont bien enregistrées. Le formulaire d'inscription des joueuses est joint au mail pour l'équipe WO. Les trois équipes sont déjà classées au brassage (8e en Mixte Elite, 8e en Hommes Elite, 11e en Femmes Elite), places réservées jusqu'au 31 décembre. Le formulaire d'inscription des joueuses a de plus été déposé le 12 déc. sur la page publique de dépôt de l'Espace LNT (dossier Depots clubs ST 2027, sous-dossier Formulaires des joueuses) : 21 joueuses, toutes avec le statut Compétition.",
 action:"Brouillon de réponse déposé dans la tâche dédiée (confirmation des trois inscriptions, réception du formulaire des joueuses) : à relire par Charles, envoi depuis supertouch@touchfrance.fr uniquement après son accord."},
 ];
 
 /* ===== Mails de candidature reçus (boîte supertouch@touchfrance.fr, le plus récent en premier) ===== */
 /* ===== Depots des clubs (page publique Depot des clubs, arbre Depots clubs ST 2027 du Drive). Alimente par la veille : a chaque nouveau depot, entree ci-dessous + entree JOURNAL + alerte. Format : {club, dossierId, fichiers:[{nom,type,taille,date}], vu} ===== */
 var DEPOTS_INFO={racine:{id:"1RR745M4VVwQ6OUueN-GW3yZSG78yb8cG",nom:"Depots clubs ST 2027"},page:"https://charlytrap83-glitch.github.io/lnt/depot.html"};
-var DEPOTS=[{club:"ASUL TOUCH RUGBY",dossierId:"1ZNHuZZBtQEXijSy4SwgrwHWE8-RPvBVx",fichiers:[{nom:"Formulaire inscription joueuses ASUL Touch Rugby.xlsx",type:"Formulaires des joueuses",taille:11897,date:"8 déc. 07h08"}],vu:false}];
+var DP_URL="https://script.google.com/macros/s/AKfycbwOhgVucBPPs07klAInlFxW5ZEeU2dV3Hmj5yCoBONp2BsT_ovEAUrFOlSeAyC-mxx7/exec";/* Module de depot de l'Espace LNT : action clubsVue ajoutee au fichier d'extensions du module le 12 dec. 2026, le CRM l'interroge pour afficher les depots en temps reel (lecture seule, aucun dossier cree). */
+var DEPOTS=[{club:"TOUCH GRENOBLE",dossierId:"1QFhlFhxua1SdSLFQy4Q5pFG628UPza6n",fichiers:[{nom:"Formulaire inscription joueuses ST 2027 Touch Grenoble.xlsx",type:"Formulaires des joueuses",taille:11820,date:"12 déc. 08h15"}],vu:false},{club:"ASUL TOUCH RUGBY",dossierId:"1ZNHuZZBtQEXijSy4SwgrwHWE8-RPvBVx",fichiers:[{nom:"Formulaire inscription joueuses ASUL Touch Rugby.xlsx",type:"Formulaires des joueuses",taille:11897,date:"8 déc. 07h08"}],vu:false}];
 
 var MAILCAND=[
 {d:"11 déc. 20h52",club:"Touch Grenoble",logoId:"grenoble",contact:"Touch Grenoble (club)",mail:"touch.grenoble38@gmail.com",objet:"Re: [liste-des-presidents] Championnat de France Super Touch 2027 - candidatures de participation",x:"Réponse du club au mail de relance envoyé aux présidents le 3 déc. à 8h36 : le Touch Grenoble souhaite inscrire trois équipes au Super Touch 2027, une MXO, une MO et une WO, le formulaire d'inscription des joueuses étant joint en pièce jointe pour l'équipe WO ; le club demande la confirmation que les trois inscriptions sont bien enregistrées.",st:"Hors accusé automatique : réponse dans le fil du mail de relance aux présidents du 3 déc. (Re:, In-Reply-To), la condition C2 de la grille de détection n'est pas remplie : aucun envoi automatique.",suite:"Suite attendue : brouillon de confirmation des trois inscriptions (équipes déjà classées, places réservées, formulaire des joueuses bien reçu) à présenter à Charles par la tâche dédiée ; envoi uniquement après son accord explicite."},
@@ -781,6 +834,14 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"12 déc. 12h15",t:"SYS",n:143,txt:"Dépôts des clubs affichés en temps réel dans le CRM à la demande de Charles : le module de dépôt de l’Espace LNT répond à une nouvelle action clubsVue (liste en lecture seule de l’arbre Depots clubs ST 2027, ajoutée au fichier d’extensions du module, aucun dossier créé) et le CRM l’interroge à l’ouverture puis toutes les minutes. Les fichiers déposés par les clubs apparaissent immédiatement dans l’onglet Dépôts des clubs et l’Espace administrateur, avec un badge Reçu, à intégrer tant que la veille ne les a pas intégrés (fiche du club, entrée au journal, alerte) ; un bouton Rafraîchir force une vérification immédiate. Un dépôt effectué le matin même est ainsi visible sans attendre le prochain relevé."},
+{d:"12 déc. 11h45",t:"PART",n:142,txt:"Formulaire d’inscription des joueuses du Touch Grenoble déposé le 12 déc. sur la page publique de dépôt de l’Espace LNT (dossier Depots clubs ST 2027, sous-dossier Formulaires des joueuses) : 21 joueuses, toutes avec le statut Compétition, conforme au modèle officiel diffusé aux présidents. Copie ajoutée au dossier Drive Candidatures Féminines 2027, l’original restant dans le dossier de dépôt du club. Le brouillon de réponse au club reste en attente de relecture de Charles."},
+{d:"12 déc. 11h15",t:"SYS",n:141,txt:"Dossier Drive Candidatures Féminines 2027 créé à la demande de Charles : les formulaires d’inscription des joueuses remplis reçus pour les candidatures Féminines y sont regroupés, et la tuile Croisement du tableau de bord gagne un bouton Formulaires Féminines vers ce dossier. Le formulaire ASUL Touch Rugby (reçu le 7 déc. par mail, déposé aussi par le club sur la page publique) y est copié depuis le dossier de dépôt du club, l’original restant en place ; le formulaire du Touch Grenoble, pièce jointe du mail du 11 déc. 20h52, y sera déposé dès son téléchargement depuis la messagerie."},
+{d:"12 déc. 10h45",t:"SYS",n:140,txt:"Tuile Procédure d'accession mise à jour à la demande de Charles : la fiche de candidature d'accession et la grille de notation des nouveaux clubs, validées le 8 déc. 2026, sont déposées dans le dossier Drive Documents de travail et reliées par deux boutons dans la tuile (l'état À venir est retiré). La fiche est à remplir par le club candidat et à retourner à supertouch@touchfrance.fr, copie lnt@touchfrance.fr ; la grille sert à l'évaluation du dossier par la LNT."},
+{d:"12 déc. 10h15",t:"SYS",n:139,txt:"Tuile Espace de dépôt des clubs retirée du tableau de bord à la demande de Charles : le tableau de bord garde les tuiles Règlement du SuperTouch 2027 et Croisement des candidatures et renouvellements. L'onglet Dépôts des clubs et l'Espace administrateur sont inchangés : le lien de la page publique à communiquer aux clubs, le dossier Drive des dépôts et les tuiles des clubs y restent accessibles."},
+{d:"12 déc. 10h00",t:"SYS",n:138,txt:"Barre du dossier croisement rendue compacte sur téléphone après second retour de Charles (la barre épinglée masquait la liste) : les onglets repassent sur une seule ligne défilante en pastilles (l'onglet actif à liseré bleu), les filtres et la légende sur une ligne chacun, boutons resserrés, la barre épinglée passe d'environ la moitié de l'écran à une bande d'environ 140 pixels, la liste des équipes reprend l'essentiel de l'écran. Aucun changement à l'écran d'ordinateur."},
+{d:"12 déc. 09h45",t:"SYS",n:137,txt:"Dossier croisement adapté à la lecture sur téléphone (application mobile Android) après retour de Charles : la fenêtre plein écran est recalculée sur la hauteur réelle de l'écran, les onglets deviennent une grille deux par deux facile à toucher, chaque ligne du classement s'affiche en carte lisible sans défilement horizontal (rang et logo sur la première ligne, statut et dates en dessous), l'onglet Nouvelles équipes empile ses informations avec des libellés explicites, le bouton Fermer s'élargit sur toute la largeur. Aucun changement à l'écran d'ordinateur."},
+{d:"12 déc. 09h00",t:"SYS",n:136,txt:"Dossier croisement refait en onglets indépendants à la demande de Charles : une barre d'onglets épinglée en haut de la fenêtre (Mixtes, Hommes, Femmes, Nouvelles équipes) remplace les boutons de catégorie, chaque catégorie affiche seule sa liste avec ses filtres et ses effectifs, le recoupement des nouvelles équipes demandées devient un onglet dédié. Bandeaux de division colorés et lignes aérées pour la lisibilité."},
 {d:"12 déc. 00h06",t:"SYS",n:135,txt:"Accusé de réception envoyé automatiquement à RT Tullins (Chloé Vanheule, secrétaire) à 00h06, en réponse au mail du 11 déc. à 18h57 : le canal d'envoi SMTP de la messagerie, rétabli par la nouvelle version du workflow de veille déployée ce 12 déc. depuis le dépôt de publication (test d'envoi validé à 00h02, mail archivé dans les envoyés), a permis l'envoi de l'accusé dû depuis le relevé du 11 déc. Le texte type LNT est envoyé avec la signature Touch France et la LNT en copie ; l'alerte et la tâche dédiées sont soldées. La LNT reviendra vers le club avec la démarche d'inscription pour l'équipe Mixte Elite, classée 7e au brassage (place réservée jusqu'au 31 décembre)."},
 {d:"11 déc. 20h52",t:"PART",n:134,txt:"Confirmation de Touch Grenoble reçue à 20h52 en réponse au mail de relance aux présidents du 3 déc. : le club inscrit trois équipes (MXO, MO, WO), toutes trois déjà classées au brassage (8e en Mixte Elite, 8e en Hommes Elite, 11e en Femmes Elite, places réservées), avec le formulaire d'inscription des joueuses joint pour la WO et une demande de confirmation des trois inscriptions. Mail tracé, fiche créée, badges candidat 2027 sur les trois lignes du croisement. Hors accusé automatique (réponse dans le fil de la relance) : brouillon de confirmation déposé dans la tâche dédiée, envoi après relecture de Charles."},
 {d:"11 déc. 18h57",t:"PART",n:133,txt:"Confirmation de RT Tullins reçue à 18h57 (Chloé Vanheule, secrétaire) : le club confirme sa participation en Mixte Elite, équipe classée 7e au brassage (place réservée jusqu'au 31 décembre). Premier mail du club, reçu hors de tout fil : l'accusé de réception automatique est dû mais la messagerie sortante était injoignable au moment du relevé, le texte type est déposé dans la tâche dédiée pour envoi dès que possible. Mail tracé, fiche créée, badge candidat 2027 sur la ligne Mixte Elite 7e du croisement."},
@@ -1346,8 +1407,7 @@ function rendDash(){
  });
  hw+='</div><div class="note">Cliquez sur un week-end pour ouvrir la fiche du club organisateur.</div></div>';
  hw+='<div class="regl"><span class="rico"><svg viewBox="0 0 24 24"><path d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span><span class="rtx"><b>R\u00e8glement du SuperTouch 2027</b><span>Version valid\u00e9e par le CA de Touch France le 10 octobre 2026</span></span><span class="rac"><button class="btn" onclick="regOuvrir()" title="Outil de consultation du r\u00e8glement : recherche par mots cl\u00e9s dans le texte complet, disponible m\u00eame hors connexion">Consulter</button><a class="btn b-sec" href="'+dlien("1afuHbM468b92hL-H0mknKefUmUZENX5v")+'" target="_blank" rel="noopener" title="Ouvrir le PDF complet du r\u00e8glement sur le Drive">PDF</a></span></div>';
- hw+='<div class="regl"><span class="rico"><img src="'+LOGO_ST+'" alt="Super Touch" style="width:26px;height:26px;border-radius:6px"></span><span class="rtx"><b>Espace de d\u00e9p\u00f4t des clubs</b><span>Page publique : les clubs d\u00e9posent leurs pi\u00e8ces sans compte ni code, les d\u00e9p\u00f4ts re\u00e7us sont suivis dans l\u2019Espace administrateur</span></span><span class="rac"><a class="btn" href="'+DEPOTS_INFO.page+'" target="_blank" rel="noopener" title="Ouvrir la page publique de d\u00e9p\u00f4t des clubs dans un nouvel onglet">Ouvrir la page de d\u00e9p\u00f4t</a></span></div>';
- hw+='<div class="regl"><span class="rico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5"/></svg></span><span class="rtx"><b>Croisement nouvelles candidatures et renouvellements</b><span>Équipes classées la saison passée croisées avec les nouvelles candidatures et les renouvellements, par catégorie (onglets Mixtes, Hommes, Femmes), exportable en feuille de calcul</span></span><span class="rac"><button class="btn" onclick="clOuvrir()" title="Croisement des équipes classées la saison passée (brassages du règlement) avec les nouvelles candidatures et les renouvellements, par catégorie, export CSV">Ouvrir</button></span></div>';
+ hw+='<div class="regl"><span class="rico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5"/></svg></span><span class="rtx"><b>Croisement nouvelles candidatures et renouvellements</b><span>Équipes classées la saison passée croisées avec les nouvelles candidatures et les renouvellements, par catégorie (onglets Mixtes, Hommes, Femmes, Nouvelles équipes), exportable en feuille de calcul</span></span><span class="rac"><button class="btn" onclick="clOuvrir()" title="Croisement des équipes classées la saison passée (brassages du règlement) avec les nouvelles candidatures et les renouvellements, par catégorie, export CSV">Ouvrir</button><a class="btn b-sec" href="'+ddos('1rH-QFLPn4dQlZvC8MqXVMPVeWlEWAk7i')+'" target="_blank" rel="noopener" title="Dossier Drive regroupant les formulaires d inscription des joueuses remplis reçus pour les candidatures Féminines">Formulaires Féminines</a></span></div>';
  var nbAtt=0;ALERTES.forEach(function(a){if(!alVuTxt(a.txt))nbAtt++});
  var nbMail=mcNbNouv()+moNbNouv();
  var ha='<div class="carte"><h3 class="dash-h"><span class="tico '+((nbAtt>0||nbMail>0)?'t-rouge pulse-att':'t-vert')+'"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 6 6v3l1.6 3.2H4.4L6 12V9a6 6 0 0 1 6-6z"/><path d="M9.8 18.5a2.3 2.3 0 0 0 4.4 0"/></svg></span>À traiter<span class="cnt'+(nbMail>0?' on pulse-att':'')+'">'+nbMail+' mail'+(nbMail>1?'s':'')+' en attente</span></h3>';
@@ -1411,18 +1471,65 @@ function depPour(club){
  for(var i=0;i<DEPOTS.length;i++){if(depNorm(DEPOTS[i].club)===c){return DEPOTS[i];}}
  return null;
 }
+/* ===== Temps reel des depots (12 dec. 2026) : le module de depot du Drive liste l'arbre Depots clubs ST 2027 (action clubsVue du fichier d'extensions), le CRM affiche les depots recus des l'ouverture, avant l'integration par la veille. ===== */
+var DP_TR=null,DP_TR_ERR=false;
+function dpDateFR(iso){
+ var d=new Date(iso);if(!d||isNaN(d.getTime()))return "";
+ var m=["janv.","f\u00e9vr.","mars","avr.","mai","juin","juil.","ao\u00fbt","sept.","oct.","nov.","d\u00e9c."];
+ function p(x){return (x<10?"0":"")+x;}
+ return d.getDate()+" "+m[d.getMonth()]+" "+p(d.getHours())+"h"+p(d.getMinutes());
+}
+function depListeTR(){
+ var liste=DEPOTS.map(function(d){return {club:d.club,dossierId:d.dossierId,fichiers:(d.fichiers||[]).map(function(f){return {nom:f.nom,type:f.type,taille:f.taille,date:f.date};}),vu:d.vu,integre:true};});
+ if(DP_TR&&DP_TR.clubs){
+  (DP_TR.clubs||[]).forEach(function(c){
+   var cible=null;
+   for(var i=0;i<liste.length;i++){if(depNorm(liste[i].club)===depNorm(c.club)){cible=liste[i];break;}}
+   if(!cible){liste.push({club:c.club,dossierId:c.dossierId,fichiers:[],vu:"",integre:false});cible=liste[liste.length-1];}
+   (c.dossiers||[]).forEach(function(t){(t.fichiers||[]).forEach(function(f){
+    var ex=null;
+    for(var j=0;j<cible.fichiers.length;j++){if(depNorm(cible.fichiers[j].nom)===depNorm(f.nom)){ex=cible.fichiers[j];break;}}
+    if(!ex){cible.fichiers.push({nom:f.nom,type:t.type,taille:f.taille,date:dpDateFR(f.date),nouveau:true});if(cible.integre)cible.integre=false;}
+   });});
+  });
+  liste.sort(function(a,b){return (a.integre===b.integre)?0:(a.integre?1:-1);});
+ }
+ return liste;
+}
+function dpTREtat(){
+ if(DP_TR&&DP_TR.clubs){
+  var nb=0;(DP_TR.clubs||[]).forEach(function(c){(c.dossiers||[]).forEach(function(t){nb+=(t.fichiers||[]).length;});});
+  return "v\u00e9rifi\u00e9 \u00e0 l\u2019instant, "+nb+" fichier"+(nb>1?"s":"")+" sur le Drive.";
+ }
+ return DP_TR_ERR?"indisponible pour l\u2019instant (le module de d\u00e9p\u00f4t ne r\u00e9pond pas).":"v\u00e9rification en cours...";
+}
+function dpTempsReel(){
+ if(typeof DP_URL==="undefined"||!DP_URL||typeof fetch!=="function")return;
+ fetch(DP_URL,{method:"POST",body:JSON.stringify({action:"clubsVue"})}).then(function(r){return r.text();}).then(function(t){
+  var j=null;try{j=JSON.parse(t);}catch(e){}
+  if(j&&j.clubs){DP_TR=j;DP_TR_ERR=false;dpTRRafraichir();}
+  else{DP_TR_ERR=true;}
+ }).catch(function(){DP_TR_ERR=true;});
+}
+function dpTRRafraichir(){
+ var dp=document.getElementById("og-dep");if(dp)dp.innerHTML=rendDepotsTuiles();
+ var dp2=document.getElementById("og-admdep");if(dp2)dp2.innerHTML=rendDepots();
+}
 function rendDepots(){
  var h='<div class="carte"><div class="blc"><div class="tt">Espace de d\u00e9p\u00f4t des clubs</div>';
  h+='<div style="font-size:13.5px;margin-bottom:8px">Les clubs d\u00e9posent leurs pi\u00e8ces (dossier de candidature, formulaires des joueuses, dipl\u00f4mes, licences) sur la page publique d\u00e9di\u00e9e, sans compte ni code, sans acc\u00e8s aux autres onglets de l\u2019espace collaboratif. Les fichiers arrivent dans le dossier du club, sous la racine Depots clubs ST 2027 du Drive de l\u2019espace.</div>';
  if(DEPOTS_INFO&&DEPOTS_INFO.page){h+='<div style="font-size:13.5px;margin-bottom:8px">Lien \u00e0 communiquer aux clubs : <img src="'+LOGO_ST+'" alt="Super Touch" style="width:20px;height:20px;border-radius:4px;vertical-align:-5px"> <a href="'+DEPOTS_INFO.page+'" target="_blank" rel="noopener">'+DEPOTS_INFO.page+'</a></div>';}
  if(DEPOTS_INFO&&DEPOTS_INFO.racine){h+=dossierLien({id:DEPOTS_INFO.racine.id,nom:DEPOTS_INFO.racine.nom});}
+ h+='<div style="margin:6px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:13px">Suivi en temps r\u00e9el du Drive : '+dpTREtat()+'</span><button class="btn b-sec" onclick="dpTempsReel()">Rafra\u00eechir</button></div>';
  h+='</div>';
- if(!DEPOTS.length){h+='<div class="note">Aucun d\u00e9p\u00f4t pour l\u2019instant. D\u00e8s qu\u2019un club d\u00e9pose, la veille l\u2019inscrit ici, ajoute une entr\u00e9e au journal et une alerte.</div>';}
- DEPOTS.forEach(function(d){
+ var ltrDep=depListeTR();
+ if(!ltrDep.length){h+='<div class="note">Aucun d\u00e9p\u00f4t pour l\u2019instant. D\u00e8s qu\u2019un club d\u00e9pose sur la page publique, la pi\u00e8ce appara\u00eet ici en temps r\u00e9el ; la veille l\u2019int\u00e8gre ensuite (journal, alerte, fiche du club).</div>';}
+ ltrDep.forEach(function(d){
   h+='<div class="carte"><div class="blc"><div class="tt">'+esc(d.club)+'</div>';
+  if(!d.integre)h+='<div style="margin:4px 0"><span class="badge b-orange">Re\u00e7u, \u00e0 int\u00e9grer</span></div>';
   h+=dossierLien({id:d.dossierId,nom:"Dossier du club sur l\u2019espace de d\u00e9p\u00f4t"});
   h+='<div style="margin-top:6px">';
-  (d.fichiers||[]).forEach(function(f){h+='<div style="display:flex;gap:8px;font-size:13px;flex-wrap:wrap"><span style="flex:1;min-width:140px">'+esc(f.nom)+'</span><span class="muted">'+esc(f.type||"")+' - '+esc(String(f.taille||""))+' - '+esc(f.date||"")+'</span></div>';});
+  (d.fichiers||[]).forEach(function(f){h+='<div style="display:flex;gap:8px;font-size:13px;flex-wrap:wrap"><span style="flex:1;min-width:140px">'+(f.nouveau?'<span class="badge b-or" style="margin-right:6px">nouveau</span>':"")+esc(f.nom)+'</span><span class="muted">'+esc(f.type||"")+' - '+esc(String(f.taille||""))+' - '+esc(f.date||"")+'</span></div>';});
   h+='</div>';
   if(d.vu)h+='<div class="muted" style="margin-top:6px">Relev\u00e9 : '+esc(d.vu)+'</div>';
   h+='</div></div>';
@@ -1431,25 +1538,27 @@ function rendDepots(){
 }
 function rendDepotsTuiles(){
  var h='<div class="carte"><div class="blc"><div class="tt">D\u00e9p\u00f4ts re\u00e7us des clubs</div>';
- h+='<div style="font-size:13.5px;margin-bottom:8px">Chaque club ayant d\u00e9pos\u00e9 ses pi\u00e8ces appara\u00eet ici en tuile : logo du club, nombre de pi\u00e8ces re\u00e7ues et date du dernier d\u00e9p\u00f4t, avec un bouton vers le dossier du club sur le Drive. Les tuiles apparaissent automatiquement d\u00e8s la r\u00e9ception d\u2019un d\u00e9p\u00f4t, le d\u00e9tail complet reste dans l\u2019Espace administrateur.</div>';
+ h+='<div style="font-size:13.5px;margin-bottom:8px">Chaque club ayant d\u00e9pos\u00e9 ses pi\u00e8ces appara\u00eet ici en tuile : logo du club, nombre de pi\u00e8ces re\u00e7ues et date du dernier d\u00e9p\u00f4t, avec un bouton vers le dossier du club sur le Drive. Les d\u00e9p\u00f4ts sont lus en temps r\u00e9el sur le Drive du module de d\u00e9p\u00f4t : les pi\u00e8ces non encore int\u00e9gr\u00e9es par la veille portent le badge Re\u00e7u, \u00e0 int\u00e9grer, le d\u00e9tail complet reste dans l\u2019Espace administrateur.</div>';
  if(DEPOTS_INFO&&DEPOTS_INFO.racine){h+=dossierLien({id:DEPOTS_INFO.racine.id,nom:DEPOTS_INFO.racine.nom});}
+ h+='<div style="margin:6px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:13px">Suivi en temps r\u00e9el du Drive : '+dpTREtat()+'</span><button class="btn b-sec" onclick="dpTempsReel()">Rafra\u00eechir</button></div>';
  h+='</div>';
- if(!DEPOTS.length){h+='<div class="note">Aucun d\u00e9p\u00f4t pour l\u2019instant. D\u00e8s qu\u2019un club d\u00e9pose ses pi\u00e8ces sur la page publique, sa tuile appara\u00eet ici.</div>';return h;}
+ var ltrDep=depListeTR();
+ if(!ltrDep.length){h+='<div class="note">Aucun d\u00e9p\u00f4t pour l\u2019instant. D\u00e8s qu\u2019un club d\u00e9pose ses pi\u00e8ces sur la page publique, sa tuile appara\u00eet ici.</div>';return h;}
  var clubs=[],idx={};
- DEPOTS.forEach(function(d){var k=(d.club||"").trim();if(!idx[k]){idx[k]={club:d.club,dossierId:d.dossierId,fichiers:[],vu:d.vu};clubs.push(k);}idx[k].fichiers=idx[k].fichiers.concat(d.fichiers||[]);if(d.vu)idx[k].vu=d.vu;});
+ ltrDep.forEach(function(d){var k=(d.club||"").trim();if(!idx[k]){idx[k]={club:d.club,dossierId:d.dossierId,fichiers:[],vu:d.vu};clubs.push(k);}idx[k].fichiers=idx[k].fichiers.concat(d.fichiers||[]);if(d.vu)idx[k].vu=d.vu;});
  clubs.forEach(function(k){
   var c=idx[k],nb=c.fichiers.length,dern="";
   c.fichiers.forEach(function(f){if(f.date&&f.date>dern)dern=f.date;});
   var pp=PART.filter(function(x){return (x.club||"").toLowerCase()===c.club.toLowerCase();})[0];
   var lg=pp&&pp.logoId?BIBLIOTHEQUE.filter(function(x){return x.id===pp.logoId;})[0]:null;
-  h+='<div class="regl"><span class="rico">'+(lg?'<img src="'+lg.logo+'" alt="'+esc(c.club)+'" style="width:26px;height:26px;border-radius:6px">':'')+'</span><span class="rtx"><b>'+esc(c.club)+'</b><span>'+nb+' pi\u00e8ce'+(nb>1?'s':'')+(dern?' - dernier d\u00e9p\u00f4t le '+esc(dern):'')+'</span><span style="font-size:13px">'+c.fichiers.map(function(f){return esc(f.nom);}).join(' - ')+'</span></span><span class="rac">'+(c.dossierId?'<a class="btn b-sec" href="'+dlien(c.dossierId)+'" target="_blank" rel="noopener" title="Ouvrir le dossier du club sur le Drive">Dossier</a>':'')+'</span></div>';
+  h+='<div class="regl"><span class="rico">'+(lg?'<img src="'+lg.logo+'" alt="'+esc(c.club)+'" style="width:26px;height:26px;border-radius:6px">':'')+'</span><span class="rtx"><b>'+esc(c.club)+'</b>'+(c.integre?'':' <span class="badge b-orange">Re\u00e7u, \u00e0 int\u00e9grer</span>')+'<span>'+nb+' pi\u00e8ce'+(nb>1?'s':'')+(dern?' - dernier d\u00e9p\u00f4t le '+esc(dern):'')+'</span><span style="font-size:13px">'+c.fichiers.map(function(f){return esc(f.nom);}).join(' - ')+'</span></span><span class="rac">'+(c.dossierId?'<a class="btn b-sec" href="'+dlien(c.dossierId)+'" target="_blank" rel="noopener" title="Ouvrir le dossier du club sur le Drive">Dossier</a>':'')+'</span></div>';
  });
  return h;
 }
 function rendPart(){
  var h='<div style="margin-bottom:10px"><button class="btn b-sec" onclick="retourDash()">← Tableau de bord</button></div><div class="note" style="margin-bottom:12px">Candidatures de participation des équipes, distinctes de l&#39;organisation des week-ends. Suivi des actions : <b style="color:var(--orange)">action attendue</b> (réponse à envoyer), <b style="color:var(--vert)">action réalisée</b> (réponse envoyée). '+mcBouton()+'</div>';
- /* Emplacement reserve a la procedure d'accession : l'ancien reglement d'accession version 2025 est retire (demande de Charles du 19 nov.). Des validation par le Directeur, restaurer un lien ici, par exemple : <a class="regl" href="'+dlien('ID_PDF_VALIDE')+'" target="_blank" rel="noopener"> ... <span class="rgo">Consulter (arrow)</span></a> */
- h+='<div class="regl off"><span class="rico"><svg viewBox="0 0 24 24"><path d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span><span class="rtx"><b>Procédure d\'accession des nouveaux clubs et deuxième équipe</b><span>Version 2027 en cours de validation par le Directeur : le document sera publié ici dès son approbation</span></span><span class="rgo" style="color:var(--or)">À venir</span></div>';
+ /* Procedure d'accession : la fiche de candidature et la grille de notation 2027, validees par Charles le 8 dec. 2026, sont publiees dans le dossier Drive Documents de travail et liees ici (12 dec.). */
+ h+='<div class="regl"><span class="rico"><svg viewBox="0 0 24 24"><path d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span><span class="rtx"><b>Procédure d\'accession des nouveaux clubs et deuxième équipe</b><span>Documents 2027 validés le 8 déc. 2026. Fiche à remplir par le club candidat et à retourner à supertouch@touchfrance.fr (copie lnt@touchfrance.fr). Grille de notation utilisée par la LNT pour évaluer le dossier.</span></span><span class="rac"><a class="btn b-sec" href="'+dlien('1l6cEAf92bi5MheQB56h7TL28yWTYlRJz')+'" target="_blank" rel="noopener" title="Fiche de candidature d\'accession (Drive)">Fiche de candidature</a><a class="btn b-sec" href="'+dlien('1Z02Wk8DSPqu1LvvR4cHm53OZ3-7h89nq')+'" target="_blank" rel="noopener" title="Grille de notation des nouveaux clubs (Drive)">Grille de notation</a></span></div>';
  PART.forEach(function(p){
   var pk="part."+p.logoId;
   var st2=edGet(pk+".st")||p.st;
@@ -2355,35 +2464,44 @@ function clOuvrir(cat,garder){
  var p=document.getElementById("popup"),b=document.getElementById("popupbx");if(!p||!b)return;
  if(cat)clCAT=cat;
  if(!garder)clFILTRE="tout";
- var L=clLignes(),lCat=L.filter(function(l){return l.cat===clCAT;}),LF=lCat;
+ var L=clLignes();
+ var estCat=clCAT!=="Nouvelles \u00e9quipes";
+ var lCat=estCat?L.filter(function(l){return l.cat===clCAT;}):[],LF=lCat;
  if(clFILTRE==="cand")LF=LF.filter(function(l){return l.cand===1;});
  else if(clFILTRE==="nc")LF=LF.filter(function(l){return l.cand===0&&l.disp===0;});
  var nbCand=lCat.filter(function(l){return l.cand===1;}).length,nbNc=lCat.length-nbCand;
  var bte=function(f,lbl,nb){return '<button class="btn'+(clFILTRE===f?' btn-p':'')+'" style="font-size:12px;padding:4px 10px" onclick="clFiltre(\''+f+'\')">'+lbl+' ('+nb+')</button>';};
- var bcat=function(c){var lc=L.filter(function(l){return l.cat===c;});return '<button class="btn'+(clCAT===c?' btn-p':'')+'" style="font-size:13px;padding:6px 14px" onclick="clChat(\''+c+'\')">Catégorie '+c+' ('+lc.length+')</button>';};
- var lastDiv="",h='<div class="clCadre"><h2>Croisement nouvelles candidatures et renouvellements</h2>'
- +'<div style="font-size:12.5px;color:var(--gris2);margin:0 0 10px">Équipes classées par catégorie et division à l\'issue de la saison passée, d\'après les brassages du règlement ST2027 (annexes XI.2 à XI.4), affichées une catégorie à la fois. Base des divisions pour la saison 2027, recoupée avec les candidatures reçues. Le statut candidat suit automatiquement les candidatures intégrées au CRM.</div>'
- +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px">'+bcat("Mixtes")+bcat("Hommes")+bcat("Femmes")+'</div>'
- +'<div class="clBar"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+bte("tout","Toutes",lCat.length)+bte("cand","Candidats 2027",nbCand)+bte("nc","Sans candidature",nbNc)+'</div>'
- +'<div class="clleg"><span><span class="clp p-v"></span>classée et candidate 2027</span><span><span class="clp p-b"></span>classée, pas encore candidate</span><span><span class="clp p-n"></span>nouvelle équipe demandée</span><span><span class="clp p-g"></span>place non attribuée au brassage</span></div></div>'
- +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><button class="btn btn-p" onclick="clExport()">⬇ Feuille de calcul (CSV)</button><span style="font-size:12px;color:var(--gris2)">Fichier ouvrable dans Excel ou Google Sheets</span></div>'
- +'<div class="clScroll" style="max-height:54vh;overflow:auto">'
- +'<div class="carte" style="margin-bottom:10px"><h3 style="margin-bottom:4px">Catégorie '+clCAT+'</h3><div style="font-size:12.5px;color:var(--gris2);margin-bottom:6px">'+esc(CL_NOTES[clCAT]||"")+'</div>';
- LF.forEach(function(l){
-  if(l.div!==lastDiv){if(lastDiv)h+='</tbody></table>';lastDiv=l.div;
-   h+='<div style="font-size:13px;font-weight:700;margin:10px 0 4px">Divisions '+l.div+(l.div.indexOf("Elite")===0?" (places 1 à 16)":" (places 17 à 32)")+'</div><table><thead><tr><th style="width:34px">Rg</th><th style="width:36px"></th><th>Équipe</th><th style="min-width:120px">Saison 2027</th></tr></thead><tbody>';}
-  if(l.nom==="?"){h+='<tr class="clg"><td>'+l.r+'</td><td></td><td colspan="2" style="color:var(--gris2)">place non attribuée au brassage</td></tr>';return;}
-  var cls=l.nouv?"clo2":(l.cand?"clv":"clb");
-  h+='<tr class="'+cls+'"><td>'+(l.nouv?"-":l.r)+'</td><td>'+clIco(l)+'</td><td>'+esc(l.nom)+(l.nouv&&l.eq?'<div style="font-size:11px;color:var(--gris2)">'+esc(l.eq)+(l.prio?' (candidature prioritaire)':"")+'</div>':"")+'</td><td>'+(l.nouv?'<span class="badge" style="background:#f5effd;color:#6a3fb5">nouvelle équipe demandée</span><div style="font-size:11px;color:var(--gris2)">reçue le '+esc(l.cdate)+'</div><div style="font-size:11px;color:var(--gris2)">positionnement pressenti</div>':(l.cand?'<span class="badge b-vert">candidat 2027</span><div style="font-size:11px;color:var(--gris2)">reçue le '+esc(l.cdate)+'</div>':''))+'</td></tr>';});
- if(lastDiv)h+='</tbody></table>';
- h+='</div></div>';
- h+='<div class="carte" style="margin-top:4px"><h3 style="margin-bottom:4px">Recoupement avec les candidatures reçues</h3>'
- +'<div style="font-size:12.5px;color:var(--gris2);margin-bottom:8px">Règle : un club non classé la saison passée commence par la division la plus basse de la catégorie (Nationale 2 en Mixtes et Hommes, Elite 2 en Femmes). Les nouvelles équipes demandées sont positionnées à la suite des équipes classées de leur division d\'accueil pressentie, par ordre de réception ; ce positionnement reste pressenti jusqu\'à validation des divisions d\'accueil par la LNT. USAR Touch et l\'équipe Femmes du Baiona Touch (entente avec Bordeaux Touch), dont les cas sont à l\'étude de la LNT, ne sont pas positionnés.</div>'
- +'<table><thead><tr><th>Nouvelle équipe demandée</th><th>Base de classement</th><th>Division d\'accueil pressentie</th></tr></thead><tbody>';
- CL_NOUV.forEach(function(n){var k2=clCle(n.q),c2=k2?clPart(k2[1]):null;
-  h+='<tr class="'+(c2?"clo2":"clo")+'"><td>'+esc(n.q)+(c2?'<div style="font-size:11px;color:var(--vert)">candidature reçue</div>':'<div style="font-size:11px;color:var(--orange)">pas encore de candidature</div>')+'</td><td>'+esc(n.c)+'</td><td>'+esc(n.d)+'</td></tr>';});
- h+='</tbody></table></div>'
- +'<div style="margin-top:12px;text-align:right"><button class="btn btn-p" onclick="fermerPopup()">Fermer</button></div>';
+ var nbCat=function(c){return L.filter(function(l){return l.cat===c;}).length;};
+ var ong=function(c,nb){return '<button class="cltab'+(clCAT===c?' cltab-on':'')+'" onclick="clChat(\''+c+'\')">'+c+' ('+nb+')</button>';};
+ var h='<div class="clCadre"><h2>Croisement nouvelles candidatures et renouvellements</h2>'
+ +'<div style="font-size:12.5px;color:var(--gris2);margin:0 0 10px">\u00c9quipes class\u00e9es par cat\u00e9gorie et division \u00e0 l\'issue de la saison pass\u00e9e, d\'apr\u00e8s les brassages du r\u00e8glement ST2027 (annexes XI.2 \u00e0 XI.4), affich\u00e9es une cat\u00e9gorie \u00e0 la fois. Base des divisions pour la saison 2027, recoup\u00e9e avec les candidatures re\u00e7ues. Le statut candidat suit automatiquement les candidatures int\u00e9gr\u00e9es au CRM.</div>'
+ +'<div class="clBar"><div class="cltabs">'+ong("Mixtes",nbCat("Mixtes"))+ong("Hommes",nbCat("Hommes"))+ong("Femmes",nbCat("Femmes"))+ong("Nouvelles \u00e9quipes",CL_NOUV.length)+'</div>';
+ if(estCat){
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+bte("tout","Toutes",lCat.length)+bte("cand","Candidats 2027",nbCand)+bte("nc","Sans candidature",nbNc)+'</div>'
+  +'<div class="clleg"><span><span class="clp p-v"></span>class\u00e9e et candidate 2027</span><span><span class="clp p-b"></span>class\u00e9e, pas encore candidate</span><span><span class="clp p-n"></span>nouvelle \u00e9quipe demand\u00e9e</span><span><span class="clp p-g"></span>place non attribu\u00e9e au brassage</span></div>';
+ }
+ h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><button class="btn btn-p" onclick="clExport()">\u2b07 Feuille de calcul (CSV)</button><span style="font-size:12px;color:var(--gris2)">Fichier ouvrable dans Excel ou Google Sheets</span></div></div>'
+ +'<div class="clScroll" style="max-height:54vh;overflow:auto">';
+ if(estCat){
+  h+='<div class="carte" style="margin-bottom:10px"><h3 style="margin-bottom:4px">Cat\u00e9gorie '+clCAT+'</h3><div style="font-size:12.5px;color:var(--gris2);margin-bottom:6px">'+esc(CL_NOTES[clCAT]||"")+'</div>';
+  var lastDiv="";
+  LF.forEach(function(l){
+   if(l.div!==lastDiv){if(lastDiv)h+='</tbody></table>';lastDiv=l.div;
+    h+='<div class="clhead">Divisions '+l.div+(l.div.indexOf("Elite")===0?" (places 1 \u00e0 16)":" (places 17 \u00e0 32)")+'</div><table><thead><tr><th style="width:34px">Rg</th><th style="width:36px"></th><th>\u00c9quipe</th><th style="min-width:120px">Saison 2027</th></tr></thead><tbody>';}
+   if(l.nom==="?"){h+='<tr class="clg"><td>'+l.r+'</td><td></td><td colspan="2" style="color:var(--gris2)">place non attribu\u00e9e au brassage</td></tr>';return;}
+   var cls=l.nouv?"clo2":(l.cand?"clv":"clb");
+   h+='<tr class="'+cls+'"><td>'+(l.nouv?"-":l.r)+'</td><td>'+clIco(l)+'</td><td>'+esc(l.nom)+(l.nouv&&l.eq?'<div style="font-size:11px;color:var(--gris2)">'+esc(l.eq)+(l.prio?' (candidature prioritaire)':"")+'</div>':"")+'</td><td>'+(l.nouv?'<span class="badge" style="background:#f5effd;color:#6a3fb5">nouvelle \u00e9quipe demand\u00e9e</span><div style="font-size:11px;color:var(--gris2)">re\u00e7ue le '+esc(l.cdate)+'</div><div style="font-size:11px;color:var(--gris2)">positionnement pressenti</div>':(l.cand?'<span class="badge b-vert">candidat 2027</span><div style="font-size:11px;color:var(--gris2)">re\u00e7ue le '+esc(l.cdate)+'</div>':''))+'</td></tr>';});
+  if(lastDiv)h+='</tbody></table>';
+  h+='</div></div>';
+ } else {
+  h+='<div class="carte"><h3 style="margin-bottom:4px">Recoupement avec les candidatures re\u00e7ues</h3>'
+  +'<div style="font-size:12.5px;color:var(--gris2);margin-bottom:8px">R\u00e8gle : un club non class\u00e9 la saison pass\u00e9e commence par la division la plus basse de la cat\u00e9gorie (Nationale 2 en Mixtes et Hommes, Elite 2 en Femmes). Les nouvelles \u00e9quipes demand\u00e9es sont positionn\u00e9es \u00e0 la suite des \u00e9quipes class\u00e9es de leur division d\'accueil pressentie, par ordre de r\u00e9ception ; ce positionnement reste pressenti jusqu\'\u00e0 validation des divisions d\'accueil par la LNT. USAR Touch et l\'\u00e9quipe Femmes du Baiona Touch (entente avec Bordeaux Touch), dont les cas sont \u00e0 l\'\u00e9tude de la LNT, ne sont pas positionn\u00e9s.</div>'
+  +'<table class="clnouv"><thead><tr><th>Nouvelle \u00e9quipe demand\u00e9e</th><th>Base de classement</th><th>Division d\'accueil pressentie</th></tr></thead><tbody>';
+  CL_NOUV.forEach(function(n){var k2=clCle(n.q),c2=k2?clPart(k2[1]):null;
+   h+='<tr class="'+(c2?"clo2":"clo")+'"><td>'+esc(n.q)+(c2?'<div style="font-size:11px;color:var(--vert)">candidature re\u00e7ue</div>':'<div style="font-size:11px;color:var(--orange)">pas encore de candidature</div>')+'</td><td>'+esc(n.c)+'</td><td>'+esc(n.d)+'</td></tr>';});
+  h+='</tbody></table></div></div>';
+ }
+ h+='<div style="margin-top:12px;text-align:right"><button class="btn btn-p" onclick="fermerPopup()">Fermer</button></div>';
  h+='</div>';b.innerHTML=h;p.classList.add("on");p.classList.add("pmax");}
 function clCSV(){var out=["\ufeffCatégorie;Division;Rang;Équipe;Candidature 2027;Remarque"];
  clLignes().forEach(function(l){out.push(l.cat+";"+l.div+";"+(l.nouv?"-":l.r)+";"+(l.nom==="?"?"":l.nom)+";"+(l.nouv?"nouvelle équipe demandée (reçue le "+l.cdate+")":(l.cand?"candidat (reçue le "+l.cdate+")":""))+";"+(l.nouv?"positionnement pressenti"+(l.prio?", candidature prioritaire":""):(l.nom==="?"?"place non attribuée au brassage":"")));});
@@ -2421,6 +2539,7 @@ function init(){
  boRendu();
  boRelever();
  boAuto();
+ if(typeof window!=="undefined"){dpTempsReel();window.setInterval(function(){dpTempsReel();},60000);}
  var pp=document.getElementById("popup");
  if(pp)pp.onclick=function(e){if(e.target===pp)fermerPopup()};
  mcAuto();
