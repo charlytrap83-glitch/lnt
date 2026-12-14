@@ -5,6 +5,13 @@ Versions precedentes : le mode once remettait last_uid a zero (silence) et
 le daemon perdait ses resultats a chaque continue_as_new ; aucune candidature
 n etait accusee et aucun compte rendu emis sans une relance manuelle.
 
+VERSION 3.3 (14 dec. soir) : mode "dossiers" (diagnostic lecture seule) :
+  {mode:"dossiers"} liste les dossiers IMAP avec leur nombre de mails ;
+  {mode:"dossiers", dossier:"Junk"} liste les derniers mails d un dossier
+  (uid, sujet, de, date, nb pieces) SANS telechargement. Sert a localiser un
+  mail attendu (ex. candidature tombee en spam) ; le mode attache accepte
+  desormais {dossier:"Junk"} pour extraire ses pieces.
+
 VERSION 3.2 (14 dec. soir) : option "tous" du mode attache : extraire aussi les
   pieces non-image (formulaires, factures) pour les transferts vers le dossier
   Drive de depot du club ; le champ de sortie est "pieces" (logos ET documents).
@@ -286,7 +293,7 @@ SIGNATURE_PNG_BYTES = _base64.b64decode(SIGNATURE_B64)
 class VeilleInput(BaseModel):
     """Etat plat du workflow : memes champs pour le premier run et les continuations."""
 
-    mode: str = "once"  # "once" | "daemon" | "envoi" | "init" | "attache"
+    mode: str = "once"  # "once" | "daemon" | "envoi" | "init" | "attache" | "dossiers"
     last_uid: int = 0  # mode init : borne a forcer ; modes anciens : ignore
     interval_minutes: int = 12  # cadence du mode daemon
     # Mode "envoi" (champs ignores par once/daemon) :
@@ -303,6 +310,10 @@ class VeilleInput(BaseModel):
     # Mode "attache" (extraction des pieces d un mail, une seule commande) :
     uid: int = 0  # uid du mail dont on extrait les pieces
     tous: bool = False  # False = images seules (logos) ; True = toutes pieces (formulaires, factures...)
+    # Modes "attache" et "dossiers" :
+    dossier: str = ""  # dossier IMAP cible (vide = INBOX pour attache ; liste generale pour dossiers)
+    # Mode "dossiers" :
+    scan_max: int = 15  # nb max de derniers mails listes par dossier
 
 
 def _mdp() -> str | None:
@@ -504,6 +515,89 @@ async def ecrire_etat(etat: dict) -> dict:
 
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=5))
+async def lister_dossiers() -> dict:
+    """Liste des dossiers IMAP avec leur nombre de mails (diagnostic, lecture seule).
+
+    Aucun fetch de mail : rapide et sans effet de bord.
+    """
+    mdp = _mdp()
+    if not mdp:
+        return {"mode": "dossiers", "ok": False, "erreur": "ST2027_OVH_PASSWORD absent", "dossiers": []}
+    m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
+    try:
+        m.login(COMPTE, mdp)
+        typ, data = m.list()
+        dossiers = []
+        for ligne in (data or []):
+            texte = ligne.decode("utf-8", "replace") if isinstance(ligne, bytes) else str(ligne)
+            if '"' in texte:
+                nom = texte.rstrip().split('"')[-2]
+            else:
+                nom = texte.rstrip().split(" / ")[-1]
+            styp, sdata = m.status(nom, "(MESSAGES)")
+            nb = 0
+            if styp == "OK" and sdata and sdata[0]:
+                mm = re.search(rb"MESSAGES (\d+)", sdata[0])
+                if mm:
+                    nb = int(mm.group(1))
+            dossiers.append({"nom": nom, "nb": nb})
+        return {"mode": "dossiers", "ok": True, "dossiers": dossiers, "erreur": None}
+    except Exception as e:
+        return {"mode": "dossiers", "ok": False, "erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "dossiers": []}
+    finally:
+        try:
+            m.logout()
+        except Exception:
+            pass
+
+
+@workflows.activity(start_to_close_timeout=timedelta(minutes=5))
+async def scanner_dossier(dossier: str, scan_max: int = 15) -> dict:
+    """Derniers mails d un dossier : uid, sujet, de, date, nb pieces (lecture seule).
+
+    En-tetes et structure MIME seuls, AUCUN telechargement d image : diagnostic
+    rapide pour localiser un mail attendu (ex. candidature en spam).
+    """
+    mdp = _mdp()
+    if not mdp:
+        return {"mode": "dossiers", "ok": False, "dossier": dossier, "erreur": "ST2027_OVH_PASSWORD absent", "mails": []}
+    m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
+    try:
+        m.login(COMPTE, mdp)
+        m.select(dossier, readonly=True)
+        typ, data = m.uid("search", None, "ALL")
+        uids = [int(u) for u in (data[0] or b"").split()] if typ == "OK" and data and data[0] else []
+        mails = []
+        for uid in uids[-max(1, scan_max):]:
+            typ, d = m.uid("fetch", str(uid), "(BODY.PEEK[])")
+            brut = d[0][1] if typ == "OK" and d and isinstance(d[0], tuple) else b""
+            msg = email.message_from_bytes(brut, policy=email.policy.default)
+            date = _entete(msg, "Date")
+            try:
+                date = parsedate_to_datetime(date).strftime("%d %b %Y %Hh%M") if date else ""
+            except Exception:
+                pass
+            mails.append({
+                "uid": uid,
+                "de": _entete(msg, "From"),
+                "sujet": _entete(msg, "Subject"),
+                "date": date,
+                "nb_pieces": sum(
+                    1 for p in msg.walk()
+                    if p.get_content_maintype() not in ("text", "multipart") and (p.get_filename() or p.get("Content-ID"))
+                ),
+            })
+        return {"mode": "dossiers", "ok": True, "dossier": dossier, "total": len(uids), "mails": mails, "erreur": None}
+    except Exception as e:
+        return {"mode": "dossiers", "ok": False, "dossier": dossier, "erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "mails": []}
+    finally:
+        try:
+            m.logout()
+        except Exception:
+            pass
+
+
+@workflows.activity(start_to_close_timeout=timedelta(minutes=5))
 async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
     """Releve de l INBOX en lecture seule (EXAMINE, BODY.PEEK : rien n est marque lu).
 
@@ -561,7 +655,7 @@ async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
 
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=5))
-async def lire_attache(uid: int, tous: bool = False) -> dict:
+async def lire_attache(uid: int, tous: bool = False, dossier: str = "INBOX") -> dict:
     """Extraction des pieces d un mail par UID, en une seule commande.
 
     Par defaut : les images pretes a integrer a la BIBLIOTHEQUE du CRM
@@ -569,7 +663,8 @@ async def lire_attache(uid: int, tous: bool = False) -> dict:
     heberges a distance telecharges, origine "signature"). tous=True :
     toutes les pieces du mail (formulaires, factures...) pour transfert
     vers le dossier Drive de depot du club. Lecture seule stricte :
-    BODY.PEEK, rien n est marque lu, aucun envoi.
+    BODY.PEEK, rien n est marque lu, aucun envoi. dossier : cible IMAP
+    (INBOX par defaut, ex. "Junk" pour un mail tombe en spam).
     """
     mdp = _mdp()
     if not mdp:
@@ -577,17 +672,18 @@ async def lire_attache(uid: int, tous: bool = False) -> dict:
     m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
     try:
         m.login(COMPTE, mdp)
-        m.select("INBOX", readonly=True)
+        m.select(dossier or "INBOX", readonly=True)
         typ, data = m.uid("fetch", str(uid), "(BODY.PEEK[])")
         brut = data[0][1] if typ == "OK" and data and isinstance(data[0], tuple) else b""
         if not brut:
-            return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"uid {uid} introuvable en INBOX", "logos": []}
+            return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"uid {uid} introuvable en {dossier or 'INBOX'}", "logos": []}
         msg = email.message_from_bytes(brut, policy=email.policy.default)
         pieces = _pieces_mail(msg, tous) + _images_signature(msg)
         return {
             "mode": "attache",
             "ok": True,
             "uid": uid,
+            "dossier": dossier or "INBOX",
             "de": _entete(msg, "From"),
             "sujet": _entete(msg, "Subject"),
             "date": _entete(msg, "Date"),
@@ -746,11 +842,17 @@ class VeilleImap:
         if data.mode == "envoi":
             return await envoi_smtp(data.to, data.sujet, data.corps, data.cc, data.archiver)
 
+        # --- mode dossiers : diagnostic lecture seule (localiser un mail) ---
+        if data.mode == "dossiers":
+            if (data.dossier or "").strip():
+                return await scanner_dossier(data.dossier.strip(), data.scan_max)
+            return await lister_dossiers()
+
         # --- mode attache : pieces jointes d un mail, lecture seule (logos de clubs) ---
         if data.mode == "attache":
             if data.uid <= 0:
                 return {"mode": "attache", "ok": False, "erreur": "attache requiert uid>0", "pieces": []}
-            return await lire_attache(data.uid, data.tous)
+            return await lire_attache(data.uid, data.tous, data.dossier or "INBOX")
 
         # --- mode init : outil de migration unique, force:true obligatoire ---
         if data.mode == "init":
