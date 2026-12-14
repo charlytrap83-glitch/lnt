@@ -84,32 +84,12 @@ async def lecture_dossier(dossier: str, nombre: int) -> dict:
         if not dossier or dossier.upper() in ("LISTE", "LIST", "*"):
             typ, data = m.list()
             dossiers = []
-            brutes = []
             for ligne in data or []:
                 t = ligne.decode("utf-8", "replace") if isinstance(ligne, bytes) else str(ligne)
-                brutes.append(t)
-                # une ligne LIST ressemble à : (\HasNoChildren) "." "INBOX.Envoyes"
-                # mais OVH ne cite pas les noms simples : (\HasNoChildren) "." INBOX
-                nom = ""
-                if ") " in t:
-                    tete = t.split(") ", 1)[1].strip()
-                else:
-                    tete = t.strip()
-                # retirer le delimiteur cité en tête : " " ou " " ; le reste est le dossier
-                if tete.startswith('"'):
-                    morceaux = tete.split('"')
-                    # ex "." INBOX.Envoyes -> ['', '.', ' INBOX.Envoyes']
-                    # ou  "/" "INBOX.Envoyes" -> ['', '/', ' ', 'INBOX.Envoyes', '']
-                    reste = ""
-                    for morceau in morceaux[2:]:
-                        if morceau.strip():
-                            reste = morceau.strip()
-                            break
-                else:
-                    reste = tete
-                nom = reste.strip().strip('"').strip()
-                dossiers.append(nom)
-            return {"erreur": None, "dossiers": dossiers, "brutes": brutes, "messages": [], "total": None}
+                morceaux = t.split('"')
+                # une ligne LIST ressemble à : (\HasNoChildren) "/" "INBOX.Envoyes"
+                dossiers.append(morceaux[-2].strip() if len(morceaux) >= 2 else t.strip())
+            return {"erreur": None, "dossiers": dossiers, "messages": [], "total": None}
         typ, data = m.select(dossier, readonly=True)  # EXAMINE : lecture seule stricte
         if typ != "OK":
             return {"erreur": "dossier " + dossier + " inaccessible (" + str(data) + ")", "dossiers": [], "messages": [], "total": None}
