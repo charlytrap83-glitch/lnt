@@ -339,6 +339,7 @@ def _uids_depuis(m: imaplib.IMAP4_SSL, dossier: str) -> list:
         return [int(u) for u in data[0].split()]
     return []
 
+
 def _extraire_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_pieces: int = 6) -> list:
     """Liste les pieces jointes et images inline d un mail.
 
