@@ -1,70 +1,44 @@
-"""Veille IMAP SuperTouch2027, version 3 autonome (14 dec. 2026).
+"""Veille IMAP SuperTouch2027, version muette (17 nov. 2026).
 
-Refonte demandee par Charles le 14 dec. : la veille doit etre AUTONOME.
-Versions precedentes : le mode once remettait last_uid a zero (silence) et
-le daemon perdait ses resultats a chaque continue_as_new ; aucune candidature
-n etait accusee et aucun compte rendu emis sans une relance manuelle.
+Relais de veille de la boîte supertouch@touchfrance.fr (OVH) en lecture seule.
+RÈGLE DE CHARLES DU 17 NOV. 2026 : plus aucun envoi de mail, ni vers les clubs
+ni vers Charles (fin des alertes [ST2027] et des comptes rendus par mail).
+Le workflow se limite donc à RELEVÉR : chaque nouveau mail est consigné dans
+le résultat de l'exécution (lisible via les événements d'exécution du déploiement
+Mistral), aucune écriture, aucun envoi SMTP, aucune notification.
 
-VERSION 3 :
-  - ETAT DURABLE dans le dossier IMAP dedie ST2027-Veille (cree par le
-    workflow) : un message d etat JSON {last_uid, evenements, calendrier}.
-    Le daemon relit cet etat a chaque segment : plus aucune perte.
-  - ACCUSE AUTOMATIQUE au moment meme de la detection (exception MAINTENUE
-    par Charles le 17 nov. 2026) : grille C1-C5 du module veille_grille
-    appliquee sur le corps complet, envoi depuis supertouch@touchfrance.fr
-    (texte fixe, Cc lnt@touchfrance.fr, signature graphique L equipe Super
-    Touch), archivage INBOX.Envoyes, idempotence par evenements passes ET
-    par INBOX.Envoyes. Au moindre doute : AUCUN envoi, evenement a_traiter.
-    Plafond de securite : 3 accuses par cycle.
-  - VEILLE CALENDRIER integree (ordonnee par Charles le 3 dec.) : comparaison
-    a l etat, mail automatique a supertouch@touchfrance.fr si creation ou
-    modification par un TIERS ou suppression. Premiere fois : initialisation
-    silencieuse. Toute erreur est consignee sans jamais bloquer le releve.
-  - MODES :
-      "once"   : LECTURE SEULE du journal durable (sessions de veille) :
-                 renvoie les evenements d uid > depuis_uid, jamais d ecriture
-                 d etat ni d accuse. Auto-initialise l etat au max UID si le
-                 dossier est vide.
-      "daemon" : releve + grille + accuses + calendrier + ecriture d etat,
-                 boucle sleep + continue_as_new (schedule horaire BUFFER_ONE).
-                 last_uid n est plus porte par l input : il est relu dans
-                 l etat durable a chaque segment.
-      "envoi"  : envoi SMTP explicite (inchange, sessions et accord Charles).
-      "init"   : outil de migration unique : force l etat a last_uid donne
-                 (force:true) pour rejouer les uid superieurs.
+Trois modes :
+  - "once"   : un seul relevé (validation), résultat dans les événements.
+  - "daemon" : boucle durable (sleep + continue_as_new), état plat porté par
+               VeilleInput, dernier UID traité en champ last_uid.
+  - "envoi"  : envoi SMTP explicite (ssl0.ovh.net:587 STARTTLS) d'un mail fourni
+               dans l'input (to, sujet, corps), Cc lnt@touchfrance.fr, signature
+               graphique "L équipe Super Touch" en image inline, puis archivage
+               d une copie dans INBOX.Envoyes (IMAP APPEND, flag \\Seen).
+               AUCUN envoi automatique : ce mode ne fait rien tant qu une
+               exécution explicite de l assistant ne lui fournit pas le mail ;
+               il sert UNIQUEMENT l accusé de réception automatique du premier
+               mail d une candidature (exception maintenue par Charles le
+               17 nov. 2026) et les envois expressément approuvés par Charles.
 
-AUCUN autre envoi que l accuse de candidature et la notification calendrier
-(regle de Charles du 17 nov. : plus aucune alerte [ST2027], aucun compte
-rendu par mail ; le canal back office et le CRM restent la seule voix).
-
-Secret requis : ST2027_OVH_PASSWORD (mot de passe OVH de
-supertouch@touchfrance.fr), lie au deploiement. Aucune valeur en dur.
+Secret d'espace de travail requis : ST2027_OVH_PASSWORD (mot de passe OVH de
+supertouch@touchfrance.fr), lié à la variable d'environnement du même nom au
+déploiement. Aucune valeur en dur dans le code.
 """
 
 import email
 import email.policy
 import imaplib
-import json
 import os
 import smtplib
 import time
-import urllib.request
-from datetime import timedelta
+from datetime import timedelta, timezone
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from email.utils import parsedate_to_datetime
 
 import mistralai.workflows as workflows
 from pydantic import BaseModel
-
-from worker.workflows.veille_grille import (
-    adresse_emetteur,
-    comparer_calendrier,
-    est_reponse,
-    grille,
-    sans_accent,
-    sujet_nettoye,
-)
 
 IMAP_HOST = "ssl0.ovh.net"
 IMAP_PORT = 993
@@ -73,25 +47,9 @@ SMTP_PORT = 587
 COMPTE = "supertouch@touchfrance.fr"
 CC_DEFAUT = "lnt@touchfrance.fr"
 EXPEDITEUR = "Charles Trapani <supertouch@touchfrance.fr>"
-DOSSIER_ETAT = "ST2027-Veille"
-MAX_EVENEMENTS = 80  # retention du journal durable
-MAX_ACCUSES_CYCLE = 3  # plafond de securite anti-boucle
-ETATS_GARDES = 5  # nombre de messages d etat conserves dans ST2027-Veille
-URL_DEPOT = (
-    "https://script.google.com/macros/s/AKfycbwOhgVucBPPs07klAInlFxW5ZEuU2dV3hZQoBONp2BsT_ovEAUrFOlSeAyC-mxx7/exec"
-)
-CORPS_ACCUSE = (
-    "Bonjour,\n\n"
-    "Merci pour votre message et votre candidature.\n\n"
-    "La LNT va l'étudier avec attention et reviendra rapidement vers vous.\n\n"
-    "A très vite.\n\n"
-    "Sportivement"
-)
-SUJET_CALENDRIER = "Calendrier LNT : changement detecte"
-
 # Signature graphique « L'équipe Super Touch » (V3 validée par Charles le 19 nov. 18h20),
-# signature-tf-equipe.png (314x137, 12 782 octets), embarquée en base64 :
-# push_files GitHub ne transporte pas de binaire.
+# signature-tf-equipe.png (314x137, 12 782 octets, md5 8f05a7317a650e69f4b46ac368033274),
+# embarquée en base64 : push_files GitHub ne transporte pas de binaire.
 import base64 as _base64
 
 SIGNATURE_B64 = (
@@ -273,22 +231,17 @@ SIGNATURE_PNG_BYTES = _base64.b64decode(SIGNATURE_B64)
 
 
 class VeilleInput(BaseModel):
-    """Etat plat du workflow : memes champs pour le premier run et les continuations."""
+    """État plat du workflow : mêmes champs pour le premier run et les continuations."""
 
-    mode: str = "once"  # "once" | "daemon" | "envoi" | "init"
-    last_uid: int = 0  # mode init : borne a forcer ; modes anciens : ignore
+    mode: str = "once"  # "once" | "daemon" | "envoi"
+    last_uid: int = 0  # plus haut UID IMAP déjà traité (0 = initialisation)
     interval_minutes: int = 12  # cadence du mode daemon
-    # Mode "envoi" (champs ignores par once/daemon) :
+    # Mode "envoi" (champs ignorés par once/daemon) :
     to: str = ""  # destinataire principal
     sujet: str = ""  # objet du mail
-    corps: str = ""  # corps texte brut (paragraphes separes par une ligne vide)
-    cc: str = CC_DEFAUT  # copie (lnt@touchfrance.fr par defaut)
+    corps: str = ""  # corps texte brut (paragraphes séparés par une ligne vide)
+    cc: str = CC_DEFAUT  # copie (lnt@touchfrance.fr par défaut)
     archiver: bool = True  # archiver une copie dans INBOX.Envoyes
-    # Mode "init" :
-    force: bool = False  # securite : init ne s execute que avec force=true
-    # Mode "once" :
-    depuis_uid: int = 0  # renvoyer les evenements d uid strictement superieur
-    max_evenements: int = 60  # plafond de la reponse once
 
 
 def _mdp() -> str | None:
@@ -312,110 +265,9 @@ def _apercu(msg: email.message.EmailMessage, limite: int = 220) -> str:
         return ""
 
 
-def _corps_texte(msg: email.message.EmailMessage, limite: int = 4000) -> str:
-    """Corps complet (prefere plain, repli html) pour la grille C4-C5."""
-    try:
-        corps = msg.get_body(preferencelist=("plain",))
-        if corps is not None:
-            return corps.get_content()[:limite]
-        html = msg.get_body(preferencelist=("html",))
-        if html is not None:
-            return html.get_content()[:limite]
-        return ""
-    except Exception:
-        return ""
-
-
-def _maint() -> str:
-    return time.strftime("%d %b %Y %Hh%M")
-
-
-def _uids_depuis(m: imaplib.IMAP4_SSL, dossier: str) -> list:
-    m.select(dossier, readonly=True)
-    typ, data = m.uid("search", None, "ALL")
-    if typ == "OK" and data and data[0]:
-        return [int(u) for u in data[0].split()]
-    return []
-
-
 @workflows.activity(start_to_close_timeout=timedelta(minutes=3))
-async def lire_etat() -> dict:
-    """Lit le dernier message d etat du dossier ST2027-Veille (EXAMINE + PEEK)."""
-    mdp = _mdp()
-    if not mdp:
-        return {"erreur": "ST2027_OVH_PASSWORD absent", "etat": None}
-    m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
-    try:
-        m.login(COMPTE, mdp)
-        try:
-            m.create(DOSSIER_ETAT)
-        except Exception:
-            pass
-        uids = _uids_depuis(m, DOSSIER_ETAT)
-        if not uids:
-            return {"erreur": None, "etat": None}
-        typ, d = m.uid("fetch", str(uids[-1]), "(BODY.PEEK[])")
-        brut = d[0][1] if typ == "OK" and d and isinstance(d[0], tuple) else b""
-        try:
-            etat = json.loads(brut.decode("utf-8", "replace"))
-        except Exception:
-            return {"erreur": None, "etat": None}
-        if not isinstance(etat, dict) or etat.get("version") != 3:
-            return {"erreur": None, "etat": None}
-        return {"erreur": None, "etat": etat}
-    except Exception as e:
-        return {"erreur": f"IMAP : {type(e).__name__} : {e}"[:300], "etat": None}
-    finally:
-        try:
-            m.logout()
-        except Exception:
-            pass
-
-
-@workflows.activity(start_to_close_timeout=timedelta(minutes=3))
-async def ecrire_etat(etat: dict) -> dict:
-    """APPEND du nouvel etat dans ST2027-Veille, purge des anciens (garde 5)."""
-    mdp = _mdp()
-    if not mdp:
-        return {"erreur": "ST2027_OVH_PASSWORD absent", "ok": False}
-    m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
-    try:
-        m.login(COMPTE, mdp)
-        try:
-            m.create(DOSSIER_ETAT)
-        except Exception:
-            pass
-        typ, _ = m.select(DOSSIER_ETAT)
-        if typ == "OK":
-            typ2, data = m.uid("search", None, "ALL")
-            uids = [int(u) for u in (data[0] or b"").split()] if typ2 == "OK" and data and data[0] else []
-            for u in uids[:-ETATS_GARDES]:
-                m.uid("store", str(u), "+FLAGS", "(\\Deleted)")
-            if uids[:-ETATS_GARDES]:
-                m.expunge()
-        m.append(
-            DOSSIER_ETAT,
-            "\\Seen",
-            imaplib.Time2Internaldate(time.time()),
-            json.dumps(etat, ensure_ascii=False).encode("utf-8"),
-        )
-        return {"erreur": None, "ok": True}
-    except Exception as e:
-        return {"erreur": f"IMAP : {type(e).__name__} : {e}"[:300], "ok": False}
-    finally:
-        try:
-            m.logout()
-        except Exception:
-            pass
-
-
-@workflows.activity(start_to_close_timeout=timedelta(minutes=5))
-async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
-    """Releve de l INBOX en lecture seule (EXAMINE, BODY.PEEK : rien n est marque lu).
-
-    avec_corps=True : ajoute le corps complet + In-Reply-To/References (grille).
-    last_uid <= 0 : initialisation silencieuse au plus haut UID existant.
-    """
+async def releve_imap(last_uid: int) -> dict:
+    """Relevé de l'INBOX en lecture seule (EXAMINE, BODY.PEEK : rien n'est marqué lu)."""
     mdp = _mdp()
     if not mdp:
         return {"erreur": "ST2027_OVH_PASSWORD absent", "new_last_uid": last_uid, "messages": [], "total": None, "initialise": False}
@@ -427,6 +279,7 @@ async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
         uids = [int(u) for u in (data[0] or b"").split()] if typ == "OK" and data and data[0] else []
         total = len(uids)
         if last_uid <= 0:
+            # Initialisation : borne l'état au plus haut UID existant, silencieux.
             return {"erreur": None, "new_last_uid": (max(uids) if uids else 0), "messages": [], "total": total, "initialise": True}
         nouveaux = []
         for uid in (u for u in uids if u > last_uid):
@@ -438,18 +291,15 @@ async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
                 date = parsedate_to_datetime(date).strftime("%d %b %Y %Hh%M") if date else ""
             except Exception:
                 pass
-            item = {
-                "uid": uid,
-                "de": _entete(msg, "From"),
-                "sujet": _entete(msg, "Subject"),
-                "date": date,
-                "apercu": _apercu(msg),
-                "in_reply_to": _entete(msg, "In-Reply-To"),
-                "references": _entete(msg, "References")[:500],
-            }
-            if avec_corps:
-                item["corps"] = _corps_texte(msg)
-            nouveaux.append(item)
+            nouveaux.append(
+                {
+                    "uid": uid,
+                    "de": _entete(msg, "From"),
+                    "sujet": _entete(msg, "Subject"),
+                    "date": date,
+                    "apercu": _apercu(msg),
+                }
+            )
         return {
             "erreur": None,
             "new_last_uid": (max(uids) if uids else last_uid),
@@ -457,68 +307,13 @@ async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
             "total": total,
             "initialise": False,
         }
-    except Exception as e:  # resilience du daemon : l erreur remonte dans le resultat
+    except Exception as e:  # résilience du daemon : l'erreur remonte dans le résultat, pas d'arrêt
         return {"erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "new_last_uid": last_uid, "messages": [], "total": None, "initialise": False}
     finally:
         try:
             m.logout()
         except Exception:
             pass
-
-
-@workflows.activity(start_to_close_timeout=timedelta(minutes=3))
-async def deja_envoyes() -> dict:
-    """C3 : couples (adresse, sujet) presents dans INBOX.Envoyes (idempotence).
-
-    Couvre aussi les envois manuels effectues depuis les sessions passees.
-    """
-    mdp = _mdp()
-    if not mdp:
-        return {"erreur": "ST2027_OVH_PASSWORD absent", "couples": []}
-    m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
-    try:
-        m.login(COMPTE, mdp)
-        m.select("INBOX.Envoyes", readonly=True)
-        typ, data = m.uid("search", None, "ALL")
-        uids = [int(u) for u in (data[0] or b"").split()] if typ == "OK" and data and data[0] else []
-        couples = []
-        for uid in uids[-300:]:
-            typ, d = m.uid("fetch", str(uid), "(BODY.PEEK[HEADER.FIELDS (TO SUBJECT)])")
-            brut = d[0][1] if typ == "OK" and d and isinstance(d[0], tuple) else b""
-            msg = email.message_from_bytes(brut, policy=email.policy.default)
-            couples.append((adresse_emetteur(_entete(msg, "To")), _entete(msg, "Subject")))
-        return {"erreur": None, "couples": couples}
-    except Exception as e:
-        return {"erreur": f"IMAP : {type(e).__name__} : {e}"[:300], "couples": []}
-    finally:
-        try:
-            m.logout()
-        except Exception:
-            pass
-
-
-@workflows.activity(start_to_close_timeout=timedelta(minutes=2))
-async def cal_lister() -> dict:
-    """Veille calendrier : POST calLister au depot Apps Script (ne bloque jamais)."""
-    try:
-        req = urllib.request.Request(
-            URL_DEPOT,
-            data=json.dumps({"action": "calLister"}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.loads(r.read().decode("utf-8", "replace"))
-        evts = None
-        if isinstance(data, dict):
-            evts = data.get("evenements")
-            if not isinstance(evts, list):
-                evts = data.get("cal")
-        if not isinstance(evts, list):
-            evts = []
-        return {"erreur": None, "evenements": evts}
-    except Exception as e:
-        return {"erreur": f"Calendrier : {type(e).__name__} : {e}"[:300], "evenements": None}
 
 
 def _corps_html(corps: str) -> str:
@@ -560,7 +355,7 @@ def _mime_envoi(to: str, sujet: str, corps: str, cc: str) -> EmailMessage:
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=3))
 async def envoi_smtp(to: str, sujet: str, corps: str, cc: str, archiver: bool) -> dict:
-    """Envoi SMTP explicite + archivage INBOX.Envoyes."""
+    """Envoi SMTP explicite + archivage INBOX.Envoyes. Ne s'exécute que sur demande."""
     mdp = _mdp()
     if not mdp:
         return {"ok": False, "erreur": "ST2027_OVH_PASSWORD absent"}
@@ -605,218 +400,21 @@ async def envoi_smtp(to: str, sujet: str, corps: str, cc: str, archiver: bool) -
 class VeilleImap:
     @workflows.workflow.entrypoint
     async def run(self, data: VeilleInput) -> dict:
-        # --- mode envoi : inchange (accuse manuel des sessions, accord Charles) ---
         if data.mode == "envoi":
             return await envoi_smtp(data.to, data.sujet, data.corps, data.cc, data.archiver)
-
-        # --- mode init : outil de migration unique, force:true obligatoire ---
-        if data.mode == "init":
-            if not data.force:
-                return {"mode": "init", "ok": False, "erreur": "init requiert force=true"}
-            etat = {
-                "version": 3,
-                "last_uid": max(0, data.last_uid),
-                "evenements": [],
-                "calendrier": None,  # None => prochaine passe daemon : init calendrier silencieuse
-            }
-            w = await ecrire_etat(etat)
-            return {
-                "mode": "init",
-                "ok": not w.get("erreur"),
-                "erreur": w.get("erreur"),
-                "last_uid": etat["last_uid"],
-            }
-
-        r = await lire_etat()
-        if r.get("erreur"):
-            return {"mode": data.mode, "erreur": r["erreur"], "evenements": [], "nb": 0, "last_uid": None}
-        etat = r.get("etat")
-
-        # --- mode once : LECTURE SEULE du journal durable ---
-        if data.mode == "once":
-            if etat is None:
-                # dossier absent ou version anterieure : auto-init silencieux au max UID
-                rel = await releve_imap(0, avec_corps=False)
-                etat = {
-                    "version": 3,
-                    "last_uid": rel.get("new_last_uid") or 0,
-                    "evenements": [],
-                    "calendrier": None,
-                }
-                await ecrire_etat(etat)
-                return {
-                    "mode": "once",
-                    "initialise": True,
-                    "last_uid": etat["last_uid"],
-                    "total_inbox": rel.get("total"),
-                    "evenements": [],
-                    "nb": 0,
-                    "erreur": rel.get("erreur"),
-                }
-            evts = [e for e in (etat.get("evenements") or []) if (e.get("uid") or 0) > data.depuis_uid]
-            evts = sorted(evts, key=lambda e: (e.get("uid") or 0))[: max(1, data.max_evenements)]
-            rel = await releve_imap(0, avec_corps=False)  # total_inbox seul (search)
-            return {
-                "mode": "once",
-                "initialise": False,
-                "last_uid": etat.get("last_uid"),
-                "total_inbox": rel.get("total"),
-                "evenements": evts,
-                "nb": len(evts),
-                "erreur": rel.get("erreur"),
-            }
-
-        # --- mode daemon : releve + grille + accuses + calendrier + etat durable ---
-        init = etat is None
-        if init:
-            rel0 = await releve_imap(0, avec_corps=False)
-            etat = {"version": 3, "last_uid": rel0.get("new_last_uid") or 0, "evenements": [], "calendrier": None}
-        last_uid = etat.get("last_uid") or 0
-        evenements = list(etat.get("evenements") or [])
-        resume = {
-            "nouveaux": 0,
-            "accuses": 0,
-            "a_traiter": 0,
-            "ignores": 0,
-            "calendrier": 0,
-            "initialise": init,
-            "erreur": None,
-        }
-
-        res = await releve_imap(last_uid, avec_corps=True)
-        if res.get("erreur"):
-            evenements.insert(
-                0,
-                {
-                    "uid": last_uid,
-                    "type": "erreur",
-                    "action": "a_traiter",
-                    "flux": "W",
-                    "motif": res["erreur"][:200],
-                    "date": _maint(),
-                },
+        releve = await releve_imap(data.last_uid)
+        last_uid = releve["new_last_uid"] or data.last_uid
+        if data.mode == "daemon":
+            await workflows.workflow.sleep(timedelta(minutes=data.interval_minutes))
+            workflows.workflow.continue_as_new(
+                VeilleInput(mode="daemon", last_uid=last_uid, interval_minutes=data.interval_minutes)
             )
-            resume["erreur"] = res["erreur"]
-        else:
-            messages = res.get("messages") or []
-            resume["nouveaux"] = len(messages)
-            if messages:
-                # idempotence : evenements passes + INBOX.Envoyes
-                deja_adr = tuple(e.get("adresse") for e in evenements if e.get("action") == "accuse")
-                deja_suj = tuple(e.get("sujet_re") for e in evenements if e.get("action") == "accuse")
-                r_env = await deja_envoyes()
-                couples = tuple(r_env.get("couples") or [])
-                if r_env.get("erreur"):
-                    evenements.insert(
-                        0,
-                        {
-                            "uid": last_uid,
-                            "type": "erreur",
-                            "action": "a_traiter",
-                            "flux": "W",
-                            "motif": ("INBOX.Envoyes illisible : " + r_env["erreur"])[:200],
-                            "date": _maint(),
-                        },
-                    )
-                nb_accuses = 0
-                for msg in messages:
-                    action, flux, motif = grille(
-                        de=msg["de"],
-                        sujet=msg["sujet"],
-                        corps=msg.get("corps") or "",
-                        in_reply_to=msg.get("in_reply_to") or "",
-                        references=msg.get("references") or "",
-                        deja_accuse_adresses=deja_adr,
-                        deja_accuse_sujets=deja_suj,
-                        deja_envoyevers=couples,
-                    )
-                    ev = {
-                        "uid": msg["uid"],
-                        "type": "mail",
-                        "date": msg.get("date"),
-                        "de": msg["de"],
-                        "adresse": adresse_emetteur(msg["de"]),
-                        "sujet": msg["sujet"],
-                        "flux": flux,
-                        "action": action,
-                        "motif": motif,
-                        "apercu": (msg.get("apercu") or "")[:200],
-                    }
-                    if action == "accuse":
-                        if nb_accuses >= MAX_ACCUSES_CYCLE:
-                            ev["action"] = "a_traiter"
-                            ev["motif"] = "plafond d accuses par cycle atteint, a traiter a la main"
-                        else:
-                            sujet_re = "Re: " + sujet_nettoye(msg["sujet"])
-                            w = await envoi_smtp(ev["adresse"], sujet_re, CORPS_ACCUSE, CC_DEFAUT, True)
-                            if w.get("ok"):
-                                nb_accuses += 1
-                                ev["sujet_re"] = sujet_re
-                                ev["accuse"] = {"to": ev["adresse"], "archive": w.get("archive")}
-                                deja_adr = deja_adr + (ev["adresse"],)
-                                deja_suj = deja_suj + (sujet_re,)
-                            else:
-                                ev["action"] = "a_traiter"
-                                ev["motif"] = ("echec envoi accuse : " + str(w.get("erreur")))[:200]
-                    if ev["action"] == "accuse":
-                        resume["accuses"] += 1
-                    elif ev["action"] == "ignorer":
-                        resume["ignores"] += 1
-                    else:
-                        resume["a_traiter"] += 1
-                    evenements.insert(0, ev)
-            last_uid = res.get("new_last_uid") or last_uid
-
-        # veille calendrier : ne bloque JAMAIS le releve
-        r_cal = await cal_lister()
-        if r_cal.get("erreur"):
-            evenements.insert(
-                0,
-                {
-                    "uid": last_uid,
-                    "type": "calendrier",
-                    "action": "a_traiter",
-                    "flux": "W",
-                    "motif": r_cal["erreur"][:200],
-                    "date": _maint(),
-                },
-            )
-        else:
-            comp = comparer_calendrier(etat.get("calendrier"), r_cal.get("evenements") or [])
-            if not comp.get("init") and comp.get("nb"):
-                lignes = comp.get("lignes") or []
-                corps_cal = (
-                    "Changement detecte sur le calendrier de l'espace LNT :\n\n"
-                    + "\n\n".join(lignes)
-                )
-                w = await envoi_smtp(COMPTE, SUJET_CALENDRIER, corps_cal, "", True)
-                evenements.insert(
-                    0,
-                    {
-                        "uid": last_uid,
-                        "type": "calendrier",
-                        "action": "accuse" if w.get("ok") else "a_traiter",
-                        "flux": "W",
-                        "motif": "" if w.get("ok") else str(w.get("erreur"))[:150],
-                        "lignes": lignes,
-                        "date": _maint(),
-                    },
-                )
-                resume["calendrier"] = comp.get("nb")
-            etat["calendrier"] = comp.get("nouvel_etat")
-
-        # retention + ecriture de l etat durable (le daemon est le seul ecrivain)
-        etat = {
-            "version": 3,
+        return {
+            "mode": data.mode,
+            "nouveaux": len(releve.get("messages") or []),
+            "messages": releve.get("messages") or [],
             "last_uid": last_uid,
-            "evenements": evenements[:MAX_EVENEMENTS],
-            "calendrier": etat.get("calendrier"),
+            "total_inbox": releve.get("total"),
+            "initialise": releve.get("initialise"),
+            "erreur": releve.get("erreur"),
         }
-        w = await ecrire_etat(etat)
-        resume["etat_ecrit"] = bool(w.get("ok") and not w.get("erreur"))
-        resume["erreur_etat"] = w.get("erreur")
-        resume["last_uid"] = last_uid
-
-        await workflows.workflow.sleep(timedelta(minutes=data.interval_minutes))
-        workflows.workflow.continue_as_new(VeilleInput(mode="daemon", interval_minutes=data.interval_minutes))
-        return resume
