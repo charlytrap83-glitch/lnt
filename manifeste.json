@@ -13,7 +13,7 @@
     {
       "id": "1APZI_6tKBmq-53NqCuSo1ThTZSGxQfhC",
       "chemin": "docs/crm.html",
-      "sha256": "8a1519c004af4a06d8700dfe0f966f7e0bd000897c5ce8aef1972a3ecc21fa3f"
+      "sha256": "b9f0bddc322760fca1d1aaa8a797e41e65cddc7bda32b589e2a36d9adbcee9e1"
     },
     {
       "id": "1y0Y7zOPL0xoZwbqWE0C8hzPoBgmdh04B",
@@ -214,6 +214,11 @@
       "id": "1FC9rP-7_Rlm7n3Lx9hzXVIvIfBTHBS_J",
       "chemin": "veille/packages/py/utils/src/utils/telemetry.py",
       "sha256": "4c88a95eb6df2c33798ec2e44d761cd27bec00111637672ad305a578c765929d"
+    },
+    {
+      "id": "1HeAV7IRHc8xanG7phnKQhTDDRUpt4eRG",
+      "chemin": "veille/apps/worker/src/worker/workflows/lecture_ovh.py",
+      "sha256": "09fc55d7cd66b25bfc7cc1189b3861de4d15dc72e6eb0593e7bcd8cd45cd486c"
     }
   ]
 }
