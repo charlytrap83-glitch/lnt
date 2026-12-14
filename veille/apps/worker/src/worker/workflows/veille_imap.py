@@ -546,6 +546,26 @@ async def lire_attache(uid: int) -> dict:
             return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"uid {uid} introuvable en INBOX", "pieces": []}
         msg = email.message_from_bytes(brut, policy=email.policy.default)
         pieces = _extraire_pieces(msg)
+        apercu = ""
+        urls_images = []
+        try:
+            apercu = msg.get_body(preferencelist=("plain", "html")).get_content() if msg.get_body(preferencelist=("plain", "html")) else ""
+        except Exception:
+            apercu = ""
+        try:
+            html = msg.get_body(preferencelist=("html",))
+            html_txt = html.get_content() if html else ""
+            if html_txt:
+                vus = set()
+                for m_ in __import__("re").finditer(r"""(?:src|href)\s*=\s*["']([^"']+)["']""", html_txt):
+                    u = m_.group(1)
+                    if u.startswith(("http://", "https://", "data:image")) and u not in vus:
+                        vus.add(u)
+                        urls_images.append(u[:400])
+                    if len(urls_images) >= 20:
+                        break
+        except Exception:
+            urls_images = []
         return {
             "mode": "attache",
             "ok": True,
@@ -555,6 +575,8 @@ async def lire_attache(uid: int) -> dict:
             "date": _entete(msg, "Date"),
             "nb": len(pieces),
             "pieces": pieces,
+            "apercu": (apercu or "")[:1500],
+            "urls": urls_images,
             "erreur": None,
         }
     except Exception as e:
