@@ -566,6 +566,25 @@ async def lire_attache(uid: int) -> dict:
                         break
         except Exception:
             urls_images = []
+        # logos de signature heberges a distance : telecharges comme des pieces
+        for u in [x for x in urls_images if x.startswith("http")][:6]:
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as rep:
+                    ctype = rep.headers.get("Content-Type", "") or ""
+                    brut = rep.read(500_001)
+                if brut and ctype.startswith("image/") and 0 < len(brut) <= 500_000:
+                    pieces.append({
+                        "nom": (u.rsplit("/", 1)[-1][:80] or "logo-signature"),
+                        "mime": ctype.split(";")[0].strip(),
+                        "taille": len(brut),
+                        "inline": True,
+                        "b64": _base64.b64encode(brut).decode("ascii"),
+                        "distant": True,
+                        "url": u[:250],
+                    })
+            except Exception:
+                pass
         return {
             "mode": "attache",
             "ok": True,
