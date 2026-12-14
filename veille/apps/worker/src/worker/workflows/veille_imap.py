@@ -5,6 +5,12 @@ Versions precedentes : le mode once remettait last_uid a zero (silence) et
 le daemon perdait ses resultats a chaque continue_as_new ; aucune candidature
 n etait accusee et aucun compte rendu emis sans une relance manuelle.
 
+VERSION 3.1 (14 dec. soir, demande de Charles : simplifier l extraction des logos) :
+  le mode "attache" est devenu UNE SEULE commande d extraction : {mode:"attache", uid:X}
+  renvoie directement les logos prets (pieces jointes/inline + images de signature
+  hebergees telechargees), plus d apercu ni d URLs brutes ; le mode "scan" (enquete
+  initiale) est supprime.
+
 VERSION 3 :
   - ETAT DURABLE dans le dossier IMAP dedie ST2027-Veille (cree par le
     workflow) : un message d etat JSON {last_uid, evenements, calendrier}.
@@ -47,6 +53,7 @@ import imaplib
 import json
 import os
 import smtplib
+import re
 import time
 import urllib.request
 from datetime import timedelta
@@ -289,12 +296,8 @@ class VeilleInput(BaseModel):
     # Mode "once" :
     depuis_uid: int = 0  # renvoyer les evenements d uid strictement superieur
     max_evenements: int = 60  # plafond de la reponse once
-    # Mode "attache" :
-    uid: int = 0  # uid du mail dont on recupere les pieces jointes (logos de clubs)
-    # Mode "scan" :
-    dossier: str = "*"  # "*" = tous les dossiers ; sinon nom IMAP d un dossier
-    filtre: str = ""  # sous-chaine cherchee dans From (insensible a la casse), vide = tous
-    scan_max: int = 60  # plafond de mails listes par dossier (les plus recents)
+    # Mode "attache" (extraction des logos d un mail, une seule commande) :
+    uid: int = 0  # uid du mail dont on extrait les logos
 
 
 def _mdp() -> str | None:
@@ -344,59 +347,82 @@ def _uids_depuis(m: imaplib.IMAP4_SSL, dossier: str) -> list:
     return []
 
 
-def _extraire_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_pieces: int = 6, profondeur: int = 0) -> list:
-    """Liste les pieces jointes et images inline d un mail.
+def _images_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_images: int = 6) -> list:
+    """Images incluses dans le mail (pieces jointes ou inline), b64 pret.
 
-    Le b64 n est fourni que pour les images sous le plafond (usage : logos de clubs).
-    Les autres types (PDF, etc.) sont listes avec leur taille seulement.
-    walk() traverse aussi les mails attaches (.eml) : leurs pieces sont
-    listees avec le prefixe "eml::". Les parts sans nom ni cid ne sont
-    gardees que si elles se declarent "attachment".
+    Un logo envoye par un club est soit une piece jointe, soit une image
+    inline. Les autres types (PDF, etc.) ne sont pas des logos : ignores.
+    Le b64 n est fourni que sous le plafond (usage : BIBLIOTHEQUE du CRM).
     """
-    pieces = []
-    i = 0
+    images = []
     for part in msg.walk():
-        i += 1
-        if part.get_content_maintype() == "message":
-            # mail attache : le lister ; walk() listera aussi ses propres pieces
-            pieces.append({
-                "nom": part.get_filename() or "mail-eml",
-                "mime": part.get_content_type(),
-                "taille": len(part.get_payload(decode=True) or b""),
-                "inline": (part.get_content_disposition() or "") != "attachment",
-                "b64": "",
-            })
-            if len(pieces) >= max_pieces:
-                break
-            continue
-        if part.get_content_maintype() == "text":
-            continue
-        nom = part.get_filename() or ""
-        cid = (part.get("Content-ID") or "").strip()
-        disp = (part.get_content_disposition() or "").strip()
-        if not nom and not cid:
-            # part anonyme : ne garder que les vraies pieces jointes explicites
-            if disp != "attachment":
-                continue
-            nom = f"part-{i}"
-        if nom.lower().endswith((".dat", ".p7s", ".bin")):
-            continue
-        if part.is_multipart():
+        if part.get_content_maintype() != "image":
             continue
         brut = part.get_payload(decode=True) or b""
-        piece = {
-            "nom": (nom or cid or "sans-nom"),
+        if not brut:
+            continue
+        nom = part.get_filename() or (part.get("Content-ID") or "").strip() or "sans-nom"
+        images.append({
+            "nom": nom[:80],
             "mime": part.get_content_type(),
             "taille": len(brut),
-            "inline": disp != "attachment",
-            "b64": "",
-        }
-        if part.get_content_maintype() == "image" and 0 < len(brut) <= plafond_octets:
-            piece["b64"] = _base64.b64encode(brut).decode("ascii")
-        pieces.append(piece)
-        if len(pieces) >= max_pieces:
+            "origine": "piece",
+            "url": "",
+            "b64": _base64.b64encode(brut).decode("ascii") if len(brut) <= plafond_octets else "",
+        })
+        if len(images) >= max_images:
             break
-    return pieces
+    return images
+
+
+def _urls_images(msg: email.message.EmailMessage, max_urls: int = 6) -> list:
+    """URLs http(s) des images hebergees a distance, referencees par le HTML.
+
+    Les mails de clubs portent souvent le logo dans la signature graphique :
+    l image est hebergee (ex. Gmail) et ne figure PAS dans les pieces jointes.
+    """
+    try:
+        html = msg.get_body(preferencelist=("html",))
+        texte = html.get_content() if html else ""
+    except Exception:
+        return []
+    vues, urls = set(), []
+    for m_ in re.finditer(r"""(?:src|href)\s*=\s*["']([^"']+)["']""", texte or ""):
+        u = m_.group(1)
+        if u.startswith(("http://", "https://")) and u not in vues:
+            vues.add(u)
+            urls.append(u[:400])
+        if len(urls) >= max_urls:
+            break
+    return urls
+
+
+def _images_signature(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_images: int = 6) -> list:
+    """Telecharge les images de signature hebergees a distance (lecture seule).
+
+    Chaque URL de _urls_images est telechargee (timeout 20 s) ; seules les
+    reponses de type image sous le plafond sont gardee, b64 pret.
+    """
+    images = []
+    for u in _urls_images(msg)[:max_images]:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=20) as rep:
+                ctype = (rep.headers.get("Content-Type") or "").split(";")[0].strip()
+                brut = rep.read(plafond_octets + 1)
+        except Exception:
+            continue
+        if brut and ctype.startswith("image/") and 0 < len(brut) <= plafond_octets:
+            images.append({
+                "nom": (u.rsplit("/", 1)[-1][:80] or "logo-signature"),
+                "mime": ctype,
+                "taille": len(brut),
+                "origine": "signature",
+                "url": u[:250],
+                "b64": _base64.b64encode(brut).decode("ascii"),
+            })
+    return images
+
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=3))
 async def lire_etat() -> dict:
@@ -528,14 +554,16 @@ async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=5))
 async def lire_attache(uid: int) -> dict:
-    """Recupere les pieces jointes d un mail par UID (lecture seule, BODY.PEEK).
+    """Extraction des logos d un mail par UID, en une seule commande.
 
-    Renvoie les metadonnees de toutes les pieces et le b64 des images (logos).
-    Ne touche a rien : ni marque lu, ni deplacement, ni accusé.
+    Renvoie les images pretes a integrer a la BIBLIOTHEQUE du CRM : pieces
+    jointes/inline du mail (origine "piece") et logos de signature heberges
+    a distance, telecharges (origine "signature"). Lecture seule stricte :
+    BODY.PEEK, rien n est marque lu, aucun envoi.
     """
     mdp = _mdp()
     if not mdp:
-        return {"mode": "attache", "ok": False, "uid": uid, "erreur": "ST2027_OVH_PASSWORD absent", "pieces": []}
+        return {"mode": "attache", "ok": False, "uid": uid, "erreur": "ST2027_OVH_PASSWORD absent", "logos": []}
     m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
     try:
         m.login(COMPTE, mdp)
@@ -543,48 +571,9 @@ async def lire_attache(uid: int) -> dict:
         typ, data = m.uid("fetch", str(uid), "(BODY.PEEK[])")
         brut = data[0][1] if typ == "OK" and data and isinstance(data[0], tuple) else b""
         if not brut:
-            return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"uid {uid} introuvable en INBOX", "pieces": []}
+            return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"uid {uid} introuvable en INBOX", "logos": []}
         msg = email.message_from_bytes(brut, policy=email.policy.default)
-        pieces = _extraire_pieces(msg)
-        apercu = ""
-        urls_images = []
-        try:
-            apercu = msg.get_body(preferencelist=("plain", "html")).get_content() if msg.get_body(preferencelist=("plain", "html")) else ""
-        except Exception:
-            apercu = ""
-        try:
-            html = msg.get_body(preferencelist=("html",))
-            html_txt = html.get_content() if html else ""
-            if html_txt:
-                vus = set()
-                for m_ in __import__("re").finditer(r"""(?:src|href)\s*=\s*["']([^"']+)["']""", html_txt):
-                    u = m_.group(1)
-                    if u.startswith(("http://", "https://", "data:image")) and u not in vus:
-                        vus.add(u)
-                        urls_images.append(u[:400])
-                    if len(urls_images) >= 20:
-                        break
-        except Exception:
-            urls_images = []
-        # logos de signature heberges a distance : telecharges comme des pieces
-        for u in [x for x in urls_images if x.startswith("http")][:6]:
-            try:
-                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=20) as rep:
-                    ctype = rep.headers.get("Content-Type", "") or ""
-                    brut = rep.read(500_001)
-                if brut and ctype.startswith("image/") and 0 < len(brut) <= 500_000:
-                    pieces.append({
-                        "nom": (u.rsplit("/", 1)[-1][:80] or "logo-signature"),
-                        "mime": ctype.split(";")[0].strip(),
-                        "taille": len(brut),
-                        "inline": True,
-                        "b64": _base64.b64encode(brut).decode("ascii"),
-                        "distant": True,
-                        "url": u[:250],
-                    })
-            except Exception:
-                pass
+        logos = _images_pieces(msg) + _images_signature(msg)
         return {
             "mode": "attache",
             "ok": True,
@@ -592,14 +581,12 @@ async def lire_attache(uid: int) -> dict:
             "de": _entete(msg, "From"),
             "sujet": _entete(msg, "Subject"),
             "date": _entete(msg, "Date"),
-            "nb": len(pieces),
-            "pieces": pieces,
-            "apercu": (apercu or "")[:1500],
-            "urls": urls_images,
+            "nb": len(logos),
+            "logos": logos,
             "erreur": None,
         }
     except Exception as e:
-        return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "pieces": []}
+        return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "logos": []}
     finally:
         try:
             m.logout()
@@ -607,82 +594,6 @@ async def lire_attache(uid: int) -> dict:
             pass
 
 
-@workflows.activity(start_to_close_timeout=timedelta(minutes=5))
-async def scan_dossiers(dossier: str, filtre: str, scan_max: int) -> dict:
-    """Liste les mails et leurs pieces sur un ou tous les dossiers (lecture seule).
-
-    Usage : retrouver un mail par expedient (filtre sur From) dans tous les
-    dossiers OVH, avec les noms des pieces jointes. BODY.PEEK, rien n est marque lu.
-    """
-    mdp = _mdp()
-    if not mdp:
-        return {"mode": "scan", "ok": False, "erreur": "ST2027_OVH_PASSWORD absent", "dossiers": []}
-    m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
-    try:
-        m.login(COMPTE, mdp)
-        noms_dossiers = []
-        if dossier and dossier != "*":
-            noms_dossiers = [dossier]
-        else:
-            typ, data = m.list()
-            if typ == "OK" and data:
-                for ligne in data:
-                    morceaux = (ligne.decode("utf-8", "replace") if isinstance(ligne, bytes) else str(ligne)).rsplit(" ", 1)
-                    if len(morceaux) == 2:
-                        noms_dossiers.append(morceaux[1].strip('"'))
-        dossiers = []
-        for d in noms_dossiers:
-            try:
-                typ, data = m.select(d, readonly=True)
-                if typ != "OK":
-                    continue
-                typ, data = m.uid("search", None, "ALL")
-                uids = (data[0].decode().split() if typ == "OK" and data and data[0] else [])
-                total = len(uids)
-                a_scanner = uids[-max(1, min(scan_max, total)):] if uids else []
-                mails = []
-                for u in a_scanner:
-                    typ, hdata = m.uid("fetch", u, "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
-                    if typ != "OK" or not hdata or not isinstance(hdata[0], tuple):
-                        continue
-                    try:
-                        hm = email.message_from_bytes(hdata[0][1], policy=email.policy.default)
-                    except Exception:
-                        continue
-                    de = _entete(hm, "From")
-                    if filtre and filtre.lower() not in de.lower():
-                        continue
-                    pieces_noms = []
-                    typ, cdata = m.uid("fetch", u, "(BODY.PEEK[])")
-                    brut = cdata[0][1] if typ == "OK" and cdata and isinstance(cdata[0], tuple) else b""
-                    if brut:
-                        try:
-                            cm = email.message_from_bytes(brut, policy=email.policy.default)
-                            pieces_noms = [p["nom"] + ":" + str(p["taille"]) for p in _extraire_pieces(cm)]
-                        except Exception:
-                            pieces_noms = ["erreur-analyse"]
-                    mails.append({
-                        "uid": int(u),
-                        "de": de[:120],
-                        "sujet": _entete(hm, "Subject")[:140],
-                        "date": _entete(hm, "Date")[:40],
-                        "pieces": pieces_noms,
-                    })
-                if mails or not filtre:
-                    dossiers.append({"nom": d, "total": total, "nb_scannes": len(a_scanner), "mails": mails})
-            except Exception:
-                continue
-        return {"mode": "scan", "ok": True, "erreur": None, "dossiers": dossiers}
-    except Exception as e:
-        return {"mode": "scan", "ok": False, "erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "dossiers": []}
-    finally:
-        try:
-            m.logout()
-        except Exception:
-            pass
-
-
-@workflows.activity(start_to_close_timeout=timedelta(minutes=3))
 async def deja_envoyes() -> dict:
     """C3 : couples (adresse, sujet) presents dans INBOX.Envoyes (idempotence).
 
@@ -830,10 +741,6 @@ class VeilleImap:
             if data.uid <= 0:
                 return {"mode": "attache", "ok": False, "erreur": "attache requiert uid>0", "pieces": []}
             return await lire_attache(data.uid)
-
-        # --- mode scan : retrouver un mail et ses pieces sur les dossiers OVH ---
-        if data.mode == "scan":
-            return await scan_dossiers(data.dossier, data.filtre, data.scan_max)
 
         # --- mode init : outil de migration unique, force:true obligatoire ---
         if data.mode == "init":
