@@ -291,6 +291,10 @@ class VeilleInput(BaseModel):
     max_evenements: int = 60  # plafond de la reponse once
     # Mode "attache" :
     uid: int = 0  # uid du mail dont on recupere les pieces jointes (logos de clubs)
+    # Mode "scan" :
+    dossier: str = "*"  # "*" = tous les dossiers ; sinon nom IMAP d un dossier
+    filtre: str = ""  # sous-chaine cherchee dans From (insensible a la casse), vide = tous
+    scan_max: int = 60  # plafond de mails listes par dossier (les plus recents)
 
 
 def _mdp() -> str | None:
@@ -340,26 +344,48 @@ def _uids_depuis(m: imaplib.IMAP4_SSL, dossier: str) -> list:
     return []
 
 
-def _extraire_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_pieces: int = 6) -> list:
+def _extraire_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_pieces: int = 6, profondeur: int = 0) -> list:
     """Liste les pieces jointes et images inline d un mail.
 
     Le b64 n est fourni que pour les images sous le plafond (usage : logos de clubs).
     Les autres types (PDF, etc.) sont listes avec leur taille seulement.
+    walk() traverse aussi les mails attaches (.eml) : leurs pieces sont
+    listees avec le prefixe "eml::". Les parts sans nom ni cid ne sont
+    gardees que si elles se declarent "attachment".
     """
     pieces = []
+    i = 0
     for part in msg.walk():
-        if part.is_multipart() or part.get_content_maintype() == "text":
+        i += 1
+        if part.get_content_maintype() == "message":
+            # mail attache : le lister ; walk() listera aussi ses propres pieces
+            pieces.append({
+                "nom": part.get_filename() or "mail-eml",
+                "mime": part.get_content_type(),
+                "taille": len(part.get_payload(decode=True) or b""),
+                "inline": (part.get_content_disposition() or "") != "attachment",
+                "b64": "",
+            })
+            if len(pieces) >= max_pieces:
+                break
+            continue
+        if part.get_content_maintype() == "text":
             continue
         nom = part.get_filename() or ""
         cid = (part.get("Content-ID") or "").strip()
         disp = (part.get_content_disposition() or "").strip()
         if not nom and not cid:
-            continue
+            # part anonyme : ne garder que les vraies pieces jointes explicites
+            if disp != "attachment":
+                continue
+            nom = f"part-{i}"
         if nom.lower().endswith((".dat", ".p7s", ".bin")):
+            continue
+        if part.is_multipart():
             continue
         brut = part.get_payload(decode=True) or b""
         piece = {
-            "nom": nom or (cid or "sans-nom"),
+            "nom": (nom or cid or "sans-nom"),
             "mime": part.get_content_type(),
             "taille": len(brut),
             "inline": disp != "attachment",
@@ -371,7 +397,6 @@ def _extraire_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_
         if len(pieces) >= max_pieces:
             break
     return pieces
-
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=3))
 async def lire_etat() -> dict:
@@ -541,6 +566,81 @@ async def lire_attache(uid: int) -> dict:
             pass
 
 
+@workflows.activity(start_to_close_timeout=timedelta(minutes=5))
+async def scan_dossiers(dossier: str, filtre: str, scan_max: int) -> dict:
+    """Liste les mails et leurs pieces sur un ou tous les dossiers (lecture seule).
+
+    Usage : retrouver un mail par expedient (filtre sur From) dans tous les
+    dossiers OVH, avec les noms des pieces jointes. BODY.PEEK, rien n est marque lu.
+    """
+    mdp = _mdp()
+    if not mdp:
+        return {"mode": "scan", "ok": False, "erreur": "ST2027_OVH_PASSWORD absent", "dossiers": []}
+    m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
+    try:
+        m.login(COMPTE, mdp)
+        noms_dossiers = []
+        if dossier and dossier != "*":
+            noms_dossiers = [dossier]
+        else:
+            typ, data = m.list()
+            if typ == "OK" and data:
+                for ligne in data:
+                    morceaux = (ligne.decode("utf-8", "replace") if isinstance(ligne, bytes) else str(ligne)).rsplit(" ", 1)
+                    if len(morceaux) == 2:
+                        noms_dossiers.append(morceaux[1].strip('"'))
+        dossiers = []
+        for d in noms_dossiers:
+            try:
+                typ, data = m.select(d, readonly=True)
+                if typ != "OK":
+                    continue
+                typ, data = m.uid("search", None, "ALL")
+                uids = (data[0].decode().split() if typ == "OK" and data and data[0] else [])
+                total = len(uids)
+                a_scanner = uids[-max(1, min(scan_max, total)):] if uids else []
+                mails = []
+                for u in a_scanner:
+                    typ, hdata = m.uid("fetch", u, "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
+                    if typ != "OK" or not hdata or not isinstance(hdata[0], tuple):
+                        continue
+                    try:
+                        hm = email.message_from_bytes(hdata[0][1], policy=email.policy.default)
+                    except Exception:
+                        continue
+                    de = _entete(hm, "From")
+                    if filtre and filtre.lower() not in de.lower():
+                        continue
+                    pieces_noms = []
+                    typ, cdata = m.uid("fetch", u, "(BODY.PEEK[])")
+                    brut = cdata[0][1] if typ == "OK" and cdata and isinstance(cdata[0], tuple) else b""
+                    if brut:
+                        try:
+                            cm = email.message_from_bytes(brut, policy=email.policy.default)
+                            pieces_noms = [p["nom"] + ":" + str(p["taille"]) for p in _extraire_pieces(cm)]
+                        except Exception:
+                            pieces_noms = ["erreur-analyse"]
+                    mails.append({
+                        "uid": int(u),
+                        "de": de[:120],
+                        "sujet": _entete(hm, "Subject")[:140],
+                        "date": _entete(hm, "Date")[:40],
+                        "pieces": pieces_noms,
+                    })
+                if mails or not filtre:
+                    dossiers.append({"nom": d, "total": total, "nb_scannes": len(a_scanner), "mails": mails})
+            except Exception:
+                continue
+        return {"mode": "scan", "ok": True, "erreur": None, "dossiers": dossiers}
+    except Exception as e:
+        return {"mode": "scan", "ok": False, "erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "dossiers": []}
+    finally:
+        try:
+            m.logout()
+        except Exception:
+            pass
+
+
 @workflows.activity(start_to_close_timeout=timedelta(minutes=3))
 async def deja_envoyes() -> dict:
     """C3 : couples (adresse, sujet) presents dans INBOX.Envoyes (idempotence).
@@ -689,6 +789,10 @@ class VeilleImap:
             if data.uid <= 0:
                 return {"mode": "attache", "ok": False, "erreur": "attache requiert uid>0", "pieces": []}
             return await lire_attache(data.uid)
+
+        # --- mode scan : retrouver un mail et ses pieces sur les dossiers OVH ---
+        if data.mode == "scan":
+            return await scan_dossiers(data.dossier, data.filtre, data.scan_max)
 
         # --- mode init : outil de migration unique, force:true obligatoire ---
         if data.mode == "init":
