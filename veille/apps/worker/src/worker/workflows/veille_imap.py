@@ -5,6 +5,12 @@ Versions precedentes : le mode once remettait last_uid a zero (silence) et
 le daemon perdait ses resultats a chaque continue_as_new ; aucune candidature
 n etait accusee et aucun compte rendu emis sans une relance manuelle.
 
+VERSION 3.5 (14 dec. soir) : BUG CRITIQUE corrige : le decorateur d activite
+  manquait sur deja_envoyes (perdu a la v3.2) : tout cycle daemon detectant un
+  nouveau mail crashait dans le sandbox (os.environ interdit hors activite)
+  AVANT l ecriture de l etat durable, le journal restait fige et le segment
+  restait bloque en RUNNING. Le decorateur est restaure.
+
 VERSION 3.4 (14 dec. soir) : plafond des pieces passe a 3 Mo et nombre
   max a 10 : les dossiers de candidature complets (diplomes compresses,
   formulaires) doivent etre transferables vers le Drive en une extraction.
@@ -705,6 +711,7 @@ async def lire_attache(uid: int, tous: bool = False, dossier: str = "INBOX") -> 
             pass
 
 
+@workflows.activity(start_to_close_timeout=timedelta(minutes=3))
 async def deja_envoyes() -> dict:
     """C3 : couples (adresse, sujet) presents dans INBOX.Envoyes (idempotence).
 
