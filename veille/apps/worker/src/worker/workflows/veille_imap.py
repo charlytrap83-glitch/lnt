@@ -5,6 +5,10 @@ Versions precedentes : le mode once remettait last_uid a zero (silence) et
 le daemon perdait ses resultats a chaque continue_as_new ; aucune candidature
 n etait accusee et aucun compte rendu emis sans une relance manuelle.
 
+VERSION 3.2 (14 dec. soir) : option "tous" du mode attache : extraire aussi les
+  pieces non-image (formulaires, factures) pour les transferts vers le dossier
+  Drive de depot du club ; le champ de sortie est "pieces" (logos ET documents).
+
 VERSION 3.1 (14 dec. soir, demande de Charles : simplifier l extraction des logos) :
   le mode "attache" est devenu UNE SEULE commande d extraction : {mode:"attache", uid:X}
   renvoie directement les logos prets (pieces jointes/inline + images de signature
@@ -296,8 +300,9 @@ class VeilleInput(BaseModel):
     # Mode "once" :
     depuis_uid: int = 0  # renvoyer les evenements d uid strictement superieur
     max_evenements: int = 60  # plafond de la reponse once
-    # Mode "attache" (extraction des logos d un mail, une seule commande) :
-    uid: int = 0  # uid du mail dont on extrait les logos
+    # Mode "attache" (extraction des pieces d un mail, une seule commande) :
+    uid: int = 0  # uid du mail dont on extrait les pieces
+    tous: bool = False  # False = images seules (logos) ; True = toutes pieces (formulaires, factures...)
 
 
 def _mdp() -> str | None:
@@ -347,22 +352,25 @@ def _uids_depuis(m: imaplib.IMAP4_SSL, dossier: str) -> list:
     return []
 
 
-def _images_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_images: int = 6) -> list:
-    """Images incluses dans le mail (pieces jointes ou inline), b64 pret.
+def _pieces_mail(msg: email.message.EmailMessage, tous: bool = False, plafond_octets: int = 500_000, max_pieces: int = 6) -> list:
+    """Pieces du mail (jointes ou inline), b64 pret sous le plafond.
 
-    Un logo envoye par un club est soit une piece jointe, soit une image
-    inline. Les autres types (PDF, etc.) ne sont pas des logos : ignores.
-    Le b64 n est fourni que sous le plafond (usage : BIBLIOTHEQUE du CRM).
+    Par defaut : images seules (un logo de club est soit une piece jointe,
+    soit une image inline ; PDF et autres types ne sont pas des logos).
+    tous=True : toutes les pieces (formulaires, factures...), pour le
+    transfert des documents d un mail vers le dossier de depot du club.
     """
-    images = []
+    pieces = []
     for part in msg.walk():
-        if part.get_content_maintype() != "image":
+        if part.get_content_maintype() == "text":
+            continue
+        if part.get_content_maintype() != "image" and not tous:
             continue
         brut = part.get_payload(decode=True) or b""
         if not brut:
             continue
         nom = part.get_filename() or (part.get("Content-ID") or "").strip() or "sans-nom"
-        images.append({
+        pieces.append({
             "nom": nom[:80],
             "mime": part.get_content_type(),
             "taille": len(brut),
@@ -370,9 +378,9 @@ def _images_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_00
             "url": "",
             "b64": _base64.b64encode(brut).decode("ascii") if len(brut) <= plafond_octets else "",
         })
-        if len(images) >= max_images:
+        if len(pieces) >= max_pieces:
             break
-    return images
+    return pieces
 
 
 def _urls_images(msg: email.message.EmailMessage, max_urls: int = 6) -> list:
@@ -553,12 +561,14 @@ async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
 
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=5))
-async def lire_attache(uid: int) -> dict:
-    """Extraction des logos d un mail par UID, en une seule commande.
+async def lire_attache(uid: int, tous: bool = False) -> dict:
+    """Extraction des pieces d un mail par UID, en une seule commande.
 
-    Renvoie les images pretes a integrer a la BIBLIOTHEQUE du CRM : pieces
-    jointes/inline du mail (origine "piece") et logos de signature heberges
-    a distance, telecharges (origine "signature"). Lecture seule stricte :
+    Par defaut : les images pretes a integrer a la BIBLIOTHEQUE du CRM
+    (pieces jointes/inline du mail, origine "piece", et logos de signature
+    heberges a distance telecharges, origine "signature"). tous=True :
+    toutes les pieces du mail (formulaires, factures...) pour transfert
+    vers le dossier Drive de depot du club. Lecture seule stricte :
     BODY.PEEK, rien n est marque lu, aucun envoi.
     """
     mdp = _mdp()
@@ -573,7 +583,7 @@ async def lire_attache(uid: int) -> dict:
         if not brut:
             return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"uid {uid} introuvable en INBOX", "logos": []}
         msg = email.message_from_bytes(brut, policy=email.policy.default)
-        logos = _images_pieces(msg) + _images_signature(msg)
+        pieces = _pieces_mail(msg, tous) + _images_signature(msg)
         return {
             "mode": "attache",
             "ok": True,
@@ -581,8 +591,8 @@ async def lire_attache(uid: int) -> dict:
             "de": _entete(msg, "From"),
             "sujet": _entete(msg, "Subject"),
             "date": _entete(msg, "Date"),
-            "nb": len(logos),
-            "logos": logos,
+            "nb": len(pieces),
+            "pieces": pieces,
             "erreur": None,
         }
     except Exception as e:
@@ -740,7 +750,7 @@ class VeilleImap:
         if data.mode == "attache":
             if data.uid <= 0:
                 return {"mode": "attache", "ok": False, "erreur": "attache requiert uid>0", "pieces": []}
-            return await lire_attache(data.uid)
+            return await lire_attache(data.uid, data.tous)
 
         # --- mode init : outil de migration unique, force:true obligatoire ---
         if data.mode == "init":

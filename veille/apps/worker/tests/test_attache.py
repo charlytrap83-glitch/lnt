@@ -4,7 +4,7 @@ import base64 as b64
 import email
 import email.policy
 
-from worker.workflows.veille_imap import VeilleInput, _images_pieces, _urls_images
+from worker.workflows.veille_imap import VeilleInput, _pieces_mail, _urls_images
 
 
 def _mail_synthetique() -> email.message.EmailMessage:
@@ -48,8 +48,8 @@ def test_veille_input_attache_explicite() -> None:
     assert VeilleInput().uid == 0  # aucun uid par defaut : rien n est extrait sans le demander
 
 
-def test_images_pieces_logos_seuls() -> None:
-    logos = _images_pieces(_mail_synthetique())
+def test_pieces_mail_logos_seuls_par_defaut() -> None:
+    logos = _pieces_mail(_mail_synthetique())
     assert len(logos) == 2  # png attachee + jpeg inline ; le pdf n est pas un logo
     png = next(p for p in logos if p["nom"] == "logo.png")
     assert png["mime"] == "image/png" and png["origine"] == "piece"
@@ -58,8 +58,8 @@ def test_images_pieces_logos_seuls() -> None:
     assert inline["origine"] == "piece" and inline["mime"] == "image/jpeg"
 
 
-def test_images_pieces_plafond() -> None:
-    logos = _images_pieces(_mail_synthetique(), plafond_octets=50)  # plafond absurde
+def test_pieces_mail_plafond() -> None:
+    logos = _pieces_mail(_mail_synthetique(), plafond_octets=50)  # plafond absurde
     assert len(logos) == 2 and all(p["b64"] == "" for p in logos)
     assert all(p["taille"] > 0 for p in logos)
 
@@ -69,3 +69,12 @@ def test_urls_images_signature_distante() -> None:
     assert "https://exemple.fr/logo-signature.png" in urls  # logo heberge dans la signature
     assert all(u.startswith(("http://", "https://")) for u in urls)
     assert len(_urls_images(_mail_synthetique(), max_urls=1)) == 1  # plafond respecte
+
+
+def test_pieces_mail_tous_inclut_le_pdf() -> None:
+    pieces = _pieces_mail(_mail_synthetique(), tous=True)
+    noms = [p["nom"] for p in pieces]
+    assert noms == ["logo.png", "<logo-inline>", "dossier.pdf"]  # formulaire/facture inclus
+    pdf = next(p for p in pieces if p["mime"] == "application/pdf")
+    assert pdf["origine"] == "piece" and pdf["taille"] > 0 and pdf["b64"]
+
