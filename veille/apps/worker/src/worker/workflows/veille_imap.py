@@ -530,10 +530,11 @@ async def lister_dossiers() -> dict:
         dossiers = []
         for ligne in (data or []):
             texte = ligne.decode("utf-8", "replace") if isinstance(ligne, bytes) else str(ligne)
-            if '"' in texte:
-                nom = texte.rstrip().split('"')[-2]
-            else:
-                nom = texte.rstrip().split(" / ")[-1]
+            # format LIST : (\\Flags) "delim" Nom  (nom eventuellement quotte)
+            m_ = re.match(r'^\([^)]*\)\s+"[^"]*"\s+"?([^"]+?)"?\s*$', texte.strip())
+            nom = m_.group(1).strip() if m_ else texte.strip()
+            if not nom:
+                continue
             styp, sdata = m.status(nom, "(MESSAGES)")
             nb = 0
             if styp == "OK" and sdata and sdata[0]:
