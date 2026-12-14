@@ -275,7 +275,7 @@ SIGNATURE_PNG_BYTES = _base64.b64decode(SIGNATURE_B64)
 class VeilleInput(BaseModel):
     """Etat plat du workflow : memes champs pour le premier run et les continuations."""
 
-    mode: str = "once"  # "once" | "daemon" | "envoi" | "init" | "attache"
+    mode: str = "once"  # "once" | "daemon" | "envoi" | "init"
     last_uid: int = 0  # mode init : borne a forcer ; modes anciens : ignore
     interval_minutes: int = 12  # cadence du mode daemon
     # Mode "envoi" (champs ignores par once/daemon) :
@@ -289,8 +289,6 @@ class VeilleInput(BaseModel):
     # Mode "once" :
     depuis_uid: int = 0  # renvoyer les evenements d uid strictement superieur
     max_evenements: int = 60  # plafond de la reponse once
-    # Mode "attache" :
-    uid: int = 0  # uid du mail dont on recupere les pieces jointes (logos de clubs)
 
 
 def _mdp() -> str | None:
@@ -338,38 +336,6 @@ def _uids_depuis(m: imaplib.IMAP4_SSL, dossier: str) -> list:
     if typ == "OK" and data and data[0]:
         return [int(u) for u in data[0].split()]
     return []
-
-def _extraire_pieces(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_pieces: int = 6) -> list:
-    """Liste les pieces jointes et images inline d un mail.
-
-    Le b64 n est fourni que pour les images sous le plafond (usage : logos de clubs).
-    Les autres types (PDF, etc.) sont listes avec leur taille seulement.
-    """
-    pieces = []
-    for part in msg.walk():
-        if part.is_multipart() or part.get_content_maintype() == "text":
-            continue
-        nom = part.get_filename() or ""
-        cid = (part.get("Content-ID") or "").strip()
-        disp = (part.get_content_disposition() or "").strip()
-        if not nom and not cid:
-            continue
-        if nom.lower().endswith((".dat", ".p7s", ".bin")):
-            continue
-        brut = part.get_payload(decode=True) or b""
-        piece = {
-            "nom": nom or (cid or "sans-nom"),
-            "mime": part.get_content_type(),
-            "taille": len(brut),
-            "inline": disp != "attachment",
-            "b64": "",
-        }
-        if part.get_content_maintype() == "image" and 0 < len(brut) <= plafond_octets:
-            piece["b64"] = _base64.b64encode(brut).decode("ascii")
-        pieces.append(piece)
-        if len(pieces) >= max_pieces:
-            break
-    return pieces
 
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=3))
@@ -493,46 +459,6 @@ async def releve_imap(last_uid: int, avec_corps: bool = False) -> dict:
         }
     except Exception as e:  # resilience du daemon : l erreur remonte dans le resultat
         return {"erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "new_last_uid": last_uid, "messages": [], "total": None, "initialise": False}
-    finally:
-        try:
-            m.logout()
-        except Exception:
-            pass
-
-
-@workflows.activity(start_to_close_timeout=timedelta(minutes=5))
-async def lire_attache(uid: int) -> dict:
-    """Recupere les pieces jointes d un mail par UID (lecture seule, BODY.PEEK).
-
-    Renvoie les metadonnees de toutes les pieces et le b64 des images (logos).
-    Ne touche a rien : ni marque lu, ni deplacement, ni accusé.
-    """
-    mdp = _mdp()
-    if not mdp:
-        return {"mode": "attache", "ok": False, "uid": uid, "erreur": "ST2027_OVH_PASSWORD absent", "pieces": []}
-    m = imaplib.IMAP4_SSL(IMAP_HOST, IMAP_PORT)
-    try:
-        m.login(COMPTE, mdp)
-        m.select("INBOX", readonly=True)
-        typ, data = m.uid("fetch", str(uid), "(BODY.PEEK[])")
-        brut = data[0][1] if typ == "OK" and data and isinstance(data[0], tuple) else b""
-        if not brut:
-            return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"uid {uid} introuvable en INBOX", "pieces": []}
-        msg = email.message_from_bytes(brut, policy=email.policy.default)
-        pieces = _extraire_pieces(msg)
-        return {
-            "mode": "attache",
-            "ok": True,
-            "uid": uid,
-            "de": _entete(msg, "From"),
-            "sujet": _entete(msg, "Subject"),
-            "date": _entete(msg, "Date"),
-            "nb": len(pieces),
-            "pieces": pieces,
-            "erreur": None,
-        }
-    except Exception as e:
-        return {"mode": "attache", "ok": False, "uid": uid, "erreur": f"IMAP : {type(e).__name__} : {e}"[:400], "pieces": []}
     finally:
         try:
             m.logout()
@@ -682,12 +608,6 @@ class VeilleImap:
         # --- mode envoi : inchange (accuse manuel des sessions, accord Charles) ---
         if data.mode == "envoi":
             return await envoi_smtp(data.to, data.sujet, data.corps, data.cc, data.archiver)
-
-        # --- mode attache : pieces jointes d un mail, lecture seule (logos de clubs) ---
-        if data.mode == "attache":
-            if data.uid <= 0:
-                return {"mode": "attache", "ok": False, "erreur": "attache requiert uid>0", "pieces": []}
-            return await lire_attache(data.uid)
 
         # --- mode init : outil de migration unique, force:true obligatoire ---
         if data.mode == "init":
