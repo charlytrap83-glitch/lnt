@@ -5,6 +5,10 @@ Versions precedentes : le mode once remettait last_uid a zero (silence) et
 le daemon perdait ses resultats a chaque continue_as_new ; aucune candidature
 n etait accusee et aucun compte rendu emis sans une relance manuelle.
 
+VERSION 3.4 (14 dec. soir) : plafond des pieces passe a 3 Mo et nombre
+  max a 10 : les dossiers de candidature complets (diplomes compresses,
+  formulaires) doivent etre transferables vers le Drive en une extraction.
+
 VERSION 3.3 (14 dec. soir) : mode "dossiers" (diagnostic lecture seule) :
   {mode:"dossiers"} liste les dossiers IMAP avec leur nombre de mails ;
   {mode:"dossiers", dossier:"Junk"} liste les derniers mails d un dossier
@@ -363,7 +367,7 @@ def _uids_depuis(m: imaplib.IMAP4_SSL, dossier: str) -> list:
     return []
 
 
-def _pieces_mail(msg: email.message.EmailMessage, tous: bool = False, plafond_octets: int = 500_000, max_pieces: int = 6) -> list:
+def _pieces_mail(msg: email.message.EmailMessage, tous: bool = False, plafond_octets: int = 3_000_000, max_pieces: int = 10) -> list:
     """Pieces du mail (jointes ou inline), b64 pret sous le plafond.
 
     Par defaut : images seules (un logo de club est soit une piece jointe,
@@ -416,7 +420,7 @@ def _urls_images(msg: email.message.EmailMessage, max_urls: int = 6) -> list:
     return urls
 
 
-def _images_signature(msg: email.message.EmailMessage, plafond_octets: int = 500_000, max_images: int = 6) -> list:
+def _images_signature(msg: email.message.EmailMessage, plafond_octets: int = 3_000_000, max_images: int = 6) -> list:
     """Telecharge les images de signature hebergees a distance (lecture seule).
 
     Chaque URL de _urls_images est telechargee (timeout 20 s) ; seules les
