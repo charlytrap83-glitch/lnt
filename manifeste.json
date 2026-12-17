@@ -58,7 +58,7 @@
     {
       "id": "1VTKfo8kDQAAQxuYTb7VicKUrk2HsL4kf",
       "chemin": "veille/tools/uv.sh",
-      "sha256": "043f3f09283f65e97e126646702f596b4f3aee221b37465db2b19fddc098471f"
+      "sha256": "043f3f09283f65e97e126646702f596b4f3aee221b37465db2f19fddc098471f"
     },
     {
       "id": "1vo8lQQ6jN_fz_bLOwc_fXpBCQpTVMbjG",
@@ -148,7 +148,7 @@
     {
       "id": "1Li9n9MB-mEzIxEHUphoLnGwdUBD1h61T",
       "chemin": "veille/packages/py/env/src/env/_mistral_secrets.py",
-      "sha256": "99a579646bd6604078a90454ab30fbf19bc80bdcb3dd32e3edc4f597feb03c3dd"
+      "sha256": "99a579646bd660407a89054ab30fbf19bc80bdcb3dd32e3edc4f597feb03c3dd"
     },
     {
       "id": "1LN0YQIuhXLLfhkA0OnNaPBYPZpTwHaq-",
