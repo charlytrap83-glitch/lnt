@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-17T19:27";
+var VERSION="2026-12-17T20:00";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -911,6 +911,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"17 déc. 20h55",t:"SYS",n:184,txt:"Colonne Paiement ajoutée à la demande de Charles à l'export Excel du croisement (Suivi candidatures ST2027.xlsx) : chaque ligne de candidature confirmée porte désormais le suivi des frais d'inscription de 100 € par équipe et par catégorie, pointés à réception du règlement. L'état initial reprend les demandes de paiement exprimées par les clubs : virement demandé pour Roubaix Les Manchots (RIB, montant et libellé à envoyer) et Toulouse Touch (modalités à préciser), virement annoncé pour l'ASPTT Clermont Ouisti'Touch, prix et RIB demandés par Jacou Touch Montpellier, paiement annoncé par Hurricanes Touch Paris (mode à préciser) ; les autres lignes candidates portent « en attente ». Les nouvelles équipes demandées ne portent pas de statut tant que leur division d'accueil n'est pas validée. Le classeur exporté depuis le CRM et le canvas de suivi sont à jour ; le tableau du CRM reste inchangé, la colonne vit dans l'export."},
 {d:"17 déc. 20h25",t:"SYS",n:183,txt:"Dossier du Bordeaux Touch intégré à l'onglet Dépôts des clubs à la demande de Charles (pièce jointe du mail de candidature du 17 déc. 17h45) : la tuile du club affiche les deux pièces reçues par mail (formulaire d'inscription des joueuses pour l'équipe Féminine Elite, logo de signature du mail) avec le lien vers le dossier du club sur le Drive. Le formulaire liste quinze joueuses toutes en statut Compétition, neuf de Bordeaux Touch et six renforts du Baiona Touch, conforme à l'annonce de renforts de la candidature ; contact du dossier : Agathe Minot. L'affichage en temps réel ne liste que les pièces déposées sur la page publique de dépôt, rangées dans les sous-dossiers par type : les pièces reçues par mail sont donc intégrées directement par la veille, après vérification à l'octet."},
 {d:"17 déc. 17h45",t:"PART",n:182,txt:"Candidature de participation reçue le 17 déc. à 17h45 de Bordeaux Touch, organisateur de la J1 Mixtes : le club engage trois équipes, une Mixte en Elite (6e du brassage XI.2), une Féminine en Elite (15e du brassage XI.4) avec des renforts du Baiona Touch et une Homme en Elite (16e du brassage XI.3), places réservées jusqu’au 31 décembre. Fiche créée dans les candidatures, les trois lignes passent au statut candidat 2027 dans le croisement. Accusé de réception envoyé automatiquement par le workflow de veille à la détection du mail (texte type LNT, signature Touch France, LNT en copie), aucun envoi par la session. Les renforts Baiona Touch annoncés sur l’équipe Féminine éclarent l’entente demandée par le Baiona Touch dans sa candidature du 7 déc., l’articulation des deux demandes restant à l’étude de la LNT. Le club reste organisateur de la J1 Mixtes : dissociation organisation/candidatures respectée."},
 {d:"17 déc. 17h05",t:"PART",n:181,txt:"Confirmation du CanuTouch Lyon reçue le 17 déc. à 16h40 dans le fil de la demande de positionnement Super Touch 2027 : le club confirme sa participation en Men Nationale et en Mixte Nationale (6e du brassage XI.2 et 9e du brassage XI.3, places réservées jusqu'au 31 décembre) et indique essayer de monter une équipe Féminine avec des renforts, un retour du club étant attendu sur ce point. Fiche créée dans les candidatures, les deux lignes passent au statut candidat 2027 dans le croisement. Suite du fil déjà amorcé : aucun accusé automatique dû, aucun envoi par la veille."},
@@ -2580,6 +2581,7 @@ var CL_POS=[
 {c:"Femmes",z:"elite",q:"Les Braillards"}];
 var CL_ATT=[{c:"Mixtes",q:"USAR Touch (Acigné, Ratafia)",eq:"équipe Mixte, candidature du 29 nov. : maintien en National demandé après la descente sportive",date:"29 nov. 2026",rem:"cas à l'étude de la LNT : maintien ou sortie de Nationale 2 (repêchage possible si moins de 16 équipes), non positionnée dans une division"}];
 var CL_NP=[{q:"Arrows Nantes Touch",d:"17 déc. 2026"}];
+var CL_PAIEMENT={rbx:"virement demandé (RIB à envoyer)",tls:"virement demandé (modalités à préciser)",clf:"virement annoncé",jacou:"prix et RIB demandés",hurricanes:"paiement annoncé (mode à préciser)"};/* Suivi des paiements des frais d'inscription (100 € par équipe et par catégorie) pour l'export Excel du croisement : statut par club (clé logo), les lignes de candidature confirmée sans statut précis portent "en attente". État au 17 déc. 2026 : Roubaix Les Manchots, virement demandé par le trésorier (RIB, montant et libellé à envoyer) ; Toulouse Touch, virement demandé (un seul virement ou un par équipe, modalités à préciser) ; Clermont OuistiTouch, virements annoncés pour la semaine du 21 déc. ; Jacou Touch Montpellier, demande du prix et du RIB pour règlement ; Hurricanes Touch Paris, paiement annoncé (mode non précisé). Les paiements seront pointés à la réception du règlement. */
 var CL_DATA=null;
 function clCle(nom){for(var i=0;i<CL_CLES.length;i++){if(nom.indexOf(CL_CLES[i][0])>=0)return CL_CLES[i];}return null;}
 function clNp(nom){for(var i=0;i<CL_NP.length;i++){if(nom.indexOf(CL_NP[i].q)>=0)return CL_NP[i];}return null;}
@@ -2745,6 +2747,7 @@ function clXLSX(){
   push(cs(1,"",27)+cs(2,"Place disponible : place non attribuée au brassage",0));
   push(cs(1,"",28)+cs(2,"Nouvelle équipe demandée : positionnement pressenti dans la division d'accueil",0));
    push(cs(1,"",27)+cs(2,"Ne participera pas au ST 2027 : équipe classée qui a annoncé ne pas s'engager (place libérée)",0));
+  push(cs(2,"Paiement : frais d'inscription de 100 € par équipe et par catégorie, pointés à réception du règlement",0));
   var att=CL_ATT.filter(function(a){return a.c===cat;});
   if(att.length)push(cs(1,"",27)+cs(2,"En attente de décision LNT : nouvelle équipe demandée, cas à l'étude de la LNT, non positionnée dans une division",0));
   push("");
@@ -2752,8 +2755,8 @@ function clXLSX(){
    var ls=L.filter(function(l){return l.cat===cat&&l.div===d[0];});
    if(!ls.length)return;
    if(dejaDiv)push("");dejaDiv=1;
-   push(cs(1,"Divisions "+d[0]+" ("+d[1]+")",acc.b)+cs(2,"",acc.b)+cs(3,"",acc.b)+cs(4,"",acc.b)+cs(5,"",acc.b));
-   push(cs(1,"Rang",acc.h)+cs(2,"Équipe",acc.h)+cs(3,"Saison 2027",acc.h)+cs(4,"Reçue le",acc.h)+cs(5,"Remarque",acc.h));
+   push(cs(1,"Divisions "+d[0]+" ("+d[1]+")",acc.b)+cs(2,"",acc.b)+cs(3,"",acc.b)+cs(4,"",acc.b)+cs(5,"",acc.b)+cs(6,"",acc.b));
+   push(cs(1,"Rang",acc.h)+cs(2,"Équipe",acc.h)+cs(3,"Saison 2027",acc.h)+cs(4,"Reçue le",acc.h)+cs(5,"Remarque",acc.h)+cs(6,"Paiement",acc.h));
    ls.forEach(function(l){
     var nouv=l.nouv?1:0,dispo=(!nouv&&l.nom==="?"&&!l.np)?1:0,np=(!nouv&&!dispo&&l.np)?1:0,conf=(!nouv&&!dispo&&!np&&l.cand)?1:0;
     var b=nouv?22:(dispo?19:(np?29:(conf?13:16))),rg=nouv?23:(dispo?20:(np?20:(conf?14:17))),sx=nouv?24:(dispo?21:(np?21:(conf?15:18)));
@@ -2764,13 +2767,13 @@ function clXLSX(){
     else if(np)rem="positionnement reçu, place libérée pour les nouvelles équipes";
     else if(dispo)rem="place non attribuée au brassage";
     if(cat==="Femmes"&&!dispo&&!np){var pf=clPart(l.lg);if(pf&&pf.formF)rem=(rem?rem+" ; ":"")+pf.formF;}
-    push((nouv?cs(1,"-",rg):cn(1,l.r,rg))+cs(2,dispo?"":eq,b)+cs(3,stx,sx)+cs(4,rec,b)+cs(5,rem,b));
+    push((nouv?cs(1,"-",rg):cn(1,l.r,rg))+cs(2,dispo?"":eq,b)+cs(3,stx,sx)+cs(4,rec,b)+cs(5,rem,b)+cs(6,conf?(CL_PAIEMENT[l.lg]||"en attente"):"",b));
    });
   });
-  if(att.length){if(dejaDiv)push("");push(cs(1,"En attente de décision LNT (non positionnées dans une division)",acc.b)+cs(2,"",acc.b)+cs(3,"",acc.b)+cs(4,"",acc.b)+cs(5,"",acc.b));
-   push(cs(1,"Rang",acc.h)+cs(2,"Équipe",acc.h)+cs(3,"Saison 2027",acc.h)+cs(4,"Reçue le",acc.h)+cs(5,"Remarque",acc.h));
-   att.forEach(function(a){push(cs(1,"-",23)+cs(2,a.q+" : "+a.eq,22)+cs(3,"En attente de décision LNT",24)+cs(4,a.date,22)+cs(5,a.rem,22));});}
-  return feuille(rows,'<col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="44" customWidth="1"/><col min="3" max="3" width="24" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="40" customWidth="1"/>',acc.tab);}
+  if(att.length){if(dejaDiv)push("");push(cs(1,"En attente de décision LNT (non positionnées dans une division)",acc.b)+cs(2,"",acc.b)+cs(3,"",acc.b)+cs(4,"",acc.b)+cs(5,"",acc.b)+cs(6,"",acc.b));
+   push(cs(1,"Rang",acc.h)+cs(2,"Équipe",acc.h)+cs(3,"Saison 2027",acc.h)+cs(4,"Reçue le",acc.h)+cs(5,"Remarque",acc.h)+cs(6,"Paiement",acc.h));
+   att.forEach(function(a){push(cs(1,"-",23)+cs(2,a.q+" : "+a.eq,22)+cs(3,"En attente de décision LNT",24)+cs(4,a.date,22)+cs(5,a.rem,22)+cs(6,"",22));});}
+  return feuille(rows,'<col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="44" customWidth="1"/><col min="3" max="3" width="24" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="40" customWidth="1"/><col min="6" max="6" width="30" customWidth="1"/>',acc.tab);}
  function nouvSheet(){
   var r=1,rows=[];
   function push(c){rows.push('<row r="'+r+'">'+c+'</row>');r++;}
