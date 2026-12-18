@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-18T09:30";
+var VERSION="2026-12-18T09:50";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -911,6 +911,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"18 déc. 10h50",t:"SYS",n:189,txt:"Retour de Charles sur le classeur exporté : la ligne de présentation sous le titre de chaque onglet (ligne 2) est rétablie sur une seule ligne comme avant l ajustement des débordements, sans justification ni renvoi automatique ; le reste du classeur (couleurs, fonds, retour à la ligne des cellules de données) est inchangé."},
 {d:"18 déc. 10h30",t:"SYS",n:188,txt:"Demande de Charles : le libellé international de la catégorie mixte du Marseille Touch Rugby est retiré de tout le CRM, la notion ne devant plus y apparaître : fiche du club, croisement, recoupement, fenêtre des mails, alertes et journal sont alignés sur la seule catégorie Mixte, la priorité de candidature du club restant marquée ; le libellé Men Open du club et les libellés du Milly Touch Val's sont inchangés. Le trait de rature des clubs qui ne participeront pas au ST 2027 est retiré du croisement et de l'export Excel : les lignes des Arrows Nantes Touch restent distinctes, le code couleur rouge de l'export est conservé."},
 {d:"18 déc. 10h15",t:"SYS",n:187,txt:"Export Excel du croisement adapté à la demande de Charles pour éviter les débordements : retour à la ligne automatique dans les cellules, statuts centrés sur deux lignes si nécessaire, observations justifiées, notes de catégorie et règle des nouvelles équipes affichées sur plusieurs lignes, colonne Remarque élargie. Observations recroisées avec les données du CRM et le journal des mails (aucun nouveau message depuis le dernier relevé, dernier uid intégré 113) : le formulaire des joueuses du Bordeaux Touch, reçu le 17 déc. avec la candidature, est désormais pointé reçu sur la ligne Féminine du croisement (15 joueuses, dont 6 renforts du Baiona Touch). Le classeur exporté et le canvas de suivi sont à jour."},
 {d:"18 déc. 9h57",t:"SYS",n:186,txt:"Fonds des statuts de l export Excel du croisement moins pastel à la demande de Charles : les couleurs de fond de chaque statut sont foncées d un cran (vert, bleu, gris, violet, rose, orange sable) pour un contraste plus net, les couleurs des caractères et le contenu du classeur restent inchangés. Le classeur exporté depuis le CRM et le canvas de suivi sont à jour."},
@@ -2707,7 +2708,7 @@ function clXLSX(){
  +'<border><left style="thin"><color rgb="FFDFE3EE"/></left><right style="thin"><color rgb="FFDFE3EE"/></right><top style="thin"><color rgb="FFDFE3EE"/></top><bottom style="thin"><color rgb="FFDFE3EE"/></bottom><diagonal/></border></borders>'
  +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="37">'
  +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1"/></xf>'
- +'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="justify" vertical="top" wrapText="1"/></xf>'
+ +'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
  +'<xf numFmtId="0" fontId="9" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
  +'<xf numFmtId="0" fontId="11" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
