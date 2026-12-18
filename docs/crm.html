@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-18T08:28";
+var VERSION="2026-12-18T08:58";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -911,6 +911,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"18 déc. 9h57",t:"SYS",n:186,txt:"Fonds des statuts de l export Excel du croisement moins pastel à la demande de Charles : les couleurs de fond de chaque statut sont foncées d un cran (vert, bleu, gris, violet, rose, orange sable) pour un contraste plus net, les couleurs des caractères et le contenu du classeur restent inchangés. Le classeur exporté depuis le CRM et le canvas de suivi sont à jour."},
 {d:"18 déc. 9h30",t:"SYS",n:185,txt:"Export Excel du croisement : statuts désormais différenciés par la couleur à la demande de Charles, alignés sur la charte du CRM (candidature confirmée en vert, attente de candidature en bleu, place disponible en gris, nouvelle équipe demandée en violet, ne participera pas au ST 2027 en rose avec texte barré, attente de décision LNT en orange). Les pastilles de la légende de chaque onglet catégorie reprennent les mêmes couleurs, le classeur exporté depuis le CRM et le canvas de suivi sont à jour."},
 {d:"17 déc. 20h55",t:"SYS",n:184,txt:"Colonne Paiement ajoutée à la demande de Charles à l'export Excel du croisement (Suivi candidatures ST2027.xlsx) : chaque ligne de candidature confirmée porte désormais le suivi des frais d'inscription de 100 € par équipe et par catégorie, pointés à réception du règlement. L'état initial reprend les demandes de paiement exprimées par les clubs : virement demandé pour Roubaix Les Manchots (RIB, montant et libellé à envoyer) et Toulouse Touch (modalités à préciser), virement annoncé pour l'ASPTT Clermont Ouisti'Touch, prix et RIB demandés par Jacou Touch Montpellier, paiement annoncé par Hurricanes Touch Paris (mode à préciser) ; les autres lignes candidates portent « en attente ». Les nouvelles équipes demandées ne portent pas de statut tant que leur division d'accueil n'est pas validée. Le classeur exporté depuis le CRM et le canvas de suivi sont à jour ; le tableau du CRM reste inchangé, la colonne vit dans l'export."},
 {d:"17 déc. 20h25",t:"SYS",n:183,txt:"Dossier du Bordeaux Touch intégré à l'onglet Dépôts des clubs à la demande de Charles (pièce jointe du mail de candidature du 17 déc. 17h45) : la tuile du club affiche les deux pièces reçues par mail (formulaire d'inscription des joueuses pour l'équipe Féminine Elite, logo de signature du mail) avec le lien vers le dossier du club sur le Drive. Le formulaire liste quinze joueuses toutes en statut Compétition, neuf de Bordeaux Touch et six renforts du Baiona Touch, conforme à l'annonce de renforts de la candidature ; contact du dossier : Agathe Minot. L'affichage en temps réel ne liste que les pièces déposées sur la page publique de dépôt, rangées dans les sous-dossiers par type : les pièces reçues par mail sont donc intégrées directement par la veille, après vérification à l'octet."},
@@ -2690,16 +2691,16 @@ function clXLSX(){
  +'<font><b/><sz val="13"/><color rgb="FF6A3FB5"/><name val="Calibri"/></font><font><strike/><sz val="11"/><color rgb="FFB3261E"/><name val="Calibri"/></font><font><b/><color rgb="FFB3261E"/><name val="Calibri"/></font><font><b/><color rgb="FFB56A00"/><name val="Calibri"/></font></fonts>'
  +'<fills count="15"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
  +'<fill><patternFill patternType="solid"><fgColor rgb="FF183078"/><bgColor indexed="64"/></patternFill></fill>'
- +'<fill><patternFill patternType="solid"><fgColor rgb="FFEAF7EF"/><bgColor indexed="64"/></patternFill></fill>'
+ +'<fill><patternFill patternType="solid"><fgColor rgb="FFD4EDDA"/><bgColor indexed="64"/></patternFill></fill>'
  +'<fill><patternFill patternType="solid"><fgColor rgb="FFEDF0F9"/><bgColor indexed="64"/></patternFill></fill>'
- +'<fill><patternFill patternType="solid"><fgColor rgb="FFEDF0F9"/><bgColor indexed="64"/></patternFill></fill>'
- +'<fill><patternFill patternType="solid"><fgColor rgb="FFF2F3F5"/><bgColor indexed="64"/></patternFill></fill>'
- +'<fill><patternFill patternType="solid"><fgColor rgb="FFF5EFFD"/><bgColor indexed="64"/></patternFill></fill>'
+ +'<fill><patternFill patternType="solid"><fgColor rgb="FFD9E2F5"/><bgColor indexed="64"/></patternFill></fill>'
+ +'<fill><patternFill patternType="solid"><fgColor rgb="FFE2E6EB"/><bgColor indexed="64"/></patternFill></fill>'
+ +'<fill><patternFill patternType="solid"><fgColor rgb="FFE4D9F5"/><bgColor indexed="64"/></patternFill></fill>'
  +'<fill><patternFill patternType="solid"><fgColor rgb="FF0E7C7B"/><bgColor indexed="64"/></patternFill></fill>'
  +'<fill><patternFill patternType="solid"><fgColor rgb="FFE4F1F1"/><bgColor indexed="64"/></patternFill></fill>'
  +'<fill><patternFill patternType="solid"><fgColor rgb="FFA34D78"/><bgColor indexed="64"/></patternFill></fill>'
  +'<fill><patternFill patternType="solid"><fgColor rgb="FFF6E7EF"/><bgColor indexed="64"/></patternFill></fill>'
- +'<fill><patternFill patternType="solid"><fgColor rgb="FF6A3FB5"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDECEA"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDF3E3"/><bgColor indexed="64"/></patternFill></fill></fills>'
+ +'<fill><patternFill patternType="solid"><fgColor rgb="FF6A3FB5"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF8D7DA"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFCE8C8"/><bgColor indexed="64"/></patternFill></fill></fills>'
  +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
  +'<border><left style="thin"><color rgb="FFDFE3EE"/></left><right style="thin"><color rgb="FFDFE3EE"/></right><top style="thin"><color rgb="FFDFE3EE"/></top><bottom style="thin"><color rgb="FFDFE3EE"/></bottom><diagonal/></border></borders>'
  +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="37">'
