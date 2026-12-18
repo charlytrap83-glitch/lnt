@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-18T10:00";
+var VERSION="2026-12-18T10:15";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -911,6 +911,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"18 déc. 11h15",t:"SYS",n:191,txt:"Retour de Charles sur le classeur exporté : la colonne Paiement passe en texte centré avec retour à la ligne, comme la colonne de statut, pour éviter l étirement justifié des textes de paiement qui se répartissaient sur deux lignes avec de gros espacements ; les statuts de paiement et le reste du classeur sont inchangés."},
 {d:"18 déc. 11h00",t:"SYS",n:190,txt:"Demande de Charles sur le croisement : le nom de chaque club y est désormais cité seul, sans catégorie accolée ; la catégorie visée reste implicite, portée par l onglet de la feuille et par la colonne de la division d accueil au recoupement. Les libellés du recoupement gardent la date de candidature, l entente Baiona Touch et Bordeaux Touch et les mentions utiles du classement de base ; la priorité de candidature du Marseille Touch Rugby reste marquée ; la fiche du club, les mails et les alertes sont inchangés."},
 {d:"18 déc. 10h50",t:"SYS",n:189,txt:"Retour de Charles sur le classeur exporté : la ligne de présentation sous le titre de chaque onglet (ligne 2) est rétablie sur une seule ligne comme avant l ajustement des débordements, sans justification ni renvoi automatique ; le reste du classeur (couleurs, fonds, retour à la ligne des cellules de données) est inchangé."},
 {d:"18 déc. 10h30",t:"SYS",n:188,txt:"Demande de Charles : le libellé international de la catégorie mixte du Marseille Touch Rugby est retiré de tout le CRM, la notion ne devant plus y apparaître : fiche du club, croisement, recoupement, fenêtre des mails, alertes et journal sont alignés sur la seule catégorie Mixte, la priorité de candidature du club restant marquée ; le libellé Men Open du club et les libellés du Milly Touch Val's sont inchangés. Le trait de rature des clubs qui ne participeront pas au ST 2027 est retiré du croisement et de l'export Excel : les lignes des Arrows Nantes Touch restent distinctes, le code couleur rouge de l'export est conservé."},
@@ -2707,7 +2708,7 @@ function clXLSX(){
  +'<fill><patternFill patternType="solid"><fgColor rgb="FF6A3FB5"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF8D7DA"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFCE8C8"/><bgColor indexed="64"/></patternFill></fill></fills>'
  +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
  +'<border><left style="thin"><color rgb="FFDFE3EE"/></left><right style="thin"><color rgb="FFDFE3EE"/></right><top style="thin"><color rgb="FFDFE3EE"/></top><bottom style="thin"><color rgb="FFDFE3EE"/></bottom><diagonal/></border></borders>'
- +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="37">'
+ +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="43">'
  +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
@@ -2744,7 +2745,7 @@ function clXLSX(){
  +'<xf numFmtId="0" fontId="0" fillId="14" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="justify" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="14" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
  +'<xf numFmtId="0" fontId="16" fillId="14" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
- +'<xf numFmtId="0" fontId="0" fillId="14" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
+ +'<xf numFmtId="0" fontId="0" fillId="14" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>'+'<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+'<xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+'<xf numFmtId="0" fontId="0" fillId="6" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+'<xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+'<xf numFmtId="0" fontId="0" fillId="13" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+'<xf numFmtId="0" fontId="0" fillId="14" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
 +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
  function feuille(rows,cols,tab){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><tabColor rgb="FF'+tab+'"/></sheetPr><cols>'+cols+'</cols><sheetData>'+rows.join("")+'</sheetData></worksheet>';}
  function catSheet(cat,acc){
@@ -2772,7 +2773,7 @@ function clXLSX(){
    push(cs(1,"Rang",acc.h)+cs(2,"Équipe",acc.h)+cs(3,"Saison 2027",acc.h)+cs(4,"Reçue le",acc.h)+cs(5,"Remarque",acc.h)+cs(6,"Paiement",acc.h));
    ls.forEach(function(l){
     var nouv=l.nouv?1:0,dispo=(!nouv&&l.nom==="?"&&!l.np)?1:0,np=(!nouv&&!dispo&&l.np)?1:0,conf=(!nouv&&!dispo&&!np&&l.cand)?1:0;
-    var b=nouv?22:(dispo?19:(np?29:(conf?13:16))),rg=nouv?23:(dispo?20:(np?30:(conf?14:17))),sx=nouv?24:(dispo?21:(np?31:(conf?15:18)));
+    var b=nouv?22:(dispo?19:(np?29:(conf?13:16))),rg=nouv?23:(dispo?20:(np?30:(conf?14:17))),sx=nouv?24:(dispo?21:(np?31:(conf?15:18))),pb=nouv?40:(dispo?39:(np?41:(conf?37:38)));
     var eq=l.nom;
     var stx=nouv?"Nouvelle équipe demandée":(conf?"Candidature confirmée":(dispo?"Place disponible":(np?"Ne participera pas au ST 2027":"En attente de candidature")));
     var rec=(conf||nouv)?l.cdate:(np?l.npdate:""),rem="";
@@ -2780,12 +2781,12 @@ function clXLSX(){
     else if(np)rem="positionnement reçu, place libérée pour les nouvelles équipes";
     else if(dispo)rem="place non attribuée au brassage";
     if(cat==="Femmes"&&!dispo&&!np){var pf=clPart(l.lg);if(pf&&pf.formF)rem=(rem?rem+" ; ":"")+pf.formF;}
-    push((nouv?cs(1,"-",rg):cn(1,l.r,rg))+cs(2,dispo?"":eq,b)+cs(3,stx,sx)+cs(4,rec,b)+cs(5,rem,b)+cs(6,conf?(CL_PAIEMENT[l.lg]||"en attente"):"",b));
+    push((nouv?cs(1,"-",rg):cn(1,l.r,rg))+cs(2,dispo?"":eq,b)+cs(3,stx,sx)+cs(4,rec,b)+cs(5,rem,b)+cs(6,conf?(CL_PAIEMENT[l.lg]||"en attente"):"",pb));
    });
   });
   if(att.length){if(dejaDiv)push("");push(cs(1,"En attente de décision LNT (non positionnées dans une division)",acc.b)+cs(2,"",acc.b)+cs(3,"",acc.b)+cs(4,"",acc.b)+cs(5,"",acc.b)+cs(6,"",acc.b));
    push(cs(1,"Rang",acc.h)+cs(2,"Équipe",acc.h)+cs(3,"Saison 2027",acc.h)+cs(4,"Reçue le",acc.h)+cs(5,"Remarque",acc.h)+cs(6,"Paiement",acc.h));
-   att.forEach(function(a){push(cs(1,"-",34)+cs(2,a.q+" : "+a.eq,33)+cs(3,"En attente de décision LNT",35)+cs(4,a.date,33)+cs(5,a.rem,33)+cs(6,"",33));});}
+   att.forEach(function(a){push(cs(1,"-",34)+cs(2,a.q+" : "+a.eq,33)+cs(3,"En attente de décision LNT",35)+cs(4,a.date,33)+cs(5,a.rem,33)+cs(6,"",42));});}
   return feuille(rows,'<col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="44" customWidth="1"/><col min="3" max="3" width="24" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="46" customWidth="1"/><col min="6" max="6" width="32" customWidth="1"/>',acc.tab);}
  function nouvSheet(){
   var r=1,rows=[];
