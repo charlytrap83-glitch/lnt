@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-18T08:58";
+var VERSION="2026-12-18T09:08";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -735,7 +735,7 @@ journal:[
 
 /* ===== Candidatures de participation des équipes (sujet distinct de l'organisation) ===== */
 var PART=[
-{club:"Bordeaux Touch",logoId:"bdx",date:"17 déc. 2026",formF:"Formulaire des joueuses non reçu à ce jour (demandé le 17 déc. 2026)",cats:["Mixte","Hommes","Femmes"],not:["Classées"],contact:"Bordeaux Touch (club)",tel:"non communiqué",mail:"touchbordeaux@gmail.com",
+{club:"Bordeaux Touch",logoId:"bdx",date:"17 déc. 2026",formF:"Formulaire des joueuses reçu le 17 déc. 2026 (15 joueuses, dont 6 renforts du Baiona Touch)",cats:["Mixte","Hommes","Femmes"],not:["Classées"],contact:"Bordeaux Touch (club)",tel:"non communiqué",mail:"touchbordeaux@gmail.com",
 equipes:"Mixte Elite, Hommes Elite et Femmes Elite (renforts du Baiona Touch)",st:"En cours de traitement",actEtat:"ok",
 detail:"Candidature reçue le 17 déc. à 17h45 : le club organisateur de la J1 Mixtes engage trois équipes au Super Touch 2027, une équipe Mixte en Elite, une équipe Féminine en Elite avec des renforts du Baiona Touch et une équipe Homme en Elite. Les trois équipes sont classées au brassage (6e en Mixte Elite XI.2, 16e en Hommes Elite XI.3, 15e en Femmes Elite XI.4), places réservées jusqu’au 31 décembre. Les renforts Baiona Touch annoncés sur l’équipe Féminine éclairent l’entente demandée par le Baiona Touch dans sa candidature du 7 déc., l’articulation des deux demandes restant à l’étude de la LNT.",
 action:"Accusé de réception envoyé automatiquement à la détection du mail par le workflow de veille (texte type LNT, signature Touch France, LNT en copie). Suivi de la démarche d’inscription des trois équipes avant l’échéance du 31 décembre, formulaire d’inscription des joueuses attendu pour l’équipe Féminine. Le club reste l’organisateur de la J1 Mixtes des 6 et 7 mars à Bordeaux : dissociation organisation/candidatures respectée."},
@@ -911,6 +911,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"18 déc. 10h15",t:"SYS",n:187,txt:"Export Excel du croisement adapté à la demande de Charles pour éviter les débordements : retour à la ligne automatique dans les cellules, statuts centrés sur deux lignes si nécessaire, observations justifiées, notes de catégorie et règle des nouvelles équipes affichées sur plusieurs lignes, colonne Remarque élargie. Observations recroisées avec les données du CRM et le journal des mails (aucun nouveau message depuis le dernier relevé, dernier uid intégré 113) : le formulaire des joueuses du Bordeaux Touch, reçu le 17 déc. avec la candidature, est désormais pointé reçu sur la ligne Féminine du croisement (15 joueuses, dont 6 renforts du Baiona Touch). Le classeur exporté et le canvas de suivi sont à jour."},
 {d:"18 déc. 9h57",t:"SYS",n:186,txt:"Fonds des statuts de l export Excel du croisement moins pastel à la demande de Charles : les couleurs de fond de chaque statut sont foncées d un cran (vert, bleu, gris, violet, rose, orange sable) pour un contraste plus net, les couleurs des caractères et le contenu du classeur restent inchangés. Le classeur exporté depuis le CRM et le canvas de suivi sont à jour."},
 {d:"18 déc. 9h30",t:"SYS",n:185,txt:"Export Excel du croisement : statuts désormais différenciés par la couleur à la demande de Charles, alignés sur la charte du CRM (candidature confirmée en vert, attente de candidature en bleu, place disponible en gris, nouvelle équipe demandée en violet, ne participera pas au ST 2027 en rose avec texte barré, attente de décision LNT en orange). Les pastilles de la légende de chaque onglet catégorie reprennent les mêmes couleurs, le classeur exporté depuis le CRM et le canvas de suivi sont à jour."},
 {d:"17 déc. 20h55",t:"SYS",n:184,txt:"Colonne Paiement ajoutée à la demande de Charles à l'export Excel du croisement (Suivi candidatures ST2027.xlsx) : chaque ligne de candidature confirmée porte désormais le suivi des frais d'inscription de 100 € par équipe et par catégorie, pointés à réception du règlement. L'état initial reprend les demandes de paiement exprimées par les clubs : virement demandé pour Roubaix Les Manchots (RIB, montant et libellé à envoyer) et Toulouse Touch (modalités à préciser), virement annoncé pour l'ASPTT Clermont Ouisti'Touch, prix et RIB demandés par Jacou Touch Montpellier, paiement annoncé par Hurricanes Touch Paris (mode à préciser) ; les autres lignes candidates portent « en attente ». Les nouvelles équipes demandées ne portent pas de statut tant que leur division d'accueil n'est pas validée. Le classeur exporté depuis le CRM et le canvas de suivi sont à jour ; le tableau du CRM reste inchangé, la colonne vit dans l'export."},
@@ -2704,8 +2705,8 @@ function clXLSX(){
  +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
  +'<border><left style="thin"><color rgb="FFDFE3EE"/></left><right style="thin"><color rgb="FFDFE3EE"/></right><top style="thin"><color rgb="FFDFE3EE"/></top><bottom style="thin"><color rgb="FFDFE3EE"/></bottom><diagonal/></border></borders>'
  +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="37">'
- +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
- +'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
+ +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1"/></xf>'
+ +'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="justify" vertical="top" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
  +'<xf numFmtId="0" fontId="9" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
  +'<xf numFmtId="0" fontId="11" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
@@ -2717,29 +2718,29 @@ function clXLSX(){
  +'<xf numFmtId="0" fontId="8" fillId="9" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'
  +'<xf numFmtId="0" fontId="10" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'
  +'<xf numFmtId="0" fontId="12" fillId="11" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'
- +'<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="justify" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
- +'<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
- +'<xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+ +'<xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="justify" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
- +'<xf numFmtId="0" fontId="5" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
- +'<xf numFmtId="0" fontId="2" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="5" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+ +'<xf numFmtId="0" fontId="2" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="justify" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="2" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
- +'<xf numFmtId="0" fontId="6" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
- +'<xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="6" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+ +'<xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="justify" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
- +'<xf numFmtId="0" fontId="7" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="7" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="5" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="6" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="7" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
- +'<xf numFmtId="0" fontId="14" fillId="13" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="14" fillId="13" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="justify" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="2" fillId="13" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
- +'<xf numFmtId="0" fontId="15" fillId="13" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="15" fillId="13" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="13" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
- +'<xf numFmtId="0" fontId="0" fillId="14" borderId="1" xfId="0" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="0" fillId="14" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="justify" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="14" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
- +'<xf numFmtId="0" fontId="16" fillId="14" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
+ +'<xf numFmtId="0" fontId="16" fillId="14" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
  +'<xf numFmtId="0" fontId="0" fillId="14" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
 +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
  function feuille(rows,cols,tab){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><tabColor rgb="FF'+tab+'"/></sheetPr><cols>'+cols+'</cols><sheetData>'+rows.join("")+'</sheetData></worksheet>';}
@@ -2782,7 +2783,7 @@ function clXLSX(){
   if(att.length){if(dejaDiv)push("");push(cs(1,"En attente de décision LNT (non positionnées dans une division)",acc.b)+cs(2,"",acc.b)+cs(3,"",acc.b)+cs(4,"",acc.b)+cs(5,"",acc.b)+cs(6,"",acc.b));
    push(cs(1,"Rang",acc.h)+cs(2,"Équipe",acc.h)+cs(3,"Saison 2027",acc.h)+cs(4,"Reçue le",acc.h)+cs(5,"Remarque",acc.h)+cs(6,"Paiement",acc.h));
    att.forEach(function(a){push(cs(1,"-",34)+cs(2,a.q+" : "+a.eq,33)+cs(3,"En attente de décision LNT",35)+cs(4,a.date,33)+cs(5,a.rem,33)+cs(6,"",33));});}
-  return feuille(rows,'<col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="44" customWidth="1"/><col min="3" max="3" width="24" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="40" customWidth="1"/><col min="6" max="6" width="30" customWidth="1"/>',acc.tab);}
+  return feuille(rows,'<col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="44" customWidth="1"/><col min="3" max="3" width="24" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="46" customWidth="1"/><col min="6" max="6" width="32" customWidth="1"/>',acc.tab);}
  function nouvSheet(){
   var r=1,rows=[];
   function push(c){rows.push('<row r="'+r+'">'+c+'</row>');r++;}
