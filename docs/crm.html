@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-21T11:26";
+var VERSION="2026-12-21T11:50";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -928,6 +928,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"21 déc. 12h50",t:"SYS",n:203,txt:"Légendes d explication des codes couleurs retirées de l export Excel Suivi candidatures ST2027.xlsx, à la suite du retrait des logos du même jour : les lignes de pastilles colorées qui expliquaient chaque statut (Candidature confirmée, En attente de candidature, Place disponible, Nouvelle équipe demandée, Ne participera pas au ST 2027, En attente de décision LNT) alourdissaient la tête de chaque onglet sans être utiles à la lecture, chaque ligne du tableau portant déjà son statut en toutes lettres sur fond de la couleur concernée. Le générateur d export ne produit plus ces lignes de légende ; la note Paiement (frais d inscription de 100 € par équipe et par catégorie) est conservée, les couleurs et le contenu des tableaux sont inchangés. Classeur canonique régénéré et republié."},
 {d:"21 déc. 12h40",t:"SYS",n:202,txt:"Logos miniatures retirés de l export Excel Suivi candidatures ST2027.xlsx à la demande de Charles : les miniatures de 18 pixels flottaient au-dessus des cellules et se révélaient inexploitables à l ouverture dans Excel (illisibles, elles ne suivaient ni le tri ni le filtrage du tableau). Le générateur d export embarqué du CRM ne produit plus ni images, ni dessins, ni relations de dessin, le classeur ne contient que les données mises en forme ; les logos des clubs restent visibles dans le CRM lui-même (fiches de candidature, croisement, organisation). Classeur canonique régénéré et republié, données et couleurs de statut inchangées."},
 {d:"21 déc. 11h10",t:"ORG",n:201,txt:"Mail d'organisation de Titouan Marsan reçu le 21 déc. à 10h37 dans le fil des réponses de Toulouse : le mail de la ville transmis ne fait mention que d'un seul terrain, Titouan demande une trace écrite de la mairie qui confirme les 4 terrains du Stade des Argoulets. Mail tracé dans la fenêtre de l'organisation et sur la fiche du week-end de Toulouse (sujet et journal du club), aucune action de réponse, aucune candidature (dissociation organisation/candidatures respectée)."},
 {d:"21 déc. 07h40",t:"PART",n:200,txt:"Candidature du Bresse Touch Club reçue le 21 déc. à 07h24 : le club confirme souhaiter inscrire une équipe mixte au championnat National 2026-2027, équipe classée 2e du brassage XI.2 (place réservée jusqu'au 31 décembre). Accusé de réception envoyé automatiquement par le workflow de veille à la détection du mail (texte type LNT, signature Touch France, LNT en copie). Fiche du club créée dans les candidatures (logo officiel déjà présent dans la bibliothèque), la ligne Mixte Nationale passe au statut candidat 2027 dans le croisement. Suivi de la démarche d'inscription de l'équipe avant l'échéance du 31 décembre."},
@@ -2785,14 +2786,9 @@ function clXLSX(){
   push(cs(1,"Croisement ST2027 : catégorie "+cat,acc.t));
   push(cs(1,CL_NOTES[cat],1));
   push("");
-  push(cs(1,"",25)+cs(2,"Candidature confirmée : équipe classée dont la candidature 2027 est reçue",0));
-  push(cs(1,"",26)+cs(2,"En attente de candidature : équipe classée, pas de candidature reçue à ce jour",0));
-  push(cs(1,"",27)+cs(2,"Place disponible : place non attribuée au brassage",0));
-  push(cs(1,"",28)+cs(2,"Nouvelle équipe demandée : positionnement pressenti dans la division d'accueil",0));
-   push(cs(1,"",32)+cs(2,"Ne participera pas au ST 2027 : équipe classée qui a annoncé ne pas s'engager (place libérée)",0));
+  /* Legendes de codes couleurs retirees de l export le 21 dec. 2026 a la demande de Charles (apres le retrait des logos) : les statuts restent lisibles par leur texte et leur fond colore dans les cellules. */
   push(cs(2,"Paiement : frais d'inscription de 100 € par équipe et par catégorie, pointés à réception du règlement",0));
   var att=CL_ATT.filter(function(a){return a.c===cat;});
-  if(att.length)push(cs(1,"",36)+cs(2,"En attente de décision LNT : nouvelle équipe demandée, cas à l'étude de la LNT, non positionnée dans une division",0));
   push("");
   [["Elite 1 et Elite 2","places 1 à 16"],["Nationale 1 et Nationale 2","places 17 à 32"]].forEach(function(d){
    var ls=L.filter(function(l){return l.cat===cat&&l.div===d[0];});
