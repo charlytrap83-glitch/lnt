@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-21T12:40";
+var VERSION="2026-12-21T13:10";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -928,6 +928,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"21 déc. 14h10",t:"SYS",n:206,txt:"Bannière En attente de décision LNT de l onglet Mixtes du classeur Excel (ligne 46) fusionnée sur toute la largeur à la demande de Charles le 21 déc., comme les bannières de divisions : une cellule fusionnée A à F au lieu de six cellules, la couleur de fond couvrant la largeur entière du tableau ; la section d arbitrage LNT de l onglet Mixtes (bannière, en-têtes, ligne USAR Touch) est inchangée par ailleurs et les autres onglets ne sont pas concernés (aucune équipe en attente de décision LNT). Classeur régénéré et republié."},
 {d:"21 déc. 13h40",t:"SYS",n:205,txt:"Notes de tête des onglets Hommes et Femmes du classeur Excel mises sur 2 lignes à la demande de Charles le 21 déc. : la note de l onglet Hommes (classements conservés, places réservées, cas Toulouse Touch #2) et celle de l onglet Femmes (classements, formulaire des joueuses, Toulouse Touch en réflexion, équipes disparues retirées des listes) sont désormais réparties sur deux lignes sous le titre de leur onglet pour la lisibilité ; le contenu des notes est inchangé, la note de l onglet Mixtes (plus courte) reste sur une ligne ; dans les onglets Hommes et Femmes les bannières de divisions passent aux lignes 5 et 24, l onglet Mixtes restant aux lignes 4 et 23. Classeur régénéré et republié."},
 {d:"21 déc. 13h10",t:"SYS",n:204,txt:"Retouches du classeur Excel Suivi candidatures ST2027.xlsx demandées par Charles le 21 déc. au matin : (1) référence Paiement (frais d inscription de 100 € par équipe et par catégorie) retirée de la ligne 4 de chaque onglet, la colonne Paiement restant dans les tableaux ; (2) onglet Nouvelles équipes supprimé du classeur, les nouvelles équipes restant visibles dans les tableaux de leurs catégories avec le statut Nouvelle équipe demandée, et l onglet dédié du CRM (popup croisement) étant conservé ; (3) bannières de divisions (Divisions Elite 1 et Elite 2, Divisions Nationale 1 et Nationale 2) fusionnées sur toute la largeur : une cellule fusionnée A à F par bannière au lieu de six cellules, la couleur de fond couvrant la largeur entière du tableau. Le classeur ne compte plus que les trois onglets par catégorie, régénéré et republié."},
 {d:"21 déc. 12h50",t:"SYS",n:203,txt:"Légendes d explication des codes couleurs retirées de l export Excel Suivi candidatures ST2027.xlsx, à la suite du retrait des logos du même jour : les lignes de pastilles colorées qui expliquaient chaque statut (Candidature confirmée, En attente de candidature, Place disponible, Nouvelle équipe demandée, Ne participera pas au ST 2027, En attente de décision LNT) alourdissaient la tête de chaque onglet sans être utiles à la lecture, chaque ligne du tableau portant déjà son statut en toutes lettres sur fond de la couleur concernée. Le générateur d export ne produit plus ces lignes de légende ; la note Paiement (frais d inscription de 100 € par équipe et par catégorie) est conservée, les couleurs et le contenu des tableaux sont inchangés. Classeur canonique régénéré et republié."},
@@ -2812,7 +2813,7 @@ function clXLSX(){
     push((nouv?cs(1,"-",rg):cn(1,l.r,rg))+cs(2,dispo?"":eq,b)+cs(3,stx,sx)+cs(4,rec,b)+cs(5,rem,b)+cs(6,conf?(CL_PAIEMENT[l.lg]||"en attente"):"",pb));
    });
   });
-  if(att.length){if(dejaDiv)push("");push(cs(1,"En attente de décision LNT (non positionnées dans une division)",acc.b)+cs(2,"",acc.b)+cs(3,"",acc.b)+cs(4,"",acc.b)+cs(5,"",acc.b)+cs(6,"",acc.b));
+  if(att.length){if(dejaDiv)push("");mrg.push("A"+r+":F"+r);push(cs(1,"En attente de décision LNT (non positionnées dans une division)",acc.b)+cs(2,"",acc.b)+cs(3,"",acc.b)+cs(4,"",acc.b)+cs(5,"",acc.b)+cs(6,"",acc.b));
    push(cs(1,"Rang",acc.h)+cs(2,"Équipe",acc.h)+cs(3,"Saison 2027",acc.h)+cs(4,"Reçue le",acc.h)+cs(5,"Remarque",acc.h)+cs(6,"Paiement",acc.h));
    att.forEach(function(a){
     push(cs(1,"-",34)+cs(2,a.q+" : "+a.eq,33)+cs(3,"En attente de décision LNT",35)+cs(4,a.date,33)+cs(5,a.rem,33)+cs(6,"",42));});}
