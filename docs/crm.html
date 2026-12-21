@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-21T13:20";
+var VERSION="2026-12-21T13:25";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -928,6 +928,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"21 déc. 14h25",t:"SYS",n:208,txt:"Correction du lien Dossier des tuiles de l onglet Depots recus des clubs, signalee par Charles le 21 dec. : le bouton ouvrait l identifiant du dossier du club au format apercu de fichier, qui affiche une page sans apercu, il ouvre desormais directement le dossier du club sur Drive au format dossier ; les autres liens de dossiers (fiches club, Espace administrateur, Archives, tuile racine Depots clubs ST 2027) utilisaient deja le bon format et restent inchanges."},
 {d:"21 déc. 14h20",t:"SYS",n:207,txt:"Trois nouvelles retouches du classeur Excel Suivi candidatures ST2027.xlsx demandées par Charles le 21 déc. : (1) les notes de tête des onglets Hommes et Femmes sont désormais réparties sur 3 lignes au lieu de 2 pour la lisibilité (Hommes : classements, places réservées, cas Toulouse Touch #2 ; Femmes : classements et places réservées, formulaire des joueuses, Toulouse Touch en réflexion et équipes disparues), les bannières de divisions des onglets Hommes et Femmes passent aux lignes 6 et 25, l onglet Mixtes restant aux lignes 4 et 23 ; (2) la ligne 1 de chaque onglet est renommée Candidatures ST2027 au lieu de Croisement ST2027, la fin de la ligne (catégorie) restant inchangée ; (3) vérification de la notion de 25 joueuses pour l ASUL demandée par Charles : le formulaire reçu le 7 déc. compte 25 joueuses au total, dont 19 en statut Compétition et 6 en statut Loisir (source : le mail du club du 7 déc. 19h51), le libellé de l onglet Femmes est explicité en conséquence. Classeur régénéré et republié."},
 {d:"21 déc. 14h10",t:"SYS",n:206,txt:"Bannière En attente de décision LNT de l onglet Mixtes du classeur Excel (ligne 46) fusionnée sur toute la largeur à la demande de Charles le 21 déc., comme les bannières de divisions : une cellule fusionnée A à F au lieu de six cellules, la couleur de fond couvrant la largeur entière du tableau ; la section d arbitrage LNT de l onglet Mixtes (bannière, en-têtes, ligne USAR Touch) est inchangée par ailleurs et les autres onglets ne sont pas concernés (aucune équipe en attente de décision LNT). Classeur régénéré et republié."},
 {d:"21 déc. 13h40",t:"SYS",n:205,txt:"Notes de tête des onglets Hommes et Femmes du classeur Excel mises sur 2 lignes à la demande de Charles le 21 déc. : la note de l onglet Hommes (classements conservés, places réservées, cas Toulouse Touch #2) et celle de l onglet Femmes (classements, formulaire des joueuses, Toulouse Touch en réflexion, équipes disparues retirées des listes) sont désormais réparties sur deux lignes sous le titre de leur onglet pour la lisibilité ; le contenu des notes est inchangé, la note de l onglet Mixtes (plus courte) reste sur une ligne ; dans les onglets Hommes et Femmes les bannières de divisions passent aux lignes 5 et 24, l onglet Mixtes restant aux lignes 4 et 23. Classeur régénéré et republié."},
@@ -1708,7 +1709,7 @@ function rendDepotsTuiles(){
   c.fichiers.forEach(function(f){if(f.date&&f.date>dern)dern=f.date;});
   var pp=PART.filter(function(x){return (x.club||"").toLowerCase()===c.club.toLowerCase();})[0];
   var lg=pp&&pp.logoId?BIBLIOTHEQUE.filter(function(x){return x.id===pp.logoId;})[0]:null;
-  h+='<div class="regl"><span class="rico">'+(lg?'<img src="'+lg.logo+'" alt="'+esc(c.club)+'" style="width:26px;height:26px;border-radius:6px">':'')+'</span><span class="rtx"><b>'+esc(c.club)+'</b>'+(c.integre?'':' <span class="badge b-orange">Re\u00e7u, \u00e0 int\u00e9grer</span>')+'<span>'+nb+' pi\u00e8ce'+(nb>1?'s':'')+(dern?' - dernier d\u00e9p\u00f4t le '+esc(dern):'')+'</span><span style="font-size:13px">'+c.fichiers.map(function(f){return esc(f.nom);}).join(' - ')+'</span></span><span class="rac">'+(c.dossierId?'<a class="btn b-sec" href="'+dlien(c.dossierId)+'" target="_blank" rel="noopener" title="Ouvrir le dossier du club sur le Drive">Dossier</a>':'')+'</span></div>';
+  h+='<div class="regl"><span class="rico">'+(lg?'<img src="'+lg.logo+'" alt="'+esc(c.club)+'" style="width:26px;height:26px;border-radius:6px">':'')+'</span><span class="rtx"><b>'+esc(c.club)+'</b>'+(c.integre?'':' <span class="badge b-orange">Re\u00e7u, \u00e0 int\u00e9grer</span>')+'<span>'+nb+' pi\u00e8ce'+(nb>1?'s':'')+(dern?' - dernier d\u00e9p\u00f4t le '+esc(dern):'')+'</span><span style="font-size:13px">'+c.fichiers.map(function(f){return esc(f.nom);}).join(' - ')+'</span></span><span class="rac">'+(c.dossierId?'<a class="btn b-sec" href="'+ddos(c.dossierId)+'" target="_blank" rel="noopener" title="Ouvrir le dossier du club sur le Drive">Dossier</a>':'')+'</span></div>';
  });
  return h;
 }
