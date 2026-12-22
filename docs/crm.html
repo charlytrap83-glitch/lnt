@@ -503,7 +503,7 @@ h1,h2,h3,h4,th,button,.btn,.badge,.nv,.cnt,.sur,.go,.blc .tt,.ficheclub .ent .nm
 </div>
 <script>
 "use strict";
-var VERSION="2026-12-22T10:45";
+var VERSION="2026-12-22T11:40";
 
 /* ===== Bibliothèque de logos (base de références, back office) ===== */
 var BIBLIOTHEQUE=[
@@ -934,6 +934,7 @@ var BNOTES=[
 
 /* ===== Journal général (le plus récent en premier) ===== */
 var JOURNAL=[
+{d:"22 déc. 12h40",t:"SYS",n:211,txt:"Nom du fichier Excel exporté désormais daté, à la demande de Charles : le fichier téléchargé par le bouton Export Excel de la tuile Croisement s'appelle désormais Suivi candidatures ST2027 - 22-12.xlsx, le jour et le mois étant déduits automatiquement de la version courante à chaque export. Objectif : un ancien exemplaire présent dans les téléchargements d'un téléphone ou d'un PC ne peut plus jamais être confondu avec le nouveau ni s'ouvrir à sa place (signalement du 22 déc. : l'export depuis le CRM mobile paraissait ancien alors que le classeur généré était à jour, c'était une ancienne copie locale qui s'ouvrait à la place du nouveau fichier). Le classeur publié sur le Drive et le canvas de suivi conservent leur nom et leur contenu, seul le nom du fichier téléchargé change."},
 {d:"22 déc. 09h33",t:"SYS",n:210,txt:"Rebond de messagerie reçu le 22 déc. à 9h33 : rapport de non-remise du serveur OVH (Undelivered Mail Returned to Sender), un message parti de la boîte supertouch n'a pas pu être remis à son destinataire. Flux système détecté par le workflow de veille (uid 121), aucune candidature et aucun échange d'organisation concernés (dissociation organisation/candidatures respectée), aucune action de réponse : le rapport reste dans la boîte, le destinataire défaillant sera identifié à la demande si Charles souhaite le vérifier."},
 {d:"21 déc. 15h20",t:"PART",n:209,txt:"Candidature du Touch Toulon reçue le 21 déc. à 13h45 : quatre équipes demandées, les trois équipes Elite déjà classées au brassage (9e en Mixte XI.2, 2e en Hommes XI.3, 6e en Femmes XI.4, places réservées jusqu'au 31 décembre) et une nouvelle équipe Hommes Nationale, deuxième équipe du club conforme à l'article 7 du règlement (deux divisions différentes). Accusé de réception envoyé automatiquement par le workflow de veille à la détection du mail (texte type LNT, signature Touch France, LNT en copie). Fiche du club créée dans les candidatures (logo officiel déjà présent dans la bibliothèque), les lignes Mixte Elite, Hommes Elite et Femmes Elite passent au statut candidat 2027 dans le croisement, la nouvelle équipe Hommes est positionnée en Nationale. Les cinq pièces du dossier (fiche d'accession, formulaire des joueuses avec 21 joueuses toutes en statut Compétition, diplômes des arbitres, licences Hommes) sont déposées dans le dossier du club sous la racine Depots clubs ST 2027 du Drive. Suivi de la démarche d'inscription des quatre équipes avant l'échéance du 31 décembre."},
 {d:"21 déc. 14h25",t:"SYS",n:208,txt:"Correction du lien Dossier des tuiles de l onglet Depots recus des clubs, signalee par Charles le 21 dec. : le bouton ouvrait l identifiant du dossier du club au format apercu de fichier, qui affiche une page sans apercu, il ouvre desormais directement le dossier du club sur Drive au format dossier ; les autres liens de dossiers (fiches club, Espace administrateur, Archives, tuile racine Depots clubs ST 2027) utilisaient deja le bon format et restent inchanges."},
@@ -2841,7 +2842,7 @@ function clXLSX(){
  var Z=[{n:"[Content_Types].xml",d:mtU8(ct)},{n:"_rels/.rels",d:mtU8(r0)},{n:"xl/workbook.xml",d:mtU8(wb)},{n:"xl/_rels/workbook.xml.rels",d:mtU8(wbr)},{n:"xl/styles.xml",d:mtU8(ST)},
   {n:"xl/worksheets/sheet1.xml",d:mtU8(F1.f)},{n:"xl/worksheets/sheet2.xml",d:mtU8(F2.f)},{n:"xl/worksheets/sheet3.xml",d:mtU8(F3.f)}];
  return new Uint8Array(mtZip(Z));}
-function clExport(){dlBlob(clXLSX(),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","Suivi candidatures ST2027.xlsx");}
+function clExport(){var vd=VERSION.slice(8,10)+"-"+VERSION.slice(5,7);dlBlob(clXLSX(),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","Suivi candidatures ST2027 - "+vd+".xlsx");}
 function init(){
 
  var tf=document.getElementById("htf");if(tf&&LOGO_TF)tf.src=LOGO_TF;
