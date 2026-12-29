@@ -11,6 +11,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
 from worker.workflows.veille_grille import (  # noqa: E402
+    MOTIF_ARRET_ACCUSES,
+    appliquer_arret_accuses,
     comparer_calendrier,
     est_charles,
     grille,
@@ -27,6 +29,33 @@ def test_candidature_luby_accuse():
     assert action == "accuse", motif
     assert flux == "B"
     assert sujet_nettoye("Inscription au supertouch") == "Inscription au supertouch"
+
+
+def test_arret_accuses_convertit_candidature_en_a_traiter():
+    action, flux, motif = grille(
+        de="Emeric <touchluby@gmail.com>",
+        sujet="Inscription au supertouch",
+        corps="Bonjour, nous souhaitons inscrire une equipe Mixte Open au championnat.",
+    )
+    assert action == "accuse"  # la grille historique detecte toujours la candidature
+    action, flux, motif = appliquer_arret_accuses(action, flux, motif)
+    assert action == "a_traiter"
+    assert flux == "B"
+    assert motif == MOTIF_ARRET_ACCUSES
+    assert "cas par cas" in motif
+
+
+def test_arret_accuses_conserve_les_autres_actions():
+    assert appliquer_arret_accuses("a_traiter", "A", "organisation") == (
+        "a_traiter",
+        "A",
+        "organisation",
+    )
+    assert appliquer_arret_accuses("ignorer", "S", "systeme") == (
+        "ignorer",
+        "S",
+        "systeme",
+    )
 
 
 def test_reponse_fil_never_accuse():

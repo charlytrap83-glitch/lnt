@@ -1,10 +1,10 @@
 """Grille de détection des candidatures (C1-C5) et logique pure de la veille v3.
 
-Règle de Charles du 19 nov. 2026 : l'accusé automatique n'est envoyé qu'au
-PREMIER mail d'une candidature de participation, si et seulement si les 5
-conditions de reponse-type-candidature.md sont TOUTES réunies. Au moindre
-doute (C5) : AUCUN envoi, l'événement est marqué a_traiter et sera intégré
-par une session.
+La grille C1-C5 historique servait à conditionner l'accusé automatique.
+Depuis la décision de Charles du 29 déc. 2026, AUCUN accusé automatique
+n'est envoyé : appliquer_arret_accuses convertit tout action "accuse" en
+"a_traiter", avec un motif explicite. La détection et le classement des
+flux restent inchangés. Toute réactivation exige une demande explicite.
 
 Module PUR : aucun import réseau ni workflow, testable hors ligne.
 """
@@ -135,6 +135,23 @@ def est_reponse(sujet: str, in_reply_to: str, references: str) -> bool:
 
 
 # --- Grille C1-C5 ---
+
+MOTIF_ARRET_ACCUSES = (
+    "Accuses automatiques arretes le 29 dec. 2026 : "
+    "reponse au cas par cas par Charles"
+)
+
+
+def appliquer_arret_accuses(action: str, flux: str, motif: str) -> tuple[str, str, str]:
+    """Applique la decision du 29 dec. 2026 : aucun accuse automatique.
+
+    La detection et le classement sont conserves. Une candidature qui aurait
+    precedent declenche un accuse est desormais journalisee comme a_traiter,
+    sans appel SMTP. Toute reactivation exige une demande explicite de Charles.
+    """
+    if action == "accuse":
+        return "a_traiter", flux, MOTIF_ARRET_ACCUSES
+    return action, flux, motif
 
 
 def c1_emetteur_club(de: str) -> tuple[bool, str]:

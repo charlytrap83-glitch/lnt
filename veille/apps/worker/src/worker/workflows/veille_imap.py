@@ -5,6 +5,15 @@ Versions precedentes : le mode once remettait last_uid a zero (silence) et
 le daemon perdait ses resultats a chaque continue_as_new ; aucune candidature
 n etait accusee et aucun compte rendu emis sans une relance manuelle.
 
+VERSION 3.6 (29 dec. 2026) : ARRET DES ACCUSES AUTOMATIQUES demande par
+  Charles. Le daemon conserve la detection IMAP, la grille, le journal durable
+  et la veille calendrier, mais toute action "accuse" issue de la grille est
+  convertie en "a_traiter" avec le motif "reponse au cas par cas par Charles".
+  La branche d envoi aux clubs est supprimee : aucun appel SMTP ne peut plus
+  partir de la detection des candidatures. Le mode "envoi" manuel explicite et
+  la notification calendrier interne sont inchanges. Ne pas reactiver les
+  accuses sans une nouvelle demande explicite de Charles.
+
 VERSION 3.5 (14 dec. soir) : BUG CRITIQUE corrige : le decorateur d activite
   manquait sur deja_envoyes (perdu a la v3.2) : tout cycle daemon detectant un
   nouveau mail crashait dans le sandbox (os.environ interdit hors activite)
@@ -36,13 +45,9 @@ VERSION 3 :
   - ETAT DURABLE dans le dossier IMAP dedie ST2027-Veille (cree par le
     workflow) : un message d etat JSON {last_uid, evenements, calendrier}.
     Le daemon relit cet etat a chaque segment : plus aucune perte.
-  - ACCUSE AUTOMATIQUE au moment meme de la detection (exception MAINTENUE
-    par Charles le 17 nov. 2026) : grille C1-C5 du module veille_grille
-    appliquee sur le corps complet, envoi depuis supertouch@touchfrance.fr
-    (texte fixe, Cc lnt@touchfrance.fr, signature graphique L equipe Super
-    Touch), archivage INBOX.Envoyes, idempotence par evenements passes ET
-    par INBOX.Envoyes. Au moindre doute : AUCUN envoi, evenement a_traiter.
-    Plafond de securite : 3 accuses par cycle.
+  - ACCUSE AUTOMATIQUE HISTORIQUE, SUPPRIME EN v3.6 : la grille C1-C5 et
+    l idempotence sont conservees pour le classement, mais appliquer_arret_accuses
+    convertit desormais tout action "accuse" en "a_traiter". Aucun envoi aux clubs.
   - VEILLE CALENDRIER integree (ordonnee par Charles le 3 dec.) : comparaison
     a l etat, mail automatique a supertouch@touchfrance.fr si creation ou
     modification par un TIERS ou suppression. Premiere fois : initialisation
@@ -52,17 +57,20 @@ VERSION 3 :
                  renvoie les evenements d uid > depuis_uid, jamais d ecriture
                  d etat ni d accuse. Auto-initialise l etat au max UID si le
                  dossier est vide.
-      "daemon" : releve + grille + accuses + calendrier + ecriture d etat,
+      "daemon" : releve + grille SANS accuse + calendrier + ecriture d etat,
                  boucle sleep + continue_as_new (schedule horaire BUFFER_ONE).
                  last_uid n est plus porte par l input : il est relu dans
-                 l etat durable a chaque segment.
+                 l etat durable a chaque segment. Les candidatures detectees
+                 sont journalisees a_traiter pour une reponse manuelle.
       "envoi"  : envoi SMTP explicite (inchange, sessions et accord Charles).
       "init"   : outil de migration unique : force l etat a last_uid donne
                  (force:true) pour rejouer les uid superieurs.
 
-AUCUN autre envoi que l accuse de candidature et la notification calendrier
-(regle de Charles du 17 nov. : plus aucune alerte [ST2027], aucun compte
-rendu par mail ; le canal back office et le CRM restent la seule voix).
+AUCUN envoi automatique aux clubs depuis le 29 dec. 2026. Seuls le mode
+"envoi" manuel sur accord explicite de Charles et la notification calendrier
+interne peuvent encore utiliser SMTP (regle du 17 nov. : plus aucune alerte
+[ST2027], aucun compte rendu par mail ; le canal back office et le CRM restent
+la seule voix).
 
 Secret requis : ST2027_OVH_PASSWORD (mot de passe OVH de
 supertouch@touchfrance.fr), lie au deploiement. Aucune valeur en dur.
@@ -87,11 +95,11 @@ from pydantic import BaseModel
 
 from worker.workflows.veille_grille import (
     adresse_emetteur,
+    appliquer_arret_accuses,
     comparer_calendrier,
     est_reponse,
     grille,
     sans_accent,
-    sujet_nettoye,
 )
 
 IMAP_HOST = "ssl0.ovh.net"
@@ -103,17 +111,9 @@ CC_DEFAUT = "lnt@touchfrance.fr"
 EXPEDITEUR = "Charles Trapani <supertouch@touchfrance.fr>"
 DOSSIER_ETAT = "ST2027-Veille"
 MAX_EVENEMENTS = 80  # retention du journal durable
-MAX_ACCUSES_CYCLE = 3  # plafond de securite anti-boucle
 ETATS_GARDES = 5  # nombre de messages d etat conserves dans ST2027-Veille
 URL_DEPOT = (
     "https://script.google.com/macros/s/AKfycbwOhgVucBPPs07klAInlFxW5ZEeU2dV3Hmj5yCoBONp2BsT_ovEAUrFOlSeAyC-mxx7/exec"
-)
-CORPS_ACCUSE = (
-    "Bonjour,\n\n"
-    "Merci pour votre message et votre candidature.\n\n"
-    "La LNT va l'étudier avec attention et reviendra rapidement vers vous.\n\n"
-    "A très vite.\n\n"
-    "Sportivement"
 )
 SUJET_CALENDRIER = "Calendrier LNT : changement detecte"
 
@@ -923,7 +923,7 @@ class VeilleImap:
                 "erreur": rel.get("erreur"),
             }
 
-        # --- mode daemon : releve + grille + accuses + calendrier + etat durable ---
+        # --- mode daemon : releve + grille sans accuse + calendrier + etat durable ---
         init = etat is None
         if init:
             rel0 = await releve_imap(0, avec_corps=False)
@@ -975,7 +975,6 @@ class VeilleImap:
                             "date": _maint(),
                         },
                     )
-                nb_accuses = 0
                 for msg in messages:
                     action, flux, motif = grille(
                         de=msg["de"],
@@ -987,6 +986,9 @@ class VeilleImap:
                         deja_accuse_sujets=deja_suj,
                         deja_envoyevers=couples,
                     )
+                    # Decision de Charles du 29 dec. 2026 : detection conservee,
+                    # aucun accuse automatique et aucun appel SMTP pour les clubs.
+                    action, flux, motif = appliquer_arret_accuses(action, flux, motif)
                     ev = {
                         "uid": msg["uid"],
                         "type": "mail",
@@ -999,22 +1001,6 @@ class VeilleImap:
                         "motif": motif,
                         "apercu": (msg.get("apercu") or "")[:200],
                     }
-                    if action == "accuse":
-                        if nb_accuses >= MAX_ACCUSES_CYCLE:
-                            ev["action"] = "a_traiter"
-                            ev["motif"] = "plafond d accuses par cycle atteint, a traiter a la main"
-                        else:
-                            sujet_re = "Re: " + sujet_nettoye(msg["sujet"])
-                            w = await envoi_smtp(ev["adresse"], sujet_re, CORPS_ACCUSE, CC_DEFAUT, True)
-                            if w.get("ok"):
-                                nb_accuses += 1
-                                ev["sujet_re"] = sujet_re
-                                ev["accuse"] = {"to": ev["adresse"], "archive": w.get("archive")}
-                                deja_adr = deja_adr + (ev["adresse"],)
-                                deja_suj = deja_suj + (sujet_re,)
-                            else:
-                                ev["action"] = "a_traiter"
-                                ev["motif"] = ("echec envoi accuse : " + str(w.get("erreur")))[:200]
                     if ev["action"] == "accuse":
                         resume["accuses"] += 1
                     elif ev["action"] == "ignorer":
